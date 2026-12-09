@@ -49,6 +49,9 @@
 #include <netdb.h>      /* gethostbyname() */
 #include <netinet/in.h> /* struct sockaddr_in */
 #include <sys/socket.h> /* socket(), connect(), send() */
+#include <sys/select.h> /* select() */
+#include <sys/time.h>   /* struct timeval */
+#include <errno.h>
 #else
 #include <winsock2.h>
 #endif
@@ -66,6 +69,9 @@
 #define AZEL_FMTSTR "%7.2f\302\260"
 #define MAX_ERROR_COUNT 5
 #define WR_DEL 5000 /* delay in usec to wait between write and read commands */
+/* Max time to wait for rigctld to accept a command or send a reply. Without
+   this a rigctld that never answers blocks the controller thread forever. */
+#define RIGCTLD_TIMEOUT_MS 3000
 
 /* radio control functions */
 static void exec_rx_cycle(GtkRigCtrl *ctrl);
@@ -1466,6 +1472,70 @@ static void store_sats(gpointer key, gpointer value, gpointer user_data)
         g_slist_insert_sorted(ctrl->sats, sat, (GCompareFunc)sat_name_compare);
 }
 
+/* Apply RIGCTLD_TIMEOUT_MS to send(), recv() and (on Linux) connect(). */
+static void set_rigctld_socket_timeout(gint sock)
+{
+#ifndef _WIN32
+    struct timeval tv;
+
+    tv.tv_sec = RIGCTLD_TIMEOUT_MS / 1000;
+    tv.tv_usec = (RIGCTLD_TIMEOUT_MS % 1000) * 1000;
+#else
+    DWORD tv = RIGCTLD_TIMEOUT_MS;
+#endif
+
+    if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv,
+                   sizeof(tv)) != 0 ||
+        setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, (const char *)&tv,
+                   sizeof(tv)) != 0)
+    {
+        sat_log_log(SAT_LOG_LEVEL_ERROR,
+                    _("%s: Failed to set socket timeout"), __func__);
+    }
+}
+
+static gboolean rigctld_recv_timed_out(void)
+{
+#ifndef _WIN32
+    return (errno == EAGAIN || errno == EWOULDBLOCK);
+#else
+    return (WSAGetLastError() == WSAETIMEDOUT);
+#endif
+}
+
+/*
+ * Discard any bytes already waiting on the socket.
+ *
+ * If an earlier command timed out and rigctld answered late, that answer is
+ * still queued and would otherwise be read as the reply to the next command,
+ * leaving every following reply one step out of sync.
+ */
+static void drain_rigctld_socket(gint sock)
+{
+    gchar junk[256];
+    fd_set rfds;
+    struct timeval tv;
+    gint size;
+
+    for (;;)
+    {
+        FD_ZERO(&rfds);
+        FD_SET(sock, &rfds);
+        tv.tv_sec = 0;
+        tv.tv_usec = 0;
+        if (select(sock + 1, &rfds, NULL, NULL, &tv) <= 0)
+            break;
+
+        size = recv(sock, junk, sizeof(junk), 0);
+        if (size <= 0)
+            break;
+
+        sat_log_log(SAT_LOG_LEVEL_DEBUG,
+                    _("%s: Discarded %d stale bytes from rigctld"), __func__,
+                    size);
+    }
+}
+
 static gboolean _send_rigctld_command(GtkRigCtrl *ctrl, gint sock, gchar *buff,
                                       gchar *buffout, gint sizeout)
 {
@@ -1477,6 +1547,9 @@ static gboolean _send_rigctld_command(GtkRigCtrl *ctrl, gint sock, gchar *buff,
     sat_log_log(SAT_LOG_LEVEL_DEBUG,
                 _("%s:%s: sending %d bytes to rigctld as \"%s\""), __FILE__,
                 __func__, size, buff);
+
+    drain_rigctld_socket(sock);
+
     /* send command */
     written = send(sock, buff, strlen(buff), 0);
     if (written != size)
@@ -1494,8 +1567,14 @@ static gboolean _send_rigctld_command(GtkRigCtrl *ctrl, gint sock, gchar *buff,
     size = recv(sock, buffout, sizeout - 1, 0);
     if (size == -1)
     {
-        sat_log_log(SAT_LOG_LEVEL_ERROR, _("%s: rigctld port closed"),
-                    __func__);
+        buffout[0] = '\0';
+        if (rigctld_recv_timed_out())
+            sat_log_log(SAT_LOG_LEVEL_ERROR,
+                        _("%s: No reply from rigctld within %d ms"), __func__,
+                        RIGCTLD_TIMEOUT_MS);
+        else
+            sat_log_log(SAT_LOG_LEVEL_ERROR, _("%s: rigctld port closed"),
+                        __func__);
         return FALSE;
     }
 
@@ -2904,6 +2983,8 @@ static gboolean open_rigctld_socket(radio_conf_t *conf, gint *sock)
         sat_log_log(SAT_LOG_LEVEL_DEBUG,
                     _("%s: Network socket created successfully"), __func__);
     }
+
+    set_rigctld_socket_timeout(*sock);
 
     memset(&ServAddr, 0, sizeof(ServAddr)); /* Zero out structure */
     ServAddr.sin_family = AF_INET;          /* Internet address family */
