@@ -2386,6 +2386,22 @@ static void exec_dual_rig_cycle(GtkRigCtrl *ctrl)
     } /* else dialchange on downlink */
 }
 
+/*
+ * Return the vfo_opt setting of the rigctld behind the given socket.
+ *
+ * In dual-rig mode each rigctld negotiates vfo_opt independently, so commands
+ * sent to sock2 must use conf2->vfo_opt. Using the wrong setting sends e.g.
+ * "F 145000000" to a rigctld expecting "F <VFO> <freq>", which then waits
+ * forever for the missing argument and hangs the controller.
+ */
+static gboolean sock_vfo_opt(GtkRigCtrl *ctrl, gint sock)
+{
+    if (ctrl->conf2 != NULL && sock == ctrl->sock2)
+        return ctrl->conf2->vfo_opt;
+
+    return ctrl->conf->vfo_opt;
+}
+
 static gboolean get_ptt(GtkRigCtrl *ctrl, gint sock)
 {
     gchar *buff, **vbuff;
@@ -2396,7 +2412,7 @@ static gboolean get_ptt(GtkRigCtrl *ctrl, gint sock)
     if (ctrl->conf->ptt == PTT_TYPE_CAT)
     {
         /* send command get_ptt (t) */
-        if (ctrl->conf->vfo_opt)
+        if (sock_vfo_opt(ctrl, sock))
             buff = g_strdup_printf("t currVFO\x0a");
         else
             buff = g_strdup_printf("t\x0a");
@@ -2404,7 +2420,7 @@ static gboolean get_ptt(GtkRigCtrl *ctrl, gint sock)
     else
     {
         /* send command \get_dcd */
-        if (ctrl->conf->vfo_opt)
+        if (sock_vfo_opt(ctrl, sock))
             buff = g_strdup_printf("%c currVFO\x0a", 0x8b);
         else
             buff = g_strdup_printf("%c\x0a", 0x8b);
@@ -2433,14 +2449,14 @@ static gboolean set_ptt(GtkRigCtrl *ctrl, gint sock, gboolean ptt)
     /* send command */
     if (ptt == TRUE)
     {
-        if (ctrl->conf->vfo_opt)
+        if (sock_vfo_opt(ctrl, sock))
             buff = g_strdup_printf("T currVFO 1\x0aq\x0a");
         else
             buff = g_strdup_printf("T 1\x0aq\x0a");
     }
     else
     {
-        if (ctrl->conf->vfo_opt)
+        if (sock_vfo_opt(ctrl, sock))
             buff = g_strdup_printf("T currVFO 0\x0aq\x0a");
         else
             buff = g_strdup_printf("T 0\x0aq\x0a");
@@ -2550,7 +2566,7 @@ static gboolean set_freq_simplex(GtkRigCtrl *ctrl, gint sock, gdouble freq)
     gchar buffback[128];
     gboolean retcode;
 
-    if (ctrl->conf->vfo_opt)
+    if (sock_vfo_opt(ctrl, sock))
         buff = g_strdup_printf("F currVFO %10.0f\x0a", freq);
     else
         buff = g_strdup_printf("F %10.0f\x0a", freq);
@@ -2641,7 +2657,7 @@ static gboolean get_freq_simplex(GtkRigCtrl *ctrl, gint sock, gdouble *freq)
     gboolean retcode;
     gboolean retval = TRUE;
 
-    if (ctrl->conf->vfo_opt)
+    if (sock_vfo_opt(ctrl, sock))
         buff = g_strdup_printf("f currVFO\x0a");
     else
         buff = g_strdup_printf("f\x0a");
