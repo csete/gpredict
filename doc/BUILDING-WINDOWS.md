@@ -37,7 +37,7 @@ maintained paths.
    pacman -S --needed \
      base-devel \
      git \
-     intltool \
+     gettext-devel \
      mingw-w64-x86_64-toolchain \
      mingw-w64-x86_64-pkgconf \
      mingw-w64-x86_64-glib2 \
@@ -49,7 +49,8 @@ maintained paths.
 
    Notes:
    - `base-devel` provides the MSYS-side autotools
-     (autoconf/automake/libtool/intltool/gettext/autopoint).
+     (autoconf/automake/libtool/gettext); `gettext-devel` adds
+     `autopoint`.
    - `zip` (MSYS package) is only needed by `win32/Makefile`'s `dist`
      target; any zip tool works as a stand-in (e.g. `tar -a -cf`).
    - The MinGW packages (prefixed `mingw-w64-x86_64-`) provide the
@@ -119,7 +120,7 @@ on the fly from MSYS2 repository packages (they are plain `.pkg.tar.zst`
 archives, no MSYS2 runtime involved):
 
 ```sh
-sudo apt-get install mingw-w64 autoconf automake libtool intltool \
+sudo apt-get install mingw-w64 autoconf automake libtool \
     autopoint gettext pkg-config python3 zstd zip
 
 python3 tools/msys2-sysroot.py ../sysroot     # gtk3 + libcurl + gettext deps

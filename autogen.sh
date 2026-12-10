@@ -35,26 +35,11 @@ fi
 # This might not be necessary with newer autotools:
 rm -f config.cache
 
-# We use glib-gettextize, which apparently does not add the intl directory 
-# (containing a local copy of libintl code), and therefore has a slightly different Makefile.
-echo "- glib-gettextize."	&& \
-  glib-gettextize --copy --force 	&& \
-echo "- autopoint."		&& \
-  autopoint --force	&& \
-echo "- libtoolize."		&& \
-  libtoolize --force	&& \
-echo "- intltoolize."		&& \
-  intltoolize --copy --force	&& \
-echo "- aclocal"		&& \
-  aclocal 			&& \
-echo "- autoheader"		&& \
-  autoheader			&& \
-echo "- autoconf."		&& \
-  autoconf			&& \
-echo "- automake."		&& \
-  automake --add-missing --gnu	&& \
+# autoreconf runs autopoint (gettext), libtoolize, aclocal, autoheader,
+# autoconf and automake as needed.
+echo "- autoreconf."		&& \
+  autoreconf --force --install	&& \
 echo				&& \
   ./configure "$@"		&& exit 0
 
 exit 1
-
