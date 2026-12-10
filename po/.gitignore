@@ -1,5 +1,4 @@
 *.gmo
-.intltool-merge-cache
 Makefile
 Makefile
 Makefile.in
@@ -10,3 +9,4 @@ messages.mo
 stamp-cat-id
 stamp-it
 gpredict.pot
+stamp-po

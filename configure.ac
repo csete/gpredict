@@ -14,7 +14,6 @@ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
 AC_PROG_CC
 AC_SEARCH_LIBS([strerror],[cposix])
 
-IT_PROG_INTLTOOL([0.21])
 LT_INIT
 
 AC_CHECK_HEADERS([sys/time.h unistd.h getopt.h])
@@ -101,9 +100,9 @@ AC_SUBST([VERBLD], [0])
 AC_SUBST(PACKAGE_CFLAGS)
 AC_SUBST(PACKAGE_LIBS)
 
-# Add the languages which your application supports here.
-# Note that other progs only have ALL_LINGUAS and AM_GLIB_GNU_GETTEXT
-ALL_LINGUAS="cs da de el en_GB en_US es fi fr id it lt ru th uk"
+# Native language support via GNU gettext. The supported languages are
+# listed in po/LINGUAS. AM_GNU_GETTEXT defines ENABLE_NLS unless NLS is
+# disabled with --disable-nls or no usable gettext is found.
 GETTEXT_PACKAGE=gpredict
 AM_GNU_GETTEXT([external])
 AC_SUBST(GETTEXT_PACKAGE)
@@ -112,11 +111,6 @@ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE,
                    "definition of GETTEXT_PACKAGE")
 AM_GNU_GETTEXT_REQUIRE_VERSION([0.21])
 AM_XGETTEXT_OPTION([--from-code=UTF-8])
-
-# define ENABLE_NLS if $USE_NLS = yes
-if test "$USE_NLS" = "yes" ; then
-	AC_DEFINE(ENABLE_NLS, 1, [Define if NLS is enabled])
-fi
 
 # compiler flags to enable generating coverage report
 # using gcov
