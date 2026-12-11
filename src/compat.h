@@ -3,6 +3,7 @@
 #define COMPAT_H 1
 
 gchar *get_data_dir(void);
+gchar *get_ca_bundle(void);
 gchar *get_maps_dir(void);
 gchar *get_logo_dir(void);
 gchar *get_icon_dir(void);

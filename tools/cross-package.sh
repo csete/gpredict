@@ -53,6 +53,14 @@ if [ -d "$SYSROOT/lib/gdk-pixbuf-2.0/2.10.0/loaders" ]; then
     mkdir -p "$OUT/lib/gdk-pixbuf-2.0/2.10.0/loaders"
     cp -p "$SYSROOT"/lib/gdk-pixbuf-2.0/2.10.0/loaders/*pixbufloader*.dll \
           "$OUT/lib/gdk-pixbuf-2.0/2.10.0/loaders/"
+    # gdk-pixbuf opens the *cache*, not the loader DLLs: without it every
+    # SVG/png load fails with "Couldn't recognize the image file format"
+    # (see the loaders.cache entries: loader paths are relative to the
+    # cache file, so a copied cache works unchanged in the package).
+    if [ -f "$SYSROOT/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" ]; then
+        cp -p "$SYSROOT/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+              "$OUT/lib/gdk-pixbuf-2.0/2.10.0/"
+    fi
 fi
 
 # --- DLL dependency closure ---------------------------------------------------
@@ -89,6 +97,19 @@ while [ -n "$queue" ]; do
     queue=$next
 done
 
+# --- TLS trust anchors ---------------------------------------------------------
+# Modern libcurl (>= 8.10) uses the Windows system store directly
+# (CURLSSLOPT_NATIVE_CA, see src/tle-update.c). The bundle below is the
+# fallback for older curl: mingw-w64 libcurl then finds its compiled-in
+# trust store only at ../etc/ssl/certs/ca-bundle.crt relative to
+# libcurl-*.dll, i.e. inside an MSYS2 tree; in a standalone package that
+# path lies outside the package and every HTTPS fetch fails with curl 77.
+# Ship the bundle where src/compat.c:get_ca_bundle() looks for it.
+if [ -f "$SYSROOT/etc/ssl/certs/ca-bundle.crt" ]; then
+    mkdir -p "$OUT/share/gpredict/certs"
+    cp -p "$SYSROOT/etc/ssl/certs/ca-bundle.crt" "$OUT/share/gpredict/certs/"
+fi
+
 # --- data / pixmaps in the layout compat.c expects on Win32 -------------------
 mkdir -p "$OUT/share/gpredict/data/satdata"
 cp -p "$BUILDDIR/data/locations.dat" "$BUILDDIR/data/sample.qth" \
@@ -108,8 +129,9 @@ if [ -f "$SYSROOT/share/glib-2.0/schemas/gschemas.compiled" ]; then
     mkdir -p "$OUT/share/glib-2.0/schemas"
     cp -p "$SYSROOT/share/glib-2.0/schemas/gschemas.compiled" "$OUT/share/glib-2.0/schemas/"
 fi
-for h in gspawn-win64-helper.exe gspawn-win64-helper-console.exe; do
-    [ -f "$SYSROOT/bin/$h" ] && cp -p "$SYSROOT/bin/$h" "$OUT/"
-done
+# NB: deliberately NOT shipping gspawn-win64-helper*.exe: GLib only
+# spawns those for g_spawn*() calls, and Gpredict (and GTK3 on Windows)
+# make none; a stripped package starts and runs identically without
+# them.
 
 echo "staged: $OUT"

@@ -138,8 +138,15 @@ repo's pacman DB and rewrites the `/mingw64` prefixes in the `.pc` files;
 `tools/cross-package.sh` collects the exe, the DLL closure (via
 `x86_64-w64-mingw32-objdump`, walking from the exe *and* from the
 staged gdk-pixbuf loader DLLs so the SVG/librsvg chain ships),
-pixmaps/data in the `compat.c` layout, gdk-pixbuf loaders, themes and
-gspawn helpers. Pin package names/versions
+pixmaps/data in the `compat.c` layout, gdk-pixbuf loaders *and their
+`loaders.cache`* (the cache is what gdk-pixbuf opens; loaders without
+it leave SVG loading broken), the TLS trust-anchor bundle
+(`share/gpredict/certs/ca-bundle.crt`) and themes, but not the glib
+`gspawn-win64-helper*.exe` shims (only `g_spawn*()` runs them and
+Gpredict makes no such calls). HTTPS fetches use the Windows system
+certificate store (`CURLSSLOPT_NATIVE_CA`, libcurl >= 8.10); the
+staged bundle covers curl builds older than that. Pin package
+names/versions
 as script arguments in CI for reproducibility. This is what the
 `windows-cross` job in `.github/workflows/ci.yml` does; the workflow
 uploads the zip as the `gpredict-windows-x86_64-cross` build artifact.

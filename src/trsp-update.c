@@ -409,6 +409,7 @@ void modes_update_from_network()
 #else
     CURL           *curl;
     CURLcode        res;
+    gchar          *cainfo = NULL;
 #endif
     FILE           *outfile;
     guint           success = 0;        /* no. of successful downloads */
@@ -425,6 +426,17 @@ void modes_update_from_network()
 
     curl_easy_setopt(curl, CURLOPT_USERAGENT, "gpredict/curl");
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10);
+
+    /* Trust anchors for HTTPS fetches: the Windows system store
+     * when the linked libcurl is >= 8.10 (OpenSSL backend), plus
+     * any CA bundle shipped next to the executable — the fallback
+     * for older curl builds that lack CURLSSLOPT_NATIVE_CA. */
+#if defined(G_OS_WIN32) && LIBCURL_VERSION_NUM >= 0x080a00
+    curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
+#endif
+    cainfo = get_ca_bundle();
+    if (cainfo != NULL)
+        curl_easy_setopt(curl, CURLOPT_CAINFO, cainfo);
 #endif
 
     /* get files */
@@ -497,6 +509,7 @@ void modes_update_from_network()
 
 #ifndef HAVE_WIN32_FETCH
     curl_easy_cleanup(curl);
+    g_free(cainfo);
 #endif
 
     /* continue update if we have fetched at least one file */
@@ -542,6 +555,7 @@ void trsp_update_from_network(gboolean silent,
 #else
     CURL           *curl;
     CURLcode        res;
+    gchar          *cainfo = NULL;
 #endif
     gdouble         fraction;
     FILE           *outfile;
@@ -578,6 +592,17 @@ void trsp_update_from_network(gboolean silent,
 
     curl_easy_setopt(curl, CURLOPT_USERAGENT, "gpredict/curl");
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10);
+
+    /* Trust anchors for HTTPS fetches: the Windows system store
+     * when the linked libcurl is >= 8.10 (OpenSSL backend), plus
+     * any CA bundle shipped next to the executable — the fallback
+     * for older curl builds that lack CURLSSLOPT_NATIVE_CA. */
+#if defined(G_OS_WIN32) && LIBCURL_VERSION_NUM >= 0x080a00
+    curl_easy_setopt(curl, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA);
+#endif
+    cainfo = get_ca_bundle();
+    if (cainfo != NULL)
+        curl_easy_setopt(curl, CURLOPT_CAINFO, cainfo);
 #endif
 
     /* get files */
@@ -681,6 +706,7 @@ void trsp_update_from_network(gboolean silent,
 
 #ifndef HAVE_WIN32_FETCH
     curl_easy_cleanup(curl);
+    g_free(cainfo);
 #endif
 
     /* continue update if we have fetched at least one file */
