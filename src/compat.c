@@ -79,6 +79,43 @@ gchar *data_file_name(const gchar *data)
 }
 
 /*
+ * Get absolute file name of the bundled TLS trust-anchor file.
+ *
+ * Standalone Windows packages carry their own copy of the MSYS2 CA
+ * bundle (share/gpredict/certs/ca-bundle.crt) as a trust-anchor
+ * fallback for curl builds older than 8.10 (newer ones use the Windows
+ * system store via CURLSSLOPT_NATIVE_CA): the libcurl shipped in such
+ * a package only finds its compiled-in default trust store inside the
+ * MSYS2 tree it was built in, so without an explicit CURLOPT_CAINFO
+ * every HTTPS fetch fails with "error adding trust anchors". Returns
+ * NULL when no bundle is shipped next to the executable, in which case
+ * libcurl's own default is used.
+ *
+ * The returned gchar * should be freed when no longer needed.
+ */
+gchar *get_ca_bundle(void)
+{
+    gchar *filename = NULL;
+
+#ifdef G_OS_WIN32
+    gchar *buff = g_win32_get_package_installation_directory_of_module(NULL);
+
+    filename = g_strconcat(buff, G_DIR_SEPARATOR_S, "share", G_DIR_SEPARATOR_S,
+                           "gpredict", G_DIR_SEPARATOR_S, "certs",
+                           G_DIR_SEPARATOR_S, "ca-bundle.crt", NULL);
+    g_free(buff);
+
+    if (!g_file_test(filename, G_FILE_TEST_IS_REGULAR))
+    {
+        g_free(filename);
+        filename = NULL;
+    }
+#endif
+
+    return filename;
+}
+
+/*
  * Get maps directory.
  *
  * On linux it corresponds to the PACKAGE_DATA_DIR/pixmaps/maps
