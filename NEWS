@@ -5,7 +5,12 @@ Changes in version 2.8 (TBD)
  - Foxed restoration of previous dock state when leaving fullscreen (#441, #443)
  - Updated the about dialog and help menu (#442)
  - Leave room for the terminating NUL in rotctld replies (#435, #440)
-
+ - Added openSUSE build dependencies to readme  (#454)
+ - Added Fedora build dependencies to readme (#455)
+ - Switch from intltool to plain GNU gettext (#456)
+ - Fixed HTTPS errors and image loaders in windows build (#457)
+ 
+ 
 Changes in version 2.7 (1 Nov 2026)
 
  - Fixed bug causing the rotator position fields never to update after Engage (#423)
