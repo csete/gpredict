@@ -18,6 +18,7 @@ import urllib.request
 # Satellite groups
 groups = {
     "amateur" : "Amateur Radio",
+    "beidou"  : "Beidou",
     "cubesat" : "Cubesat",
     "galileo" : "Galileo Nav.",
     "glo-ops" : "Glonass Operational",
