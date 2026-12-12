@@ -235,6 +235,7 @@ sat_cfg_str_t   sat_cfg_str[SAT_CFG_STR_NUM] = {
     {"TLE", "URLS",
      "https://www.amsat.org/amsat/ftp/keps/current/nasabare.txt;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle;"
+     "https://celestrak.org/NORAD/elements/gp.php?GROUP=beidou&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=cubesat&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=glo-ops&FORMAT=tle;"
