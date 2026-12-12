@@ -239,10 +239,9 @@ sat_cfg_str_t   sat_cfg_str[SAT_CFG_STR_NUM] = {
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=cubesat&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=glo-ops&FORMAT=tle;"
-     "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tlet;"
+     "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-NEXT&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=tle;"
-     "https://celestrak.org/NORAD/elements/gp.php?GROUP=last-30-days&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle;"
      "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=tle"},
     {"TLE", "FILE_DIR", NULL},
