@@ -86,7 +86,9 @@ nicknames = {
     "36122" : "HO-68",
     "39444" : "AO-73",
     "40967" : "AO-85",
-    "43017" : "AO-91"
+    "43017" : "AO-91",
+    "44909" : "RS-44",
+    "68446" : "SO-127"
 }
 
 urlprefix = "https://celestrak.org/NORAD/elements/gp.php?GROUP="
