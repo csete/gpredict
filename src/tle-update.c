@@ -46,11 +46,10 @@
 #include "tle-update.h"
 
 
-/* private function prototypes */
 #ifndef HAVE_WIN32_FETCH
-static size_t   my_write_func(void *ptr, size_t size, size_t nmemb,
-                              FILE * stream);
+static size_t tle_writer_func(char *ptr, size_t size, size_t nmemb, void *userdata);
 #endif
+
 static gint     read_fresh_tle(const gchar * dir, const gchar * fnam,
                                GHashTable * data);
 static gboolean is_tle_file(const gchar * dir, const gchar * fnam);
@@ -65,7 +64,6 @@ static void     update_tle_in_file(const gchar * ldname,
 
 static guint    add_new_sats(GHashTable * data);
 static gboolean is_computer_generated_name(gchar * satname);
-
 
 /** Free a new_tle_t structure. */
 static void free_new_tle(gpointer data)
@@ -488,7 +486,6 @@ void tle_update_from_network(gboolean silent,
     gchar          *cainfo = NULL;
 #endif
     gdouble         fraction, start = 0;
-    FILE           *outfile;
     GDir           *dir;
     gchar          *cache;
     const gchar    *fname;
@@ -583,10 +580,11 @@ void tle_update_from_network(gboolean silent,
             locfile = g_strdup_printf("%s%ssatdata%scache%sfile-%d.tle",
                                       userconfdir, G_DIR_SEPARATOR_S,
                                       G_DIR_SEPARATOR_S, G_DIR_SEPARATOR_S, i);
-            outfile = g_fopen(locfile, "wb");
+
+#ifdef HAVE_WIN32_FETCH
+            FILE *outfile = g_fopen(locfile, "wb");
             if (outfile != NULL)
             {
-#ifdef HAVE_WIN32_FETCH
                 res = win32_fetch(curfile, outfile, proxy, "gpredict/win32");
                 if (res != 0)
                 {
@@ -596,24 +594,41 @@ void tle_update_from_network(gboolean silent,
                 }
                 else
                 {
-                    sat_log_log(SAT_LOG_LEVEL_INFO,
-                                _("%s: Successfully fetched %s"),
+                    sat_log_log(SAT_LOG_LEVEL_INFO, _("%s: Successfully fetched %s"),
                                 __func__, curfile);
                     success++;
                 }
+                fclose(outfile);
+            }
+            else
+            {
+                sat_log_log(SAT_LOG_LEVEL_ERROR,
+                            _("%s: Failed to open '%s' preventing update"),
+                            __func__, locfile);
+            }
 #else
-                curl_easy_setopt(curl, CURLOPT_WRITEDATA, outfile);
-                curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, my_write_func);
-                curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+            GString *buf = g_string_new(NULL);
+            long     http_code = 0;
 
-                /* get file */
-                res = curl_easy_perform(curl);
+            curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, tle_writer_func);
+            curl_easy_setopt(curl, CURLOPT_WRITEDATA, buf);
+            curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
 
-                if (res != CURLE_OK)
+            res = curl_easy_perform(curl);
+            curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
+
+            if (res == CURLE_OK && http_code == 200 && buf->len > 0)
+            {
+                GError *err = NULL;
+
+                /* locfile must be UTF-8 on Windows; same convention as g_fopen */
+                if (!g_file_set_contents(locfile, buf->str, (gssize) buf->len, &err))
                 {
                     sat_log_log(SAT_LOG_LEVEL_ERROR,
-                                _("%s: Error fetching %s (%s)"),
-                                __func__, curfile, curl_easy_strerror(res));
+                                _("%s: Error saving TLE data to %s: %s"),
+                                __func__, locfile, err->message);
+
+                    g_clear_error(&err);
                 }
                 else
                 {
@@ -622,15 +637,16 @@ void tle_update_from_network(gboolean silent,
                                 __func__, curfile);
                     success++;
                 }
-#endif
-                fclose(outfile);
             }
             else
             {
-                sat_log_log(SAT_LOG_LEVEL_INFO,
-                            _("%s: Failed to open %s preventing update"),
-                            __func__, locfile);
+                sat_log_log(SAT_LOG_LEVEL_ERROR,
+                            _("%s: Error fetching %s (%s)"),
+                            __func__, curfile, curl_easy_strerror(res));
             }
+            g_string_free(buf, TRUE);
+#endif
+
             /* update progress indicator */
             if (!silent && (progress != NULL))
             {
@@ -676,7 +692,6 @@ void tle_update_from_network(gboolean silent,
                         ("%s: Could not fetch TLE files from network. Aborting."),
                         __func__);
         }
-
     }
 
     /* clear cache and memory */
@@ -705,8 +720,10 @@ void tle_update_from_network(gboolean silent,
 
             locfile = g_strconcat(cache, G_DIR_SEPARATOR_S, fname, NULL);
             if (g_remove(locfile))
+            {
                     sat_log_log(SAT_LOG_LEVEL_ERROR,
                                 _("%s: Failed to remove %s"), __func__, locfile);
+            }
             g_free(locfile);
         }
         /* close cache */
@@ -719,22 +736,27 @@ void tle_update_from_network(gboolean silent,
 
 #ifndef HAVE_WIN32_FETCH
 /**
- * Write TLE data block to file.
+ * Store downloaded TLE data block in string buffer
  *
- * @param ptr Pointer to the data block to be written.
+ * @param ptr Pointer to the data block to be stored.
  * @param size Size of data block.
- * @param nmemb Size multiplier?
- * @param stream Pointer to the file handle.
+ * @param nmemb Number of blocks?
+ * @param userdata Pointer to the GString buffer where data should be appended.
  * @return The number of bytes actually written.
  *
- * This function writes the received data to the file pointed to by stream.
- * It is used as write callback by to curl exec function.
+ * This function appends the received TLE data to the GString buffer pointer to
+ * by userdata.
  */
-static size_t my_write_func(void *ptr, size_t size, size_t nmemb,
-                            FILE * stream)
+static size_t tle_writer_func(char *ptr, size_t size, size_t nmemb, void *userdata)
 {
-    /*** FIXME: TBC whether this works in wintendo */
-    return fwrite(ptr, size, nmemb, stream);
+    GString *buf = (GString *) userdata;
+    size_t   total = size * nmemb;   /* curl always passes size == 1 */
+
+    if (buf->len + total > 64 * 1024 * 1024)
+        return 0;                    /* returning != total makes curl abort */
+
+    g_string_append_len(buf, ptr, (gssize) total);
+    return total;
 }
 #endif
 
