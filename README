@@ -45,6 +45,10 @@ On Fedora systems you can install the build dependencies using:
   sudo dnf install libtool intltool autoconf automake libcurl-devel
   sudo dnf install pkgconf-pkg-config glib2-devel gtk3-devel gettext-devel
 
+On openSUSE systems you can install the build dependencies using:
+
+  sudo zypper install libtool intltool autoconf automake libcurl-devel
+  sudo zypper install pkg-config glib2-devel gtk3-devel gettext-tools
 
 To build and install gpredict from source, first unpack the source package:
 
