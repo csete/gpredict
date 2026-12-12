@@ -23,12 +23,6 @@
     You should have received a copy of the GNU General Public License
     along with this program; if not, visit http://www.fsf.org/
 */
-#include <glib.h>
-#include <glib/gi18n.h>
-#include <glib/gstdio.h>
-#include <gtk/gtk.h>
-#include <string.h>
-
 #ifdef HAVE_CONFIG_H
 #include <build-config.h>
 #endif
@@ -37,6 +31,12 @@
 #else
 #include <curl/curl.h>
 #endif
+
+#include <glib.h>
+#include <glib/gi18n.h>
+#include <glib/gstdio.h>
+#include <gtk/gtk.h>
+#include <string.h>
 
 #include "compat.h"
 #include "gpredict-utils.h"
