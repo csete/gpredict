@@ -814,7 +814,7 @@ static gint read_fresh_tle(const gchar * dir, const gchar * fnam,
     gchar           linetmp[80];
     guint           linesneeded = 3;
     gchar           catstr[6];
-    gchar           idstr[7] = "\0\0\0\0\0\0\0", idyearstr[3];
+    gchar           idstr[7] = "\0\0\0\0\0\0", idyearstr[3];
     gchar          *b;
     FILE           *fp;
     gint            retcode = 0;
