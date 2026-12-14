@@ -322,6 +322,8 @@ void mod_mgr_save_state()
     guint           num;
     guint           i;
     GtkWidget      *module;
+    GList          *ordered;
+    GSList         *iter;
     gchar          *mods = NULL;
     gchar          *buff;
     gint            page;
@@ -346,9 +348,15 @@ void mod_mgr_save_state()
         return;
     }
 
+    /* docked modules in tab order, then the undocked ones */
+    ordered = gtk_container_get_children(GTK_CONTAINER(nbook));
+    for (iter = modules; iter != NULL; iter = iter->next)
+        if (!g_list_find(ordered, iter->data))
+            ordered = g_list_append(ordered, iter->data);
+
     for (i = 0; i < num; i++)
     {
-        module = GTK_WIDGET(g_slist_nth_data(modules, i));
+        module = GTK_WIDGET(g_list_nth_data(ordered, i));
 
         /* save state of the module */
         mod_cfg_save(GTK_SAT_MODULE(module)->name,
@@ -379,6 +387,7 @@ void mod_mgr_save_state()
     sat_cfg_set_str(SAT_CFG_STR_OPEN_MODULES, mods);
     sat_cfg_set_int(SAT_CFG_INT_MODULE_CURRENT_PAGE, page);
 
+    g_list_free(ordered);
     g_free(mods);
 }
 
