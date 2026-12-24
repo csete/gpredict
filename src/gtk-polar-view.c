@@ -892,6 +892,9 @@ GtkWidget *gtk_polar_view_new(GKeyFile *cfgdata, GHashTable *sats, qth_t *qth)
 static void update_polv_size(GtkPolarView *polv)
 {
     GtkAllocation allocation;
+    GHashTableIter iter;
+    gpointer value;
+    sat_obj_t *obj;
 
     if (gtk_widget_get_realized(GTK_WIDGET(polv)))
     {
@@ -904,6 +907,17 @@ static void update_polv_size(GtkPolarView *polv)
 
         /* Update satellite positions */
         g_hash_table_foreach(polv->sats, update_sat, polv);
+
+        /* Sky tracks are stored in canvas coordinates, so recompute them */
+        g_hash_table_iter_init(&iter, polv->obj);
+        while (g_hash_table_iter_next(&iter, NULL, &value))
+        {
+            obj = SAT_OBJ(value);
+            if (obj->showtrack && obj->pass)
+                gtk_polar_view_create_track(polv, obj, NULL);
+        }
+
+        gtk_widget_queue_draw(polv->canvas);
     }
 }
 
