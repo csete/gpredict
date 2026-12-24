@@ -163,9 +163,16 @@ gdouble find_aos(sat_t * sat, qth_t * qth, gdouble start, gdouble maxdt)
         while ((aostime == 0.0) && (t <= (start + maxdt)))
         {
 
-            if (fabs(sat->el) < 0.005)
+            if (sat->el >= 0.0 && sat->el < 0.005)
             {
                 aostime = t;
+            }
+            else if (sat->el < 0.0 && sat->el > -0.005)
+            {
+                /* The satellite may peak just below the horizon, so move on
+                   in 1 second steps to see whether it really rises. */
+                t += 1.0 / 86400.0;
+                predict_calc(sat, qth, t);
             }
             else
             {
@@ -190,9 +197,16 @@ gdouble find_aos(sat_t * sat, qth_t * qth, gdouble start, gdouble maxdt)
         while (aostime == 0.0)
         {
 
-            if (fabs(sat->el) < 0.005)
+            if (sat->el >= 0.0 && sat->el < 0.005)
             {
                 aostime = t;
+            }
+            else if (sat->el < 0.0 && sat->el > -0.005)
+            {
+                /* The satellite may peak just below the horizon, so move on
+                   in 1 second steps to see whether it really rises. */
+                t += 1.0 / 86400.0;
+                predict_calc(sat, qth, t);
             }
             else
             {
