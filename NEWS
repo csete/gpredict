@@ -9,6 +9,8 @@ Changes in version 2.8 (TBD)
  - Added Fedora build dependencies to readme (#455)
  - Switch from intltool to plain GNU gettext (#456)
  - Fixed HTTPS errors and image loaders in windows build (#457)
+ - Fixed sky track in polar view no updated after resize (#460)
+ - Fixed application freeze when a satellite peaks just below the horizon (#461)
  
  
 Changes in version 2.7 (1 Nov 2026)
