@@ -142,5 +142,23 @@ $(gpredict_res): $(top_srcdir)/win32/gpredict.rc \
 		--input=$(top_srcdir)/win32/gpredict.rc --output=$@
 endif
 
+check_PROGRAMS = test-passes
+TESTS = test-passes
+
+test_passes_SOURCES = \
+    sgpsdp/sgp4sdp4.c \
+    sgpsdp/sgp4sdp4.h \
+    sgpsdp/sgp_in.c \
+    sgpsdp/sgp_math.c \
+    sgpsdp/sgp_obs.c \
+    sgpsdp/sgp_time.c \
+    sgpsdp/solar.c \
+    orbit-tools.c orbit-tools.h \
+    predict-tools.c predict-tools.h \
+    sat-vis.c sat-vis.h \
+    test-passes.c
+
+test_passes_LDADD = @PACKAGE_LIBS@
+
 ## $(INTLLIBS)
 
