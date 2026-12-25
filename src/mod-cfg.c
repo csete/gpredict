@@ -720,12 +720,12 @@ static GtkWidget *mod_cfg_editor_create(const gchar * modname,
     gtk_container_add(GTK_CONTAINER(swin), satlist);
 
     /* Add and Delete buttons */
-    addbut = gtk_button_new_with_label(" --> ");
+    addbut = gtk_button_new_with_label("▶");
     gtk_widget_set_tooltip_text(addbut, _("Add satellite to list"));
     g_signal_connect(addbut, "clicked", G_CALLBACK(addbut_clicked_cb),
                      selector);
 
-    delbut = gtk_button_new_with_label(" <-- ");
+    delbut = gtk_button_new_with_label("◀");
     gtk_widget_set_tooltip_text(delbut, _("Delete satellite from list"));
     g_signal_connect(delbut, "clicked", G_CALLBACK(delbut_clicked_cb),
                      selector);
