@@ -17,7 +17,7 @@
   along with this program; if not, visit http://www.fsf.org/
 */
 
-/* Unit test for the AOS/LOS search in predict-tools.c */
+/* Unit tests for the pass prediction in predict-tools.c */
 
 #ifdef HAVE_CONFIG_H
 #include <build-config.h>
@@ -66,7 +66,22 @@ gdouble get_current_daynum(void)
     return 0.0;
 }
 
-int main(void)
+static int init_sat(sat_t * sat, char tle_str[3][80])
+{
+    memset(sat, 0, sizeof(sat_t));
+    if (Get_Next_Tle_Set(tle_str, &sat->tle) != 1)
+    {
+        printf("Could not read TLE data\n");
+        return 1;
+    }
+    select_ephemeris(sat);
+    sat->jul_epoch = Julian_Date_of_Epoch(sat->tle.epoch);
+    sat->otype = get_orbit_type(sat);
+
+    return 0;
+}
+
+static int test_near_miss(void)
 {
     /* Seen from Belgrade, this satellite sets at 00:38 UTC on 2027-01-07,
        peaks just below the horizon around 07:47 and rises at 17:19. */
@@ -82,19 +97,12 @@ int main(void)
     gdouble         aos, los;
     pass_t         *pass;
 
-    memset(&sat, 0, sizeof(sat_t));
     memset(&qth, 0, sizeof(qth_t));
     qth.lat = 44.80;
     qth.lon = 20.46;
 
-    if (Get_Next_Tle_Set(tle_str, &sat.tle) != 1)
-    {
-        printf("Could not read TLE data\n");
+    if (init_sat(&sat, tle_str) != 0)
         return 1;
-    }
-    select_ephemeris(&sat);
-    sat.jul_epoch = Julian_Date_of_Epoch(sat.tle.epoch);
-    sat.otype = get_orbit_type(&sat);
 
     aos = find_aos(&sat, &qth, start, 3.0);
     if (fabs(aos - rise) > 0.01)
@@ -120,4 +128,49 @@ int main(void)
     free_pass(pass);
 
     return 0;
+}
+
+static int test_max_elevation(void)
+{
+    /* The ISS passes almost straight over Belgrade at 00:04 UTC on
+       2026-12-27. The highest point is between two of the pass details. */
+    char            tle_str[3][80] = {
+        "ISS",
+        "1 25544U 98067A   26346.22693184  .00006988  00000+0  13096-3 0  9998",
+        "2 25544  51.6310 138.9448 0007185 120.7642 239.4055 15.49846382599357"
+    };
+    const gdouble   start = 2461401.5;  /* 2026-12-27 00:00 UTC */
+    sat_t           sat;
+    qth_t           qth;
+    pass_t         *pass;
+    int             ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 44.80;
+    qth.lon = 20.46;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    pass = get_pass(&sat, &qth, start, 3.0);
+    if (pass == NULL || fabs(pass->max_el - 89.8) > 0.5)
+    {
+        printf("Max elevation is %.2f (expected 89.8)\n",
+               pass ? pass->max_el : 0.0);
+        ret = 1;
+    }
+    if (pass != NULL)
+        free_pass(pass);
+
+    return ret;
+}
+
+int main(void)
+{
+    int             ret = 0;
+
+    ret |= test_near_miss();
+    ret |= test_max_elevation();
+
+    return ret;
 }
