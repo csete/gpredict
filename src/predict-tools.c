@@ -452,6 +452,46 @@ pass_t         *get_pass_no_min_el(sat_t * sat_in, qth_t * qth, gdouble start,
 }
 
 /**
+ * \brief Find the highest point of a pass.
+ * \param sat Pointer to the satellite data.
+ * \param qth Pointer to the location data.
+ * \param t1 Start of the time interval that contains the highest point.
+ * \param t2 End of the time interval.
+ * \param tca Time of the highest known point, updated if a higher one is found.
+ * \param max_el Elevation at tca, updated together with tca.
+ * \param maxel_az Azimuth at tca, updated together with tca.
+ */
+static void find_max_el(sat_t * sat, qth_t * qth, gdouble t1, gdouble t2,
+                        gdouble * tca, gdouble * max_el, gdouble * maxel_az)
+{
+    gdouble         ta, tb, el;
+
+    /* ternary search, stop at 0.1 seconds */
+    while (t2 - t1 > 0.1 / 86400.0)
+    {
+        ta = t1 + (t2 - t1) / 3.0;
+        tb = t2 - (t2 - t1) / 3.0;
+
+        predict_calc(sat, qth, ta);
+        el = sat->el;
+        predict_calc(sat, qth, tb);
+
+        if (el < sat->el)
+            t1 = ta;
+        else
+            t2 = tb;
+    }
+
+    predict_calc(sat, qth, (t1 + t2) / 2.0);
+    if (sat->el > *max_el)
+    {
+        *tca = (t1 + t2) / 2.0;
+        *max_el = sat->el;
+        *maxel_az = sat->az;
+    }
+}
+
+/**
  * \brief Predict first pass after a certain time.
  * \param sat Pointer to the satellite data.
  * \param qth Pointer to the location data.
@@ -630,6 +670,12 @@ static pass_t  *get_pass_engine(sat_t * sat_in, qth_t * qth, gdouble start,
             }
 
             pass->details = g_slist_reverse(pass->details);
+
+            /* the highest point is usually between two entries */
+            if (max_el > 0.0)
+                find_max_el(sat, qth, MAX(aos, tca - step),
+                            MIN(los, tca + step), &tca, &max_el,
+                            &pass->maxel_az);
 
             /* calculate satellite data */
             predict_calc(sat, qth, pass->los);
