@@ -136,6 +136,7 @@ const gfloat    SAT_LIST_COL_XALIGN[SAT_LIST_COL_NUMBER] = {
     0.0,                        // phase
     1.0,                        // orbit
     0.5,                        // visibility
+    0.5,                        // Decayed
     0.0,                        // Operational Status
 };
 
@@ -389,8 +390,6 @@ GtkWidget      *gtk_sat_list_new(GKeyFile * cfgdata, GHashTable * sats,
     filter = gtk_tree_model_filter_new(model, NULL);
     sortable = gtk_tree_model_sort_new_with_model(filter);
     satlist->sortable = sortable;
-    gtk_tree_model_filter_set_visible_column(GTK_TREE_MODEL_FILTER(filter),
-                                             SAT_LIST_COL_DECAY);
     gtk_tree_view_set_model(GTK_TREE_VIEW(satlist->treeview), sortable);
 
     /* We need a special sort function for AOS/LOS events that works
@@ -508,7 +507,7 @@ static void sat_list_add_satellites(gpointer key, gpointer value,
                        SAT_LIST_COL_PHASE, sat->phase,
                        SAT_LIST_COL_ORBIT, sat->orbit, 
                        SAT_LIST_COL_STAT_OPERATIONAL, (char *) sat->tle.status,
-                       SAT_LIST_COL_DECAY, !decayed(sat), -1);
+                       SAT_LIST_COL_DECAY, decayed(sat), -1);
 }
 
 /** Update satellites */
@@ -617,7 +616,7 @@ static gboolean sat_list_update_sats(GtkTreeModel * model, GtkTreePath * path,
                            SAT_LIST_COL_MA, sat->ma,
                            SAT_LIST_COL_PHASE, sat->phase,
                            SAT_LIST_COL_ORBIT, sat->orbit,
-                           SAT_LIST_COL_DECAY, !decayed(sat),
+                           SAT_LIST_COL_DECAY, decayed(sat),
                            SAT_LIST_COL_BOLD,
                            (sat->el >
                             0.0) ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL,
