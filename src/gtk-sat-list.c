@@ -113,28 +113,28 @@ const gchar    *SAT_LIST_COL_HINT[SAT_LIST_COL_NUMBER] = {
 const gfloat    SAT_LIST_COL_XALIGN[SAT_LIST_COL_NUMBER] = {
     0.0,                        // name
     0.5,                        // catnum
-    1.0,                        // az
-    1.0,                        // el
+    0.5,                        // az
+    0.5,                        // el
     0.5,                        // direction
-    0.0,                        // RA
-    0.0,                        // dec
-    1.0,                        // range
-    1.0,                        // range rate
+    0.5,                        // RA
+    0.5,                        // dec
+    0.5,                        // range
+    0.5,                        // range rate
     0.5,                        // next event
     0.5,                        // AOS
     0.5,                        // LOS
-    1.0,                        // lat
-    1.0,                        // lon
+    0.5,                        // lat
+    0.5,                        // lon
     0.5,                        // SSP
     0.5,                        // footprint
-    1.0,                        // alt
-    0.0,                        // vel
-    0.0,                        // doppler
-    0.0,                        // loss
-    0.0,                        // delay
-    0.0,                        // MA
-    0.0,                        // phase
-    1.0,                        // orbit
+    0.5,                        // alt
+    0.5,                        // vel
+    0.5,                        // doppler
+    0.5,                        // loss
+    0.5,                        // delay
+    0.5,                        // MA
+    0.5,                        // phase
+    0.0,                        // orbit
     0.5,                        // visibility
     0.5,                        // Decayed
     0.0,                        // Operational Status
@@ -372,7 +372,7 @@ GtkWidget      *gtk_sat_list_new(GKeyFile * cfgdata, GHashTable * sats,
         gtk_tree_view_insert_column(GTK_TREE_VIEW(satlist->treeview), column, -1);
 
         /* only aligns the headers */
-        gtk_tree_view_column_set_alignment(column, 0.5);
+        gtk_tree_view_column_set_alignment(column, SAT_LIST_COL_XALIGN[i]);
 
         /* set sort id */
         gtk_tree_view_column_set_sort_column_id(column, i);
