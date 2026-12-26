@@ -17,6 +17,7 @@ Changes in version 2.8 (TBD)
  - Fixed incorrect decayed status in list view (#165)
  - Improved text alilgnment in list view (#111)
  - Fixed LOS info not visible in polar view
+ - Fixed crash in native windows builds (#450)
  
  
 Changes in version 2.7 (1 Nov 2026)
