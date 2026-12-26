@@ -26,10 +26,30 @@
 #include <build-config.h>
 #endif
 #include <glib.h>
+#include <glib/gstdio.h>
 #include <locale.h>
 #include <stdlib.h>
 
 #include "compat.h"
+
+
+/* UTF8-safe fopen() */
+FILE *gpredict_fopen(const gchar *utf8name, const gchar *mode)
+{
+#ifdef G_OS_WIN32
+    gunichar2 *wname = g_utf8_to_utf16(utf8name, -1, NULL, NULL, NULL);
+    gunichar2 *wmode = g_utf8_to_utf16(mode, -1, NULL, NULL, NULL);
+    FILE      *f = NULL;
+
+    if (wname && wmode)
+        f = _wfopen((const wchar_t *) wname, (const wchar_t *) wmode);
+    g_free(wname);
+    g_free(wmode);
+    return f;
+#else
+    return g_fopen(utf8name, mode);
+#endif
+}
 
 /*
  * Get data directory.

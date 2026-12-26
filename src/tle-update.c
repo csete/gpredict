@@ -582,7 +582,7 @@ void tle_update_from_network(gboolean silent,
                                       G_DIR_SEPARATOR_S, G_DIR_SEPARATOR_S, i);
 
 #ifdef HAVE_WIN32_FETCH
-            FILE *outfile = g_fopen(locfile, "wb");
+            FILE *outfile = gpredict_fopen(locfile, "wb");
             if (outfile != NULL)
             {
                 res = win32_fetch(curfile, outfile, proxy, "gpredict/win32");
@@ -839,7 +839,7 @@ static gint read_fresh_tle(const gchar * dir, const gchar * fnam,
      */
 
     path = g_strconcat(dir, G_DIR_SEPARATOR_S, fnam, NULL);
-    fp = g_fopen(path, "r");
+    fp = gpredict_fopen(path, "r");
     if (fp != NULL)
     {
         /* Prepare .cat file for sync while we read data */
@@ -850,7 +850,7 @@ static gint read_fresh_tle(const gchar * dir, const gchar * fnam,
         g_free(catname);
 
         /* read category name for catfile */
-        catfile = g_fopen(catpath, "r");
+        catfile = gpredict_fopen(catpath, "r");
         if (catfile != NULL)
         {
             b = fgets(category, 80, catfile);
@@ -874,7 +874,7 @@ static gint read_fresh_tle(const gchar * dir, const gchar * fnam,
         /* reopen a new catfile and write category name */
         if (catsync)
         {
-            catfile = g_fopen(catpath, "w");
+            catfile = gpredict_fopen(catpath, "w");
             if (catfile != NULL)
             {
                 fputs(category, catfile);

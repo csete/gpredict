@@ -2,6 +2,9 @@
 #ifndef COMPAT_H
 #define COMPAT_H 1
 
+#include <stdio.h>
+
+FILE *gpredict_fopen(const gchar *utf8name, const gchar *mode);
 gchar *get_data_dir(void);
 gchar *get_ca_bundle(void);
 gchar *get_maps_dir(void);
