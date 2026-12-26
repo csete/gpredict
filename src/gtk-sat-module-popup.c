@@ -1058,6 +1058,7 @@ gboolean module_window_config_cb(GtkWidget * widget, GdkEventConfigure * event,
 {
     GtkSatModule   *module = GTK_SAT_MODULE(data);
     gint            x, y, w, h;
+    gint            win_w, win_h;
 
     /* data is only useful when window is visible */
     if (gtk_widget_get_visible(widget))
@@ -1074,6 +1075,11 @@ gboolean module_window_config_cb(GtkWidget * widget, GdkEventConfigure * event,
     }
 #endif
 
+    /* Do not use event->width and event->height: with client-side decorations
+       (e.g. GNOME on Wayland) they include the header bar and shadows, while
+       gtk_window_set_default_size() expects the size without them. */
+    gtk_window_get_size(GTK_WINDOW(widget), &win_w, &win_h);
+
     /* don't save off-screen positioning */
     /* gtk_menu_popup got deprecated in 3.22, first available in Ubuntu 18.04 */
 #if GTK_MINOR_VERSION < 22
@@ -1081,13 +1087,16 @@ gboolean module_window_config_cb(GtkWidget * widget, GdkEventConfigure * event,
     h = gdk_screen_height();
 #else
     GdkRectangle    work_area;
-    gdk_monitor_get_workarea(gdk_display_get_primary_monitor(gdk_display_get_default()),
+    /* there is no primary monitor on Wayland, so use the window's monitor */
+    gdk_monitor_get_workarea(gdk_display_get_monitor_at_window(
+                                 gtk_widget_get_display(widget),
+                                 gtk_widget_get_window(widget)),
                              &work_area);
     w = work_area.width;
     h = work_area.height;
 #endif
 
-    if (x < 0 || y < 0 || x + event->width > w || y + event->height > h)
+    if (x < 0 || y < 0 || x + win_w > w || y + win_h > h)
     {
         return FALSE;
     }
@@ -1098,9 +1107,9 @@ gboolean module_window_config_cb(GtkWidget * widget, GdkEventConfigure * event,
     g_key_file_set_integer(module->cfgdata, MOD_CFG_GLOBAL_SECTION,
                            MOD_CFG_WIN_POS_Y, y);
     g_key_file_set_integer(module->cfgdata, MOD_CFG_GLOBAL_SECTION,
-                           MOD_CFG_WIN_WIDTH, event->width);
+                           MOD_CFG_WIN_WIDTH, win_w);
     g_key_file_set_integer(module->cfgdata, MOD_CFG_GLOBAL_SECTION,
-                           MOD_CFG_WIN_HEIGHT, event->height);
+                           MOD_CFG_WIN_HEIGHT, win_h);
 
     /* continue to handle event normally */
     return FALSE;
