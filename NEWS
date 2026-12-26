@@ -14,6 +14,8 @@ Changes in version 2.8 (TBD)
  - Fixed tab order not restored in the module notebook (#231, #458)
  - Fixed incorrect elevation maximum in pass predictions (#173, #463)
  - Fixed application freeze in dual-rig mode when only one radio uses VFO mode (#464)
+ - Fixed incorrect decayed status in list view (#165)
+ - Improved text alilgnment in list view (#111)
  
  
 Changes in version 2.7 (1 Nov 2026)
