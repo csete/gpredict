@@ -731,10 +731,9 @@ static GtkWidget *mod_cfg_editor_create(const gchar * modname,
                      selector);
 
     /* quick sat selector tutorial label */
-    label = gtk_label_new(_("Double click on a satellite "
-                            "to move it to the other box."));
+    label = gtk_label_new(_("Use arrows or double click on a satellite."));
     gtk_label_set_line_wrap(GTK_LABEL(label), TRUE);
-    g_object_set(label, "xalign", 0.0f, "yalign", 1.0f, NULL);
+    g_object_set(label, "xalign", 0.0f, "yalign", 0.5f, NULL);
 
     frame = gtk_frame_new(NULL);
     gtk_container_add(GTK_CONTAINER(frame), swin);
@@ -747,7 +746,7 @@ static GtkWidget *mod_cfg_editor_create(const gchar * modname,
     gtk_grid_attach(GTK_GRID(grid), addbut, 4, 4, 1, 1);
     gtk_grid_attach(GTK_GRID(grid), delbut, 4, 5, 1, 1);
     gtk_grid_attach(GTK_GRID(grid), label, 5, 0, 3, 2);
-    gtk_grid_attach(GTK_GRID(grid), frame, 5, 2, 4, 6);
+    gtk_grid_attach(GTK_GRID(grid), frame, 5, 2, 3, 6);
     gtk_box_pack_start(GTK_BOX(vbox), grid, TRUE, TRUE, 10);
 
     gtk_widget_show_all(vbox);
