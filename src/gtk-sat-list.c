@@ -352,7 +352,9 @@ GtkWidget      *gtk_sat_list_new(GKeyFile * cfgdata, GHashTable * sats,
     for (i = 0; i < SAT_LIST_COL_NUMBER; i++)
     {
         renderer = gtk_cell_renderer_text_new();
-        g_object_set(G_OBJECT(renderer), "xalign", SAT_LIST_COL_XALIGN[i],
+        g_object_set(G_OBJECT(renderer),
+                     "xalign", SAT_LIST_COL_XALIGN[i],
+                     "xpad", 5,     /* pixel on both left and right */
                      NULL);
 
         /* in win32 use special font for direction column because default font
