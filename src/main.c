@@ -371,6 +371,7 @@ static gboolean gpredict_app_config(GtkWidget * widget,
                                     gpointer data)
 {
     gint            x, y, w, h;
+    gint            win_w, win_h;
 
     (void)data;
 
@@ -388,6 +389,11 @@ static gboolean gpredict_app_config(GtkWidget * widget,
         return FALSE;
     }
 #endif
+
+    /* Do not use event->width and event->height: with client-side decorations
+       (e.g. GNOME on Wayland) they include the header bar and shadows, while
+       gtk_window_set_default_size() expects the size without them. */
+    gtk_window_get_size(GTK_WINDOW(widget), &win_w, &win_h);
 
     /* don't save off-screen positioning */
     /* gtk_menu_popup got deprecated in 3.22, first available in Ubuntu 18.04 */
@@ -410,7 +416,7 @@ static gboolean gpredict_app_config(GtkWidget * widget,
     h = work_area.height;
 #endif
 
-    if (x < 0 || y < 0 || x + event->width > w || y + event->height > h)
+    if (x < 0 || y < 0 || x + win_w > w || y + win_h > h)
     {
         return FALSE;
     }
@@ -418,8 +424,8 @@ static gboolean gpredict_app_config(GtkWidget * widget,
     /* store the position and size */
     sat_cfg_set_int(SAT_CFG_INT_WINDOW_POS_X, x);
     sat_cfg_set_int(SAT_CFG_INT_WINDOW_POS_Y, y);
-    sat_cfg_set_int(SAT_CFG_INT_WINDOW_WIDTH, event->width);
-    sat_cfg_set_int(SAT_CFG_INT_WINDOW_HEIGHT, event->height);
+    sat_cfg_set_int(SAT_CFG_INT_WINDOW_WIDTH, win_w);
+    sat_cfg_set_int(SAT_CFG_INT_WINDOW_HEIGHT, win_h);
 
     /* continue to handle event normally */
     return FALSE;
