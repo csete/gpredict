@@ -1056,6 +1056,7 @@ static void delete_cb(GtkWidget * menuitem, gpointer data)
 gboolean module_window_config_cb(GtkWidget * widget, GdkEventConfigure * event,
                                  gpointer data)
 {
+    (void)          event;
     GtkSatModule   *module = GTK_SAT_MODULE(data);
     gint            x, y, w, h;
     gint            win_w, win_h;

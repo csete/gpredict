@@ -370,6 +370,7 @@ static gboolean gpredict_app_config(GtkWidget * widget,
                                     GdkEventConfigure * event,
                                     gpointer data)
 {
+    (void)          event;
     gint            x, y, w, h;
     gint            win_w, win_h;
 
