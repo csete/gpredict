@@ -5,6 +5,7 @@ gpredict
 sgpsdp/test-001
 sgpsdp/test-002
 test-passes
+test-trsp
 .deps
 *.log
 *.trs

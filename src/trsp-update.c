@@ -92,6 +92,7 @@ typedef struct {
 typedef struct {
     guint           catnum;     /* Catalog number. */
     guint           numtrsp;    /* Number of transponders. */
+    GHashTable     *names;      /* Transponder names used in the file. */
 } new_trsp_t;
 
 #ifndef HAVE_WIN32_FETCH
@@ -136,7 +137,44 @@ static void free_new_trsp(gpointer data)
 
     mtrsp = (new_trsp_t *) data;
 
+    g_hash_table_destroy(mtrsp->names);
     g_free(mtrsp);
+}
+
+/**
+ * Create a transponder name that is unique within a trsp file.
+ *
+ * @param names The names that are already used in the file. The new name is
+ *              added to it.
+ * @param description The description of the transponder.
+ * @return The new name, should be freed with g_free when no longer needed.
+ *
+ * The names are used as group names in the trsp file. If two transponders have
+ * the same name they are read as one, and square brackets in a name make the
+ * whole file unreadable.
+ */
+static gchar   *create_unique_name(GHashTable * names,
+                                   const gchar * description)
+{
+    gchar          *base;
+    gchar          *name;
+    guint           i;
+
+    base = g_strdup(description);
+    g_strdelimit(base, "[", '(');
+    g_strdelimit(base, "]", ')');
+
+    name = g_strdup(base);
+    for (i = 2; g_hash_table_contains(names, name); i++)
+    {
+        g_free(name);
+        name = g_strdup_printf("%s (%u)", base, i);
+    }
+
+    g_free(base);
+    g_hash_table_add(names, g_strdup(name));
+
+    return name;
 }
 
 void trsp_update_files(gchar * input_file)
@@ -157,6 +195,7 @@ void trsp_update_files(gchar * input_file)
 
     gchar          *userconfdir;
     gchar          *trspfile;
+    gchar          *trspname;
     gchar          *modesfile;
     gchar          *trspfolder;
 
@@ -339,6 +378,9 @@ void trsp_update_files(gchar * input_file)
                             ntrsp = g_try_new(new_trsp_t, 1);
                             ntrsp->catnum = m_trsp.catnum;
                             ntrsp->numtrsp = 1; //our first insertion of transponder to this file
+                            ntrsp->names =
+                                g_hash_table_new_full(g_str_hash, g_str_equal,
+                                                      g_free, NULL);
                             g_hash_table_insert(trsp_hash, key, ntrsp);
                             if (g_remove(trspfile))
                                 sat_log_log(SAT_LOG_LEVEL_ERROR,
@@ -356,7 +398,10 @@ void trsp_update_files(gchar * input_file)
                         ffile = g_fopen(trspfile, "a");
                         if (ffile != NULL)
                         {
-                            fprintf(ffile, "\n[%s]\n", m_trsp.description);
+                            trspname = create_unique_name(ntrsp->names,
+                                                          m_trsp.description);
+                            fprintf(ffile, "\n[%s]\n", trspname);
+                            g_free(trspname);
                             if (m_trsp.uplink_low > 0)
                                 fprintf(ffile, "UP_LOW=%lld\n",
                                         m_trsp.uplink_low);
@@ -393,6 +438,7 @@ void trsp_update_files(gchar * input_file)
     }                           // if(mfp)
 
     g_hash_table_destroy(modes_hash);
+    g_hash_table_destroy(trsp_hash);
 }
 
 /** Update MODES files from network. */

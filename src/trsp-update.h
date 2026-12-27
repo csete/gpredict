@@ -28,6 +28,7 @@
 
 #include <gtk/gtk.h>
 
+void            trsp_update_files(gchar * input_file);
 void            trsp_update_from_network(gboolean silent,
                                          GtkWidget * progress,
                                          GtkWidget * label1,
