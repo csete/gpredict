@@ -142,8 +142,8 @@ $(gpredict_res): $(top_srcdir)/win32/gpredict.rc \
 		--input=$(top_srcdir)/win32/gpredict.rc --output=$@
 endif
 
-check_PROGRAMS = test-passes
-TESTS = test-passes
+check_PROGRAMS = test-passes test-trsp
+TESTS = test-passes test-trsp
 
 test_passes_SOURCES = \
     sgpsdp/sgp4sdp4.c \
@@ -159,6 +159,17 @@ test_passes_SOURCES = \
     test-passes.c
 
 test_passes_LDADD = @PACKAGE_LIBS@
+
+test_trsp_SOURCES = \
+    nxjson/nxjson.c nxjson/nxjson.h \
+    compat.c compat.h \
+    gpredict-utils.c gpredict-utils.h \
+    strnatcmp.c strnatcmp.h \
+    trsp-conf.c trsp-conf.h \
+    trsp-update.c trsp-update.h \
+    test-trsp.c
+
+test_trsp_LDADD = @PACKAGE_LIBS@
 
 ## $(INTLLIBS)
 
