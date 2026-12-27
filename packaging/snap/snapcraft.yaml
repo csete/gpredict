@@ -16,7 +16,7 @@ apps:
 parts:
     gpredict:
         plugin: autotools
-        source: ../
+        source: ../../
         after: [desktop-gtk3]
         build-packages:
             - libgtk-3-dev
