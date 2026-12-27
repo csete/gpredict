@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gpredict\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 01:33+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/csete/gpredict/issues\n"
+"POT-Creation-Date: 2026-12-27 00:39+0100\n"
 "PO-Revision-Date: 2026-10-11 11:35+0200\n"
 "Last-Translator: Alexandru Csete <oz9aec@gmail.com>\n"
 "Language-Team: Danish <da@li.org>\n"
@@ -15,338 +15,325 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../src/about.c:69 ../src/gpredict-help.c:89
+#: src/about.c:69 src/gpredict-help.c:89
 #, c-format
 msgid "%s: Failed to load %s (%s)"
 msgstr "%s: Kunne ikke indlæse %s (%s)"
 
-#. create window title and file name for window icon
-#: ../src/about.c:117 ../src/main.c:240
+#: src/about.c:117 src/main.c:240
 msgid "Gpredict"
 msgstr "Gpredict"
 
-#: ../src/about.c:120
+#: src/about.c:120
 msgid "real time satellite tracking and orbit prediction program"
 msgstr "program til satellitsporing og baneberegning i realtid"
 
-#: ../src/about.c:123
+#: src/about.c:123
 #, c-format
 msgid "Copyright (C) 2001-%s Alexandru Csete OZ9AEC and contributors"
 msgstr "Copyright (C) 2001-%s Alexandru Csete OZ9AEC og bidragydere"
 
-#: ../src/about.c:151
+#: src/about.c:151
 msgid "translator-credits"
-msgstr ""
-"Launchpad Contributions:\n"
-"  Alexandru Csete https://launchpad.net/~alexc"
+msgstr "Alexandru Csete"
 
-#: ../src/first-time.c:180
+#: src/first-time.c:180
 #, c-format
 msgid "%s: Could not open %s."
 msgstr "%s: Kunne ikke åbne %s."
 
-#: ../src/first-time.c:204
+#: src/first-time.c:204
 #, c-format
 msgid "%s: Found at least one .qth file."
 msgstr "%s: Fandt mindst én .qth-fil."
 
-#: ../src/first-time.c:251
+#: src/first-time.c:251
 #, c-format
 msgid "%s: Failed to copy sample.qth"
 msgstr "%s: Kunne ikke kopiere sample.qth"
 
-#: ../src/first-time.c:258
+#: src/first-time.c:258
 #, c-format
 msgid "%s: Copied sample.qth to %s/"
 msgstr "%s: sample.qth kopieret til %s/"
 
-#: ../src/first-time.c:294 ../src/first-time.c:397 ../src/first-time.c:658
-#: ../src/first-time.c:707 ../src/first-time.c:781
+#: src/first-time.c:294 src/first-time.c:397 src/first-time.c:658
+#: src/first-time.c:707 src/first-time.c:781
 #, c-format
 msgid "%s: Check successful."
 msgstr "%s: Kontrol gennemført."
 
-#. try to create directory
-#: ../src/first-time.c:299 ../src/first-time.c:402 ../src/first-time.c:663
-#: ../src/first-time.c:712 ../src/first-time.c:786
+#: src/first-time.c:299 src/first-time.c:402 src/first-time.c:663
+#: src/first-time.c:712 src/first-time.c:786
 #, c-format
 msgid "%s: Check failed. Creating %s"
 msgstr "%s: Kontrol mislykkedes. Opretter %s"
 
-#: ../src/first-time.c:309 ../src/first-time.c:412 ../src/first-time.c:673
-#: ../src/first-time.c:721 ../src/first-time.c:795
+#: src/first-time.c:309 src/first-time.c:412 src/first-time.c:673
+#: src/first-time.c:721 src/first-time.c:795
 #, c-format
 msgid "%s: Failed to create %s"
 msgstr "%s: Kunne ikke oprette %s"
 
-#: ../src/first-time.c:314 ../src/first-time.c:417 ../src/first-time.c:678
-#: ../src/first-time.c:726 ../src/first-time.c:800
+#: src/first-time.c:314 src/first-time.c:417 src/first-time.c:678
+#: src/first-time.c:726 src/first-time.c:800
 #, c-format
 msgid "%s: Created %s."
 msgstr "%s: Oprettede %s."
 
-#: ../src/first-time.c:362
+#: src/first-time.c:362
 #, c-format
 msgid "%s: Failed to copy Amateur.mod"
 msgstr "%s: Kunne ikke kopiere Amateur.mod"
 
-#: ../src/first-time.c:369
+#: src/first-time.c:369
 #, c-format
 msgid "%s: Copied amateur.mod to %s/"
 msgstr "%s: amateur.mod kopieret til %s/"
 
-#: ../src/first-time.c:437
+#: src/first-time.c:437
 msgid "Copying satellite data to user config"
 msgstr "Kopierer satellitdata til brugerkonfiguration"
 
-#: ../src/first-time.c:450 ../src/gtk-sat-data.c:74
+#: src/first-time.c:450 src/gtk-sat-data.c:74
 #, c-format
 msgid "%s: Failed to load data from %s (%s)"
 msgstr "%s: Kunne ikke indlæse data fra %s (%s)"
 
-#: ../src/first-time.c:459
+#: src/first-time.c:459
 #, c-format
 msgid "%s: Found %d satellites in %s"
 msgstr "%s: Fandt %d satellitter i %s"
 
-#: ../src/first-time.c:469
+#: src/first-time.c:469
 #, c-format
 msgid "%s: %s.sat already exists. Skipped."
 msgstr "%s: %s.sat findes allerede. Sprunget over."
 
-#: ../src/first-time.c:524
+#: src/first-time.c:524
 #, c-format
 msgid "%s: Written %d new satellite to user config"
 msgstr "%s: Gemte %d nye satellitter i brugerkonfigurationen"
 
-#: ../src/first-time.c:542
+#: src/first-time.c:542
 msgid "Copying satellite categories to user config"
 msgstr "Kopierer satellitkategorier til brugerkonfiguration"
 
-#: ../src/first-time.c:552
+#: src/first-time.c:552
 #, c-format
 msgid "%s: Could not open %s (%s)."
 msgstr "%s: Kunne ikke åbne %s (%s)."
 
-#: ../src/first-time.c:582
+#: src/first-time.c:582
 #, c-format
 msgid "%s: Failed to copy %s"
 msgstr "%s: Kunne ikke kopiere %s"
 
-#: ../src/first-time.c:588
+#: src/first-time.c:588
 #, c-format
 msgid "%s: Successfully copied %s"
 msgstr "%s: Kopierede %s"
 
-#: ../src/gpredict-help.c:100
+#: src/gpredict-help.c:100
 #, c-format
 msgid "%s: Error reading %s (%s)"
 msgstr "%s: Fejl under læsning af %s (%s)"
 
-#. create and show dialogue with textbuffer
-#: ../src/gpredict-help.c:136
+#: src/gpredict-help.c:136
 #, c-format
 msgid "Gpredict Info: %s"
 msgstr "Gpredict Info: %s"
 
-#: ../src/gpredict-utils.c:241 ../src/gpredict-utils.c:280
-#: ../src/gpredict-utils.c:328 ../src/gpredict-utils.c:370
+#: src/gpredict-utils.c:241 src/gpredict-utils.c:280 src/gpredict-utils.c:328
+#: src/gpredict-utils.c:370
 #, c-format
 msgid "%s:%s: %s called with color = NULL"
 msgstr "%s:%s: %s kaldt med color = NULL"
 
-#: ../src/gpredict-utils.c:287
+#: src/gpredict-utils.c:287
 #, c-format
 msgid "%s:%s: %s called with alpha = NULL"
 msgstr "%s:%s: %s kaldt med alpha = NULL"
 
-#: ../src/gpredict-utils.c:334
+#: src/gpredict-utils.c:334
 #, c-format
 msgid "%s:%s: %s called with rgb = NULL"
 msgstr "%s:%s: %s kaldt med rgb = NULL"
 
-#: ../src/gpredict-utils.c:376
+#: src/gpredict-utils.c:376
 #, c-format
 msgid "%s:%s: %s called with rgba = NULL"
 msgstr "%s:%s: %s kaldt med rgba = NULL"
 
-#: ../src/gpredict-utils.c:493
+#: src/gpredict-utils.c:493
 #, c-format
 msgid "%s: Error writing config data (%s)."
 msgstr "%s: Fejl under skrivning af konfigurationsdata (%s)."
 
-#: ../src/gpredict-utils.c:521 ../src/gpredict-utils.c:539
-#: ../src/gpredict-utils.c:558 ../src/gpredict-utils.c:577
+#: src/gpredict-utils.c:521 src/gpredict-utils.c:539 src/gpredict-utils.c:558
+#: src/gpredict-utils.c:577
 #, c-format
 msgid "%s called with gdk_rgba = NULL"
 msgstr "%s kaldt med gdk_rgba = NULL"
 
-#: ../src/gtk-azel-plot.c:355 ../src/gtk-event-list.c:54
-#: ../src/gtk-sat-list.c:52 ../src/sat-pass-dialogs.c:99
+#: src/gtk-azel-plot.c:355 src/gtk-event-list.c:54 src/gtk-sat-list.c:52
+#: src/sat-pass-dialogs.c:99
 msgid "Az"
 msgstr "Az"
 
-#: ../src/gtk-azel-plot.c:365 ../src/gtk-event-list.c:55
-#: ../src/gtk-sat-list.c:53 ../src/sat-pass-dialogs.c:100
+#: src/gtk-azel-plot.c:365 src/gtk-event-list.c:55 src/gtk-sat-list.c:53
+#: src/sat-pass-dialogs.c:100
 msgid "El"
 msgstr "El"
 
-#: ../src/gtk-azel-plot.c:375
+#: src/gtk-azel-plot.c:375
 msgid "Local Time"
 msgstr "Lokaltid"
 
-#: ../src/gtk-azel-plot.c:376 ../src/gtk-sky-glance.c:379
-#: ../src/pass-to-txt.c:155
+#: src/gtk-azel-plot.c:376 src/gtk-sky-glance.c:379 src/pass-to-txt.c:155
 msgid "UTC"
 msgstr "UTC"
 
-#: ../src/gtk-event-list.c:52 ../src/gtk-rig-ctrl.c:1218
-#: ../src/gtk-rot-ctrl.c:1376 ../src/gtk-sat-list.c:50
+#: src/gtk-event-list.c:52 src/gtk-rig-ctrl.c:1224 src/gtk-rot-ctrl.c:1376
+#: src/gtk-sat-list.c:50
 msgid "Satellite"
 msgstr "Satellit"
 
-#: ../src/gtk-event-list.c:53 ../src/gtk-sat-list.c:51
-#: ../src/gtk-sat-selector.c:469 ../src/mod-cfg.c:522
+#: src/gtk-event-list.c:53 src/gtk-sat-list.c:51 src/gtk-sat-selector.c:469
+#: src/mod-cfg.c:522
 msgid "Catnum"
 msgstr "Katnr."
 
-#: ../src/gtk-event-list.c:56
+#: src/gtk-event-list.c:56
 msgid "Event"
 msgstr "Hændelse"
 
-#: ../src/gtk-event-list.c:57
+#: src/gtk-event-list.c:57
 msgid "AOS/LOS"
 msgstr "AOS/LOS"
 
-#: ../src/gtk-event-list.c:58 ../src/gtk-sat-list.c:75
-#: ../src/gtk-sat-list.c:108
+#: src/gtk-event-list.c:58 src/gtk-sat-list.c:75 src/gtk-sat-list.c:108
 msgid "Decayed"
 msgstr "Deorbiteret"
 
-#. should never be seen
-#: ../src/gtk-event-list.c:59 ../src/gtk-sat-list.c:77
+#: src/gtk-event-list.c:59 src/gtk-sat-list.c:77
 msgid "BOLD"
 msgstr "BOLD"
 
-#. Satellite name
-#: ../src/gtk-event-list.c:64 ../src/gtk-sat-list.c:83
-#: ../src/sat-pref-map-view.c:840 ../src/sat-pref-polar-view.c:413
+#: src/gtk-event-list.c:64 src/gtk-sat-list.c:83 src/sat-pref-map-view.c:840
+#: src/sat-pref-polar-view.c:413
 msgid "Satellite Name"
 msgstr "Satellitnavn"
 
-#: ../src/gtk-event-list.c:65 ../src/gtk-sat-list.c:84
+#: src/gtk-event-list.c:65 src/gtk-sat-list.c:84
 msgid "Catalogue Number"
 msgstr "Katalognummer"
 
-#: ../src/gtk-event-list.c:66 ../src/gtk-rot-ctrl.c:647
-#: ../src/gtk-sat-list.c:85 ../src/gtk-single-sat.c:45
-#: ../src/sat-pass-dialogs.c:122
+#: src/gtk-event-list.c:66 src/gtk-rot-ctrl.c:647 src/gtk-sat-list.c:85
+#: src/gtk-single-sat.c:45 src/sat-pass-dialogs.c:122
 msgid "Azimuth"
 msgstr "Azimut"
 
-#: ../src/gtk-event-list.c:67 ../src/gtk-rot-ctrl.c:682
-#: ../src/gtk-sat-list.c:86 ../src/gtk-single-sat.c:46
-#: ../src/sat-pass-dialogs.c:123
+#: src/gtk-event-list.c:67 src/gtk-rot-ctrl.c:682 src/gtk-sat-list.c:86
+#: src/gtk-single-sat.c:46 src/sat-pass-dialogs.c:123
 msgid "Elevation"
 msgstr "Elevation"
 
-#: ../src/gtk-event-list.c:68
+#: src/gtk-event-list.c:68
 msgid "Next event type (A: AOS, L: LOS)"
 msgstr "Næste hændelsestype (A: AOS, L: LOS)"
 
-#: ../src/gtk-event-list.c:69
+#: src/gtk-event-list.c:69
 msgid "Countdown until next event"
 msgstr "Nedtælling til næste hændelse"
 
-#: ../src/gtk-event-list.c:365
+#: src/gtk-event-list.c:365
 #, c-format
 msgid "%s: Invalid GtkEventList!"
 msgstr "%s: Ugyldig GtkEventList!"
 
-#. satellite not tracked anymore => remove
-#: ../src/gtk-event-list.c:426 ../src/gtk-sat-list.c:596
+#: src/gtk-event-list.c:426 src/gtk-sat-list.c:597
 #, c-format
 msgid "%s: Failed to get data for #%d."
 msgstr "%s: Kunne ikke hente data for #%d."
 
-#: ../src/gtk-event-list.c:432 ../src/gtk-sat-list.c:601
+#: src/gtk-event-list.c:432 src/gtk-sat-list.c:602
 #, c-format
 msgid "%s: Satellite #%d removed from list."
 msgstr "%s: Satellit #%d blev fjernet fra listen."
 
-#: ../src/gtk-event-list.c:535 ../src/sat-pass-dialogs.c:59
-#: ../src/sat-pref-rig-editor.c:485
+#: src/gtk-event-list.c:535 src/sat-pass-dialogs.c:59
+#: src/sat-pref-rig-editor.c:485
 msgid "LOS"
 msgstr "LOS"
 
-#: ../src/gtk-event-list.c:539 ../src/sat-pass-dialogs.c:57
-#: ../src/sat-pref-rig-editor.c:480
+#: src/gtk-event-list.c:539 src/sat-pass-dialogs.c:57
+#: src/sat-pref-rig-editor.c:480
 msgid "AOS"
 msgstr "AOS"
 
-#: ../src/gtk-event-list.c:567 ../src/tle-update.c:1356
-#: ../src/trsp-update.c:729
+#: src/gtk-event-list.c:567 src/tle-update.c:1391 src/trsp-update.c:755
 msgid "Never"
 msgstr "Aldrig"
 
-#: ../src/gtk-event-list.c:673 ../src/gtk-sat-list.c:1216
+#: src/gtk-event-list.c:673 src/gtk-sat-list.c:1217
 #, c-format
 msgid "%s: FIXME I am not implemented"
 msgstr "%s: FIXME Jeg er ikke implementeret"
 
-#: ../src/gtk-event-list.c:759 ../src/gtk-event-list.c:793
-#: ../src/gtk-sat-list.c:1311 ../src/gtk-sat-list.c:1344
+#: src/gtk-event-list.c:759 src/gtk-event-list.c:793 src/gtk-sat-list.c:1312
+#: src/gtk-sat-list.c:1345
 #, c-format
 msgid "%s:%d Failed to get data for %d."
 msgstr "%s:%d Kunne ikke hente data for %d."
 
-#: ../src/gtk-event-list.c:805 ../src/gtk-sat-list.c:1357
-#: ../src/sat-pass-dialogs.c:1313 ../src/sat-pass-dialogs.c:1363
+#: src/gtk-event-list.c:805 src/gtk-sat-list.c:1358 src/sat-pass-dialogs.c:1313
+#: src/sat-pass-dialogs.c:1363
 #, c-format
 msgid "%s:%d: There is no selection; skip popup."
 msgstr "%s:%d: Der er intet valg; springer popup over."
 
-#: ../src/gtk-event-list.c:849
+#: src/gtk-event-list.c:849
 #, c-format
 msgid "%s: GtkEventList has not child with index %d"
 msgstr "%s: GtkEventList har intet underelement med indeks %d"
 
-#: ../src/gtk-freq-knob.c:329 ../src/gtk-rot-knob.c:512
+#: src/gtk-freq-knob.c:329 src/gtk-rot-knob.c:512
 msgid "Use mouse buttons and wheel to change value"
 msgstr "Brug museknapper og hjul til at ændre værdien"
 
-#: ../src/gtk-polar-plot.c:378
+#: src/gtk-polar-plot.c:378
 #, c-format
 msgid "%s:%d: Incorrect polar plot orientation."
 msgstr "%s:%d: Ugyldig orientering af det polære diagram."
 
-#: ../src/gtk-polar-plot.c:505 ../src/gtk-polar-view.c:425
+#: src/gtk-polar-plot.c:505 src/gtk-polar-view.c:425
 msgid "N"
 msgstr "N"
 
-#: ../src/gtk-polar-plot.c:514 ../src/gtk-polar-view.c:434
+#: src/gtk-polar-plot.c:514 src/gtk-polar-view.c:434
 msgid "E"
 msgstr "Ø"
 
-#: ../src/gtk-polar-plot.c:523 ../src/gtk-polar-view.c:443
+#: src/gtk-polar-plot.c:523 src/gtk-polar-view.c:443
 msgid "S"
 msgstr "S"
 
-#: ../src/gtk-polar-plot.c:532 ../src/gtk-polar-view.c:452
+#: src/gtk-polar-plot.c:532 src/gtk-polar-view.c:452
 msgid "W"
 msgstr "V"
 
-#: ../src/gtk-polar-view.c:932
+#: src/gtk-polar-view.c:946
 #, c-format
 msgid "LOS in %02d:%02d:%02d"
 msgstr "LOS om %02d:%02d:%02d"
 
-#: ../src/gtk-polar-view.c:934
+#: src/gtk-polar-view.c:948
 #, c-format
 msgid "LOS in %02d:%02d"
 msgstr "LOS om %02d:%02d"
 
-#: ../src/gtk-polar-view.c:992
+#: src/gtk-polar-view.c:1006
 #, c-format
 msgid ""
 "Next: %s\n"
@@ -355,7 +342,7 @@ msgstr ""
 "Næste: %s\n"
 "om %02d:%02d:%02d"
 
-#: ../src/gtk-polar-view.c:995
+#: src/gtk-polar-view.c:1009
 #, c-format
 msgid ""
 "Next: %s\n"
@@ -364,20 +351,20 @@ msgstr ""
 "Næste: %s\n"
 "om %02d:%02d"
 
-#: ../src/gtk-polar-view.c:1004 ../src/gtk-sat-map.c:999
+#: src/gtk-polar-view.c:1018 src/gtk-sat-map.c:999
 #, c-format
 msgid "%s: Can not find NEXT satellite."
 msgstr "%s: Kan ikke finde næste satellit."
 
-#: ../src/gtk-polar-view.c:1007 ../src/gtk-sat-map.c:1002
+#: src/gtk-polar-view.c:1021 src/gtk-sat-map.c:1002
 msgid "Next: ERR"
 msgstr "Næste: FEJL"
 
-#: ../src/gtk-polar-view.c:1013 ../src/gtk-sat-map.c:1008
+#: src/gtk-polar-view.c:1027 src/gtk-sat-map.c:1008
 msgid "Next: N/A"
 msgstr "Næste: N/A"
 
-#: ../src/gtk-polar-view.c:1096
+#: src/gtk-polar-view.c:1110
 #, c-format
 msgid ""
 "%s\n"
@@ -386,69 +373,64 @@ msgstr ""
 "%s\n"
 "Altid inden for rækkevidde"
 
-#: ../src/gtk-polar-view.c:1125
+#: src/gtk-polar-view.c:1139
 #, c-format
 msgid "%s:%s: Updating satellite pass SAT:%d Q:%d T:%d\n"
 msgstr "%s:%s: Opdaterer satellitpassage SAT:%d Q:%d T:%d\n"
 
-#: ../src/gtk-polar-view.c:1189 ../src/gtk-sat-map.c:1730
+#: src/gtk-polar-view.c:1203 src/gtk-sat-map.c:1730
 #, c-format
 msgid "%s: Cannot allocate memory for satellite %d."
 msgstr "%s: Kan ikke allokere hukommelse til satellit %d."
 
-#: ../src/gtk-polar-view.c:1211 ../src/gtk-polar-view-popup.c:161
-#: ../src/gtk-polar-view-popup.c:214 ../src/gtk-sat-map-popup.c:174
-#: ../src/gtk-sat-map-popup.c:236 ../src/gtk-sat-map-popup.c:283
+#: src/gtk-polar-view.c:1225 src/gtk-polar-view-popup.c:161
+#: src/gtk-polar-view-popup.c:214 src/gtk-sat-map-popup.c:174
+#: src/gtk-sat-map-popup.c:236 src/gtk-sat-map-popup.c:283
 #, c-format
 msgid "%s:%d: Failed to get satellite object."
 msgstr "%s:%d: Kunne ikke hente satellitobjekt."
 
-#: ../src/gtk-polar-view.c:1219
+#: src/gtk-polar-view.c:1233
 #, c-format
 msgid "%s:%d: Failed to get satellite pass."
 msgstr "%s:%d: Kunne ikke hente satellitpassage."
 
-#: ../src/gtk-polar-view.c:1232
+#: src/gtk-polar-view.c:1246
 #, c-format
 msgid "%s:%d: Pass had no points in it."
 msgstr "%s:%d: Passagen indeholdt ingen punkter."
 
-#: ../src/gtk-polar-view.c:1327
+#: src/gtk-polar-view.c:1341
 #, c-format
 msgid "%s Requested satellite (%d) is not within range"
 msgstr "%s Den anmodede satellit (%d) er ikke inden for rækkevidde"
 
-#: ../src/gtk-polar-view-popup.c:71 ../src/gtk-sat-list-popup.c:61
-#: ../src/gtk-sat-map-popup.c:75
+#: src/gtk-polar-view-popup.c:71 src/gtk-sat-list-popup.c:61
+#: src/gtk-sat-map-popup.c:75
 msgid "Satellite info"
 msgstr "Satellitinfo"
 
-#. show track
-#: ../src/gtk-polar-view-popup.c:99
+#: src/gtk-polar-view-popup.c:99
 msgid "Sky track"
 msgstr "Himmelspor"
 
-#: ../src/gtk-rig-ctrl.c:222
-#, c-format
+#: src/gtk-rig-ctrl.c:228
 msgid "AOS in"
 msgstr "AOS om"
 
-#: ../src/gtk-rig-ctrl.c:227
-#, c-format
+#: src/gtk-rig-ctrl.c:233
 msgid "LOS in"
 msgstr "LOS om"
 
-#: ../src/gtk-rig-ctrl.c:448
+#: src/gtk-rig-ctrl.c:454
 msgid "<b> Downlink </b>"
 msgstr "<b> Downlink </b>"
 
-#. Downlink doppler
-#. Uplink doppler
-#: ../src/gtk-rig-ctrl.c:465 ../src/gtk-rig-ctrl.c:532
+#: src/gtk-rig-ctrl.c:471 src/gtk-rig-ctrl.c:538
 msgid "Doppler:"
 msgstr "Doppler:"
 
-#: ../src/gtk-rig-ctrl.c:467 ../src/gtk-rig-ctrl.c:534
+#: src/gtk-rig-ctrl.c:473 src/gtk-rig-ctrl.c:540
 msgid ""
 "The Doppler shift according to the range rate and the currently selected "
 "downlink frequency"
@@ -456,100 +438,95 @@ msgstr ""
 "Dopplerforskydningen ud fra den relative hastigheden og den aktuelt valgte "
 "downlinkfrekvens"
 
-#: ../src/gtk-rig-ctrl.c:480 ../src/gtk-rig-ctrl.c:547
+#: src/gtk-rig-ctrl.c:486 src/gtk-rig-ctrl.c:553
 msgid "LO:"
 msgstr "LO:"
 
-#: ../src/gtk-rig-ctrl.c:515
+#: src/gtk-rig-ctrl.c:521
 msgid "<b> Uplink </b>"
 msgstr "<b> Uplink </b>"
 
-#: ../src/gtk-rig-ctrl.c:586
+#: src/gtk-rig-ctrl.c:592
 #, c-format
 msgid "%s:%s: GtkSatModule has no target satellite."
 msgstr "%s:%s: GtkSatModule har ingen målsatellit."
 
-#: ../src/gtk-rig-ctrl.c:595
+#: src/gtk-rig-ctrl.c:601
 #, c-format
 msgid "%s:%s: Satellite %d has %d transponder modes."
 msgstr "%s:%s: Satellit %d har %d transpondermodes."
 
-#: ../src/gtk-rig-ctrl.c:608
+#: src/gtk-rig-ctrl.c:614
 #, c-format
 msgid "%s:%s: Read transponder '%s' for satellite %d"
 msgstr "%s:%s: Læste transponder '%s' for satellit %d"
 
-#: ../src/gtk-rig-ctrl.c:650 ../src/gtk-rig-ctrl.c:1338
-#: ../src/gtk-rig-ctrl.c:1387 ../src/gtk-rot-ctrl.c:1444
-#: ../src/gtk-rot-ctrl.c:1575 ../src/sat-pref-rig.c:136
-#: ../src/sat-pref-rot.c:321
+#: src/gtk-rig-ctrl.c:656 src/gtk-rig-ctrl.c:1344 src/gtk-rig-ctrl.c:1393
+#: src/gtk-rot-ctrl.c:1444 src/gtk-rot-ctrl.c:1575 src/sat-pref-rig.c:136
+#: src/sat-pref-rot.c:321
 #, c-format
 msgid "%s:%d: Failed to open hwconf dir (%s)"
 msgstr "%s:%d: Kunne ikke åbne hwconf-mappen (%s)"
 
-#: ../src/gtk-rig-ctrl.c:774
+#: src/gtk-rig-ctrl.c:780
 #, c-format
 msgid "%s: Inconsistency detected in internal transponder data (%d,%d)"
 msgstr "%s: Inkonsistens fundet i de interne transponderdata (%d,%d)"
 
-#: ../src/gtk-rig-ctrl.c:832
+#: src/gtk-rig-ctrl.c:838
 #, c-format
 msgid "%s:%s: Primary device selected: %d"
 msgstr "%s:%s: Primær enhed valgt: %d"
 
-#: ../src/gtk-rig-ctrl.c:846 ../src/gtk-rig-ctrl.c:1234
+#: src/gtk-rig-ctrl.c:852 src/gtk-rig-ctrl.c:1240
 #, c-format
 msgid "%s:%d: Failed to allocate memory for radio config"
 msgstr "%s:%d: Kunne ikke allokere hukommelse til radiokonfiguration"
 
-#: ../src/gtk-rig-ctrl.c:856 ../src/gtk-rig-ctrl.c:978
+#: src/gtk-rig-ctrl.c:862 src/gtk-rig-ctrl.c:984
 #, c-format
 msgid "%s:%s: Loaded new radio configuration %s"
 msgstr "%s:%s: Indlæste ny radiokonfiguration %s"
 
-#. update LO widgets
-#: ../src/gtk-rig-ctrl.c:863 ../src/gtk-rig-ctrl.c:869
-#: ../src/gtk-rig-ctrl.c:922 ../src/gtk-rig-ctrl.c:946
-#: ../src/gtk-rig-ctrl.c:981
+#: src/gtk-rig-ctrl.c:869 src/gtk-rig-ctrl.c:875 src/gtk-rig-ctrl.c:928
+#: src/gtk-rig-ctrl.c:952 src/gtk-rig-ctrl.c:987
 #, c-format
 msgid "%.0f MHz"
 msgstr "%.0f MHz"
 
-#: ../src/gtk-rig-ctrl.c:887 ../src/gtk-rig-ctrl.c:988
+#: src/gtk-rig-ctrl.c:893 src/gtk-rig-ctrl.c:994
 #, c-format
 msgid "%s:%s: Failed to load radio configuration %s"
 msgstr "%s:%s: Kunne ikke indlæse radiokonfiguration %s"
 
-#: ../src/gtk-rig-ctrl.c:904
+#: src/gtk-rig-ctrl.c:910
 #, c-format
 msgid "%s:%s: Secondary device selected: %d"
 msgstr "%s:%s: Sekundær enhed valgt: %d"
 
-#: ../src/gtk-rig-ctrl.c:967
+#: src/gtk-rig-ctrl.c:973
 #, c-format
 msgid "%s:%s: Failed to allocate memory for radio config"
 msgstr "%s:%s: Kunne ikke allokere hukommelse til radiokonfiguration"
 
-#: ../src/gtk-rig-ctrl.c:1007 ../src/gtk-rig-ctrl.c:1676
-#: ../src/gtk-rot-ctrl.c:1234
+#: src/gtk-rig-ctrl.c:1013 src/gtk-rig-ctrl.c:1755 src/gtk-rot-ctrl.c:1234
 #, c-format
 msgid "%s: Controller does not have a valid configuration"
 msgstr "%s: Kontrolleren har ikke nogen gyldig konfiguration"
 
-#: ../src/gtk-rig-ctrl.c:1101 ../src/gtk-rot-ctrl.c:1320
+#: src/gtk-rig-ctrl.c:1107 src/gtk-rot-ctrl.c:1320
 msgid "Filter..."
 msgstr "Filtrér..."
 
-#: ../src/gtk-rig-ctrl.c:1118 ../src/gtk-rot-ctrl.c:1337
+#: src/gtk-rig-ctrl.c:1124 src/gtk-rot-ctrl.c:1337
 msgid "Select target object"
 msgstr "Vælg målobjekt"
 
-#. tracking button
-#: ../src/gtk-rig-ctrl.c:1124 ../src/gtk-rot-ctrl.c:1344
+#: src/gtk-rig-ctrl.c:1130 src/gtk-rot-ctrl.c:1344
 msgid "Track"
 msgstr "Følg"
 
-#: ../src/gtk-rig-ctrl.c:1126
+#: src/gtk-rig-ctrl.c:1132
 msgid ""
 "Track the satellite transponder.\n"
 "Enabling this button will apply Doppler correction to the frequency of the "
@@ -558,16 +535,15 @@ msgstr ""
 "Følg satellittens transponder.\n"
 "Hvis denne knap aktiveres, anvendes Doppler-korrektion på radioens frekvens."
 
-#: ../src/gtk-rig-ctrl.c:1134
+#: src/gtk-rig-ctrl.c:1140
 msgid "Select a transponder"
 msgstr "Vælg transponder"
 
-#. buttons
-#: ../src/gtk-rig-ctrl.c:1141
+#: src/gtk-rig-ctrl.c:1147
 msgid "T"
 msgstr "T"
 
-#: ../src/gtk-rig-ctrl.c:1143
+#: src/gtk-rig-ctrl.c:1149
 msgid ""
 "Tune the radio to this transponder. The uplink and downlink will be set to "
 "the center of the transponder passband. In case of beacons, only the "
@@ -577,11 +553,11 @@ msgstr ""
 "af transponderens passbånd. For beacons indstilles kun downlink til "
 "beaconens frekvens."
 
-#: ../src/gtk-rig-ctrl.c:1150
+#: src/gtk-rig-ctrl.c:1156
 msgid "L"
 msgstr "L"
 
-#: ../src/gtk-rig-ctrl.c:1152
+#: src/gtk-rig-ctrl.c:1158
 msgid ""
 "Lock the uplink and the downlink to each other. Whenever you change the "
 "downlink (in the controller or on the dial, the uplink will track it "
@@ -601,47 +577,42 @@ msgstr ""
 "funktion, bruges den aktuelle downlinkfrekvens som udgangspunkt for den nye "
 "uplinkfrekvens."
 
-#. Azimuth
-#: ../src/gtk-rig-ctrl.c:1173 ../src/gtk-rot-ctrl.c:1351
+#: src/gtk-rig-ctrl.c:1179 src/gtk-rot-ctrl.c:1351
 msgid "Az:"
 msgstr "Az:"
 
-#. Elevation
-#: ../src/gtk-rig-ctrl.c:1181 ../src/gtk-rot-ctrl.c:1360
+#: src/gtk-rig-ctrl.c:1187 src/gtk-rot-ctrl.c:1360
 msgid "El:"
 msgstr "El:"
 
-#. Range
-#: ../src/gtk-rig-ctrl.c:1189
+#: src/gtk-rig-ctrl.c:1195
 msgid " Range:"
 msgstr " Afstand:"
 
-#: ../src/gtk-rig-ctrl.c:1197 ../src/gtk-rig-ctrl.c:1200
+#: src/gtk-rig-ctrl.c:1203 src/gtk-rig-ctrl.c:1206
 msgid "This is the current distance between the satellite and the observer."
 msgstr "Den aktuelle afstand mellem satellitten og observatøren."
 
-#. Range rate
-#: ../src/gtk-rig-ctrl.c:1204
+#: src/gtk-rig-ctrl.c:1210
 msgid " Rate:"
 msgstr " Hastighed:"
 
-#: ../src/gtk-rig-ctrl.c:1212 ../src/gtk-rig-ctrl.c:1215
+#: src/gtk-rig-ctrl.c:1218 src/gtk-rig-ctrl.c:1221
 msgid ""
 "The rate of change for the distance between the satellite and the observer."
 msgstr ""
 "Hastigheden, hvormed afstanden mellem satellitten og observatøren ændres."
 
-#: ../src/gtk-rig-ctrl.c:1248
+#: src/gtk-rig-ctrl.c:1254
 #, c-format
 msgid "%s:%d: Error reading radio configuration %s"
 msgstr "%s:%d: Fejl under læsning af radiokonfiguration %s"
 
-#. Primary device
-#: ../src/gtk-rig-ctrl.c:1290
+#: src/gtk-rig-ctrl.c:1296
 msgid "1. Device:"
 msgstr "1. Enhed:"
 
-#: ../src/gtk-rig-ctrl.c:1296
+#: src/gtk-rig-ctrl.c:1302
 msgid ""
 "Select primary radio device.This device will be used for downlink and uplink "
 "unless you select a secondary device for uplink"
@@ -649,12 +620,11 @@ msgstr ""
 "Vælg den primære radio. Denne enhed bruges til både downlink og uplink, "
 "medmindre du vælger en sekundær enhed til uplink."
 
-#. Secondary device
-#: ../src/gtk-rig-ctrl.c:1351
+#: src/gtk-rig-ctrl.c:1357
 msgid "2. Device:"
 msgstr "2. Enhed:"
 
-#: ../src/gtk-rig-ctrl.c:1357
+#: src/gtk-rig-ctrl.c:1363
 msgid ""
 "Select secondary radio device\n"
 "This device will be used for uplink"
@@ -662,105 +632,117 @@ msgstr ""
 "Vælg den sekundære radio.\n"
 "Denne enhed bruges til uplink."
 
-#: ../src/gtk-rig-ctrl.c:1362 ../src/sat-pref-rig.c:262
-#: ../src/sat-pref-rig.c:271 ../src/sat-pref-rig-editor.c:364
+#: src/gtk-rig-ctrl.c:1368 src/sat-pref-rig.c:262 src/sat-pref-rig.c:271
+#: src/sat-pref-rig-editor.c:364
 msgid "None"
 msgstr "Ingen"
 
-#. Engage button
-#: ../src/gtk-rig-ctrl.c:1400 ../src/gtk-rot-ctrl.c:1458
+#: src/gtk-rig-ctrl.c:1406 src/gtk-rot-ctrl.c:1458
 msgid "Engage"
 msgstr "Aktiver"
 
-#: ../src/gtk-rig-ctrl.c:1402
+#: src/gtk-rig-ctrl.c:1408
 msgid "Engage the selected radio device"
 msgstr "Aktiver forbindelse til den valgte radio"
 
-#. cycle period
-#: ../src/gtk-rig-ctrl.c:1408 ../src/gtk-rot-ctrl.c:1474
+#: src/gtk-rig-ctrl.c:1414 src/gtk-rot-ctrl.c:1474
 msgid "Cycle:"
 msgstr "Cyklus:"
 
-#: ../src/gtk-rig-ctrl.c:1415
+#: src/gtk-rig-ctrl.c:1421
 msgid "This parameter controls the delay between commands sent to the rig."
 msgstr ""
 "Denne parameter bestemmer forsinkelsen mellem kommandoer, der sendes til "
 "radioen."
 
-#: ../src/gtk-rig-ctrl.c:1421 ../src/gtk-rot-ctrl.c:1487
+#: src/gtk-rig-ctrl.c:1427 src/gtk-rot-ctrl.c:1487
 msgid "msec"
 msgstr "msek"
 
-#: ../src/gtk-rig-ctrl.c:1425 ../src/gtk-rot-ctrl.c:1515
+#: src/gtk-rig-ctrl.c:1431 src/gtk-rot-ctrl.c:1515
 msgid "Settings"
 msgstr "Indstillinger"
 
-#: ../src/gtk-rig-ctrl.c:1442
+#: src/gtk-rig-ctrl.c:1448
 msgid "<span size='large'><b>ΔT: 00:00:00</b></span>"
 msgstr "<span size='large'><b>ΔT: 00:00:00</b></span>"
 
-#: ../src/gtk-rig-ctrl.c:1445
+#: src/gtk-rig-ctrl.c:1451
 msgid "The time remaining until the next AOS or LOS event"
 msgstr "Tiden til næste AOS- eller LOS-hændelse"
 
-#: ../src/gtk-rig-ctrl.c:1478
+#: src/gtk-rig-ctrl.c:1493
+#, c-format
+msgid "%s: Failed to set socket timeout"
+msgstr "%s: Kunne ikke indstille timeout for socket"
+
+#: src/gtk-rig-ctrl.c:1534
+#, c-format
+msgid "%s: Discarded %d stale bytes from rigctld"
+msgstr "%s: Kasserede %d forældede bytes fra rigctld"
+
+#: src/gtk-rig-ctrl.c:1548
 #, c-format
 msgid "%s:%s: sending %d bytes to rigctld as \"%s\""
 msgstr "%s:%s: Sender %d bytes til rigctld som \"%s\""
 
-#: ../src/gtk-rig-ctrl.c:1484 ../src/gtk-rot-ctrl.c:167
+#: src/gtk-rig-ctrl.c:1557 src/gtk-rot-ctrl.c:167
 #, c-format
 msgid "%s: SIZE ERROR %d / %d"
 msgstr "%s: SIZE ERROR %d / %d"
 
-#: ../src/gtk-rig-ctrl.c:1489 ../src/gtk-rig-ctrl.c:1497
+#: src/gtk-rig-ctrl.c:1562 src/gtk-rig-ctrl.c:1576
 #, c-format
 msgid "%s: rigctld port closed"
 msgstr "%s: rigctld port lukket"
 
-#: ../src/gtk-rig-ctrl.c:1505
+#: src/gtk-rig-ctrl.c:1573
+#, c-format
+msgid "%s: No reply from rigctld within %d ms"
+msgstr "%s: Intet svar fra rigctld inden for %d ms"
+
+#: src/gtk-rig-ctrl.c:1584
 #, c-format
 msgid "%s:%s: Got 0 bytes from rigctld"
 msgstr "%s:%s: Fik 0 bytes fra rigctld"
 
-#: ../src/gtk-rig-ctrl.c:1510
+#: src/gtk-rig-ctrl.c:1589
 #, c-format
 msgid "%s:%s: Read %d bytes from rigctld"
 msgstr "%s:%s: Læste %d bytes fra rigctld"
 
-#: ../src/gtk-rig-ctrl.c:1541 ../src/gtk-rig-ctrl.c:1559
+#: src/gtk-rig-ctrl.c:1620 src/gtk-rig-ctrl.c:1638
 #, c-format
 msgid "%s:%s: %s rigctld returned error (%s)"
 msgstr "%s:%s: %s rigctld returnerede en fejl (%s)"
 
-#: ../src/gtk-rig-ctrl.c:1610
+#: src/gtk-rig-ctrl.c:1689
 #, c-format
 msgid "%s called but TX VFO is %d and we don't know how to handle it."
 msgstr ""
 "%s blev kaldt, men TX VFO er %d, og vi ved ikke, hvordan den skal håndteres."
 
-#: ../src/gtk-rig-ctrl.c:1658
+#: src/gtk-rig-ctrl.c:1737
 #, c-format
 msgid "%s called but TX VFO is %d."
 msgstr "%s blev kaldt, men TX VFO er %d."
 
-#: ../src/gtk-rig-ctrl.c:1683
+#: src/gtk-rig-ctrl.c:1762
 #, c-format
 msgid "%s missed the deadline"
 msgstr "%s overskred tidsfristen"
 
-#: ../src/gtk-rig-ctrl.c:2717 ../src/gtk-rot-ctrl.c:302
+#: src/gtk-rig-ctrl.c:2812 src/gtk-rot-ctrl.c:302
 #, c-format
 msgid "%s:%d: NULL storage."
 msgstr "%s:%d: NULL-lager."
 
-#. timeout did not expire, we've got the controller lock
-#: ../src/gtk-rig-ctrl.c:2785
+#: src/gtk-rig-ctrl.c:2880
 #, c-format
 msgid "%s: Acquired controller lock"
 msgstr "%s: Fik kontrollerlås"
 
-#: ../src/gtk-rig-ctrl.c:2791
+#: src/gtk-rig-ctrl.c:2886
 #, c-format
 msgid ""
 "%s: Controller not engaged; PTT event ignored (Hint: Enable the Engage "
@@ -769,202 +751,199 @@ msgstr ""
 "%s: Kontrolleren er ikke aktiveret; PTT-hændelse ignoreret (Tip: Aktiver "
 "knappen Aktiver)"
 
-#: ../src/gtk-rig-ctrl.c:2803
+#: src/gtk-rig-ctrl.c:2898
 #, c-format
 msgid "%s: PTT is OFF => Set TX freq and PTT=ON"
 msgstr "%s: PTT er FRA => Sæt TX-frekvens og PTT=TIL"
 
-#: ../src/gtk-rig-ctrl.c:2813
+#: src/gtk-rig-ctrl.c:2908
 #, c-format
 msgid "%s: PTT is ON = Set PTT=OFF"
 msgstr "%s: PTT er TIL = Sæt PTT=FRA"
 
-#: ../src/gtk-rig-ctrl.c:2824
+#: src/gtk-rig-ctrl.c:2919
 #, c-format
 msgid "%s: Failed to acquire controller lock; PTT event not handled"
 msgstr "%s: Kunne ikke få kontrollerlås; PTT-hændelse ikke håndteret"
 
-#: ../src/gtk-rig-ctrl.c:2850
+#: src/gtk-rig-ctrl.c:2945
 #, c-format
 msgid "%s: Detected SPACEBAR pressed event"
 msgstr "%s: Registrerede tryk på mellemrumstasten"
 
-#: ../src/gtk-rig-ctrl.c:2863
+#: src/gtk-rig-ctrl.c:2958
 #, c-format
 msgid "%s:%s: Keypress value %i not managed by this function"
 msgstr "%s:%s: Tastetryksværdien %i håndteres ikke af denne funktion"
 
-#: ../src/gtk-rig-ctrl.c:2881
+#: src/gtk-rig-ctrl.c:2976
 #, c-format
 msgid "%s: Failed to create socket"
 msgstr "%s: Kunne ikke oprette socket"
 
-#: ../src/gtk-rig-ctrl.c:2889 ../src/gtk-rot-ctrl.c:83
+#: src/gtk-rig-ctrl.c:2984 src/gtk-rot-ctrl.c:83
 #, c-format
 msgid "%s: Network socket created successfully"
 msgstr "%s: Netværkssocket oprettet"
 
-#: ../src/gtk-rig-ctrl.c:2902
+#: src/gtk-rig-ctrl.c:2999
 #, c-format
 msgid "%s: Failed to connect to %s:%d"
 msgstr "%s: Kunne ikke oprette forbindelse til %s:%d"
 
-#: ../src/gtk-rig-ctrl.c:2909 ../src/gtk-rot-ctrl.c:119
+#: src/gtk-rig-ctrl.c:3006 src/gtk-rot-ctrl.c:119
 #, c-format
 msgid "%s: Connection opened to %s:%d"
 msgstr "%s: Forbindelse til %s:%d er åbnet"
 
-#: ../src/gtk-rig-ctrl.c:2923 ../src/gtk-rot-ctrl.c:134
+#: src/gtk-rig-ctrl.c:3020 src/gtk-rot-ctrl.c:134
 #, c-format
 msgid "%s:%s: Sent 2 bytes but sent %d."
 msgstr "%s:%s: Sendte 2 bytes, men sendte %d."
 
-#: ../src/gtk-rig-ctrl.c:2975
+#: src/gtk-rig-ctrl.c:3072
 #, c-format
 msgid "%s:%s: VFO opt=%d"
 msgstr "%s:%s: VFO opt=%d"
 
-#: ../src/gtk-rig-ctrl.c:2984
+#: src/gtk-rig-ctrl.c:3081
 #, c-format
 msgid "%s:%s: VFO opt2=%d"
 msgstr "%s:%s: VFO opt2=%d"
 
-#: ../src/gtk-rig-ctrl.c:3069
+#: src/gtk-rig-ctrl.c:3166
 #, c-format
 msgid "%s:%s: ERROR: NO VALID ctrl-struct"
 msgstr "%s:%s: FEJL: INGEN GYLDIG ctrl-struct"
 
-#: ../src/gtk-rig-ctrl.c:3133
+#: src/gtk-rig-ctrl.c:3230
 #, c-format
 msgid "%s:%s: Invalid radio type %d. Setting type to RIG_TYPE_RX"
 msgstr "%s:%s: Ugyldig radiotype %d. Sætter typen til RIG_TYPE_RX"
 
-#: ../src/gtk-rig-ctrl.c:3145
+#: src/gtk-rig-ctrl.c:3242
 #, c-format
 msgid "%s:%s: MAX_ERROR_COUNT (%d) reached. Disengaging device!"
 msgstr "%s:%s: MAX_ERROR_COUNT (%d) nået. Afbryder forbindelsen til enheden!"
 
-#: ../src/gtk-rot-ctrl.c:78
+#: src/gtk-rot-ctrl.c:78
 #, c-format
 msgid "Failed to create rotctl socket: %s"
 msgstr "Kunne ikke oprette rotctl-socket: %s"
 
-#: ../src/gtk-rot-ctrl.c:91
+#: src/gtk-rot-ctrl.c:91
 #, c-format
 msgid "Name resolution of rotctld server %s failed."
 msgstr "Navneopslag for rotctld-serveren %s mislykkedes."
 
-#: ../src/gtk-rot-ctrl.c:108
+#: src/gtk-rot-ctrl.c:108
 #, c-format
 msgid "Connection to rotctld server at %s:%d failed: %s"
 msgstr "Forbindelse til rotctld-serveren på %s:%d mislykkedes: %s"
 
-#: ../src/gtk-rot-ctrl.c:172 ../src/gtk-rot-ctrl.c:182
+#: src/gtk-rot-ctrl.c:172 src/gtk-rot-ctrl.c:182
 #, c-format
 msgid "%s: rotctld Socket Down"
 msgstr "%s: rotctld-socket er nede"
 
-#: ../src/gtk-rot-ctrl.c:190
+#: src/gtk-rot-ctrl.c:190
 #, c-format
 msgid "%s:%s: Got 0 bytes from rotctld"
 msgstr "%s:%s: Fik 0 bytes fra rotctld"
 
-#: ../src/gtk-rot-ctrl.c:318
+#: src/gtk-rot-ctrl.c:318
 #, c-format
 msgid "%s:%d: rotctld returned error (%s)"
 msgstr "%s:%d: rotctld har returneret en fejl (%s)"
 
-#: ../src/gtk-rot-ctrl.c:334
+#: src/gtk-rot-ctrl.c:334
 #, c-format
 msgid "%s:%d: rotctld returned bad response (%s)"
 msgstr "%s:%d: rotctld har returneret en ugyldig respons (%s)"
 
-#: ../src/gtk-rot-ctrl.c:381
+#: src/gtk-rot-ctrl.c:381
 #, c-format
 msgid "%s:%d: rotctld returned error %d with az %f el %f(%s)"
 msgstr "%s:%d: rotctld har returneret fejl %d med az %f el %f (%s)"
 
-#: ../src/gtk-rot-ctrl.c:659
+#: src/gtk-rot-ctrl.c:659
 msgid "Read:"
 msgstr "Læs:"
 
-#: ../src/gtk-rot-ctrl.c:694
+#: src/gtk-rot-ctrl.c:694
 msgid "Read: "
 msgstr "Læs: "
 
-#: ../src/gtk-rot-ctrl.c:869 ../src/gtk-rot-ctrl.c:870
-#: ../src/gtk-sat-module-popup.c:854 ../src/gtk-sat-module-popup.c:934
-#: ../src/sat-log-browser.c:55 ../src/sat-log.c:61 ../src/sat-pref-rig.c:230
+#: src/gtk-rot-ctrl.c:869 src/gtk-rot-ctrl.c:870 src/gtk-sat-module-popup.c:854
+#: src/gtk-sat-module-popup.c:934 src/sat-log-browser.c:55 src/sat-log.c:61
+#: src/sat-pref-rig.c:230
 msgid "ERROR"
 msgstr "FEJL"
 
-#: ../src/gtk-rot-ctrl.c:1008
+#: src/gtk-rot-ctrl.c:1008
 #, c-format
 msgid "%s: MAX_ERROR_COUNT (%d) reached. Disengaging device!"
 msgstr "%s: MAX_ERROR_COUNT (%d) er nået. Afbryder forbindelse!"
 
-#: ../src/gtk-rot-ctrl.c:1123
+#: src/gtk-rot-ctrl.c:1123
 #, c-format
 msgid "%s:%d: Failed to allocate memory for rotator config"
 msgstr "%s:%d: Kunne ikke allokere hukommelse til rotorkonfiguration"
 
-#: ../src/gtk-rot-ctrl.c:1134
+#: src/gtk-rot-ctrl.c:1134
 #, c-format
 msgid "Loaded new rotator configuration %s"
 msgstr "Indlæste ny rotorkonfiguration %s"
 
-#: ../src/gtk-rot-ctrl.c:1153
+#: src/gtk-rot-ctrl.c:1153
 #, c-format
 msgid "%s:%d: Failed to load rotator configuration %s"
 msgstr "%s:%d: Kunne ikke indlæse rotorkonfiguration %s"
 
-#: ../src/gtk-rot-ctrl.c:1220
+#: src/gtk-rot-ctrl.c:1220
 #, c-format
 msgid "%s:%d: rotctld returned error %d with stop-cmd (%s)"
 msgstr "%s:%d: rotctld returnerede fejl %d med stop-cmd (%s)"
 
-#: ../src/gtk-rot-ctrl.c:1346
+#: src/gtk-rot-ctrl.c:1346
 msgid "Track the satellite when it is within range"
 msgstr "Følg satellitten, når den er inden for rækkevidde"
 
-#. count down
-#: ../src/gtk-rot-ctrl.c:1369
+#: src/gtk-rot-ctrl.c:1369
 msgid "ΔT:"
 msgstr "ΔT:"
 
-#: ../src/gtk-rot-ctrl.c:1399
+#: src/gtk-rot-ctrl.c:1399
 msgid "Device:"
 msgstr "Enhed:"
 
-#: ../src/gtk-rot-ctrl.c:1405
+#: src/gtk-rot-ctrl.c:1405
 msgid "Select antenna rotator device"
 msgstr "Vælg antennerotor"
 
-#: ../src/gtk-rot-ctrl.c:1460
+#: src/gtk-rot-ctrl.c:1460
 msgid "Engage the selected rotor device"
 msgstr "Aktiver forbindelse til den valgte rotor"
 
-#. Monitor checkbox
-#: ../src/gtk-rot-ctrl.c:1465
+#: src/gtk-rot-ctrl.c:1465
 msgid "Monitor"
 msgstr "Overvåg"
 
-#: ../src/gtk-rot-ctrl.c:1467
+#: src/gtk-rot-ctrl.c:1467
 msgid "Monitor rotator but do not send any position commands"
 msgstr "Overvåg rotoren, men send ingen positionskommandoer"
 
-#: ../src/gtk-rot-ctrl.c:1481
+#: src/gtk-rot-ctrl.c:1481
 msgid "This parameter controls the delay between commands sent to the rotator."
 msgstr ""
 "Denne parameter bestemmer forsinkelsen mellem kommandoer, der sendes til "
 "rotoren."
 
-#. Tolerance
-#: ../src/gtk-rot-ctrl.c:1492
+#: src/gtk-rot-ctrl.c:1492
 msgid "Threshold:"
 msgstr "Tærskel:"
 
-#: ../src/gtk-rot-ctrl.c:1499
+#: src/gtk-rot-ctrl.c:1499
 msgid ""
 "This parameter sets the threshold that triggers new motion command to the "
 "rotator.\n"
@@ -976,466 +955,448 @@ msgstr ""
 "Hvis forskellen mellem mål- og rotorværdien er mindre end tærsklen, sendes "
 "der ingen nye kommandoer"
 
-#: ../src/gtk-rot-ctrl.c:1508
+#: src/gtk-rot-ctrl.c:1508
 msgid "deg"
 msgstr "grader"
 
-#: ../src/gtk-sat-data.c:88
+#: src/gtk-sat-data.c:88
 #, c-format
 msgid "%s: Error reading NAME from %s (%s)"
 msgstr "%s: Fejl ved læsning af NAME fra %s (%s)"
 
-#: ../src/gtk-sat-data.c:98
+#: src/gtk-sat-data.c:98
 #, c-format
 msgid "%s: Satellite %d has no NICKNAME"
 msgstr "%s: Satellit %d har intet NICKNAME"
 
-#: ../src/gtk-sat-data.c:111
+#: src/gtk-sat-data.c:111
 #, c-format
 msgid "%s: Error reading TLE line 1 from %s (%s)"
 msgstr "%s: Fejl ved læsning af TLE-linje 1 fra %s (%s)"
 
-#: ../src/gtk-sat-data.c:119 ../src/tle-update.c:1209 ../src/tle-update.c:1218
+#: src/gtk-sat-data.c:119 src/tle-update.c:1244 src/tle-update.c:1253
 #, c-format
 msgid "%s: Error reading TLE line 2 from %s (%s)"
 msgstr "%s: Fejl ved læsning af TLE-linje 2 fra %s (%s)"
 
-#: ../src/gtk-sat-data.c:129
+#: src/gtk-sat-data.c:129
 #, c-format
 msgid "%s: TLE data for %d appears to be bad"
 msgstr "%s: TLE-data for %d ser ud til at være dårlige"
 
-#: ../src/gtk-sat-list.c:54
+#: src/gtk-sat-list.c:54
 msgid "Dir"
 msgstr "Ret."
 
-#: ../src/gtk-sat-list.c:55 ../src/sat-pass-dialogs.c:101
+#: src/gtk-sat-list.c:55 src/sat-pass-dialogs.c:101
 msgid "Ra"
 msgstr "Ra"
 
-#: ../src/gtk-sat-list.c:56 ../src/sat-pass-dialogs.c:102
+#: src/gtk-sat-list.c:56 src/sat-pass-dialogs.c:102
 msgid "Dec"
 msgstr "Dekl"
 
-#: ../src/gtk-sat-list.c:57 ../src/pass-to-txt.c:45
-#: ../src/sat-pass-dialogs.c:103
+#: src/gtk-sat-list.c:57 src/pass-to-txt.c:45 src/sat-pass-dialogs.c:103
 msgid "Range"
 msgstr "Afstand"
 
-#: ../src/gtk-sat-list.c:58 ../src/sat-pass-dialogs.c:104
+#: src/gtk-sat-list.c:58 src/sat-pass-dialogs.c:104
 msgid "Rate"
 msgstr "Rel.hast."
 
-#. Next Event
-#: ../src/gtk-sat-list.c:59 ../src/gtk-sat-list.c:92 ../src/gtk-single-sat.c:52
-#: ../src/sat-pref-map-view.c:918 ../src/sat-pref-polar-view.c:471
+#: src/gtk-sat-list.c:59 src/gtk-sat-list.c:92 src/gtk-single-sat.c:52
+#: src/sat-pref-map-view.c:918 src/sat-pref-polar-view.c:471
 msgid "Next Event"
 msgstr "Næste"
 
-#: ../src/gtk-sat-list.c:60 ../src/gtk-sat-list.c:93 ../src/gtk-single-sat.c:53
+#: src/gtk-sat-list.c:60 src/gtk-sat-list.c:93 src/gtk-single-sat.c:53
 msgid "Next AOS"
 msgstr "Næste AOS"
 
-#: ../src/gtk-sat-list.c:61 ../src/gtk-sat-list.c:94 ../src/gtk-single-sat.c:54
+#: src/gtk-sat-list.c:61 src/gtk-sat-list.c:94 src/gtk-single-sat.c:54
 msgid "Next LOS"
 msgstr "Næste LOS"
 
-#: ../src/gtk-sat-list.c:62 ../src/loc-tree.c:127 ../src/sat-pass-dialogs.c:105
-#: ../src/sat-pref-qth.c:173
+#: src/gtk-sat-list.c:62 src/loc-tree.c:127 src/sat-pass-dialogs.c:105
+#: src/sat-pref-qth.c:173
 msgid "Lat"
 msgstr "Lat"
 
-#: ../src/gtk-sat-list.c:63 ../src/loc-tree.c:145 ../src/sat-pass-dialogs.c:106
-#: ../src/sat-pref-qth.c:186
+#: src/gtk-sat-list.c:63 src/loc-tree.c:145 src/sat-pass-dialogs.c:106
+#: src/sat-pref-qth.c:186
 msgid "Lon"
 msgstr "Lon"
 
-#: ../src/gtk-sat-list.c:64 ../src/sat-pass-dialogs.c:107
+#: src/gtk-sat-list.c:64 src/sat-pass-dialogs.c:107
 msgid "SSP"
 msgstr "SSP"
 
-#: ../src/gtk-sat-list.c:65 ../src/pass-to-txt.c:50
-#: ../src/sat-pass-dialogs.c:108
+#: src/gtk-sat-list.c:65 src/pass-to-txt.c:50 src/sat-pass-dialogs.c:108
 msgid "Footp"
 msgstr "Fodsp."
 
-#: ../src/gtk-sat-list.c:66 ../src/loc-tree.c:163 ../src/sat-pass-dialogs.c:109
+#: src/gtk-sat-list.c:66 src/loc-tree.c:163 src/sat-pass-dialogs.c:109
 msgid "Alt"
 msgstr "Høj."
 
-#: ../src/gtk-sat-list.c:67 ../src/sat-pass-dialogs.c:110
+#: src/gtk-sat-list.c:67 src/sat-pass-dialogs.c:110
 msgid "Vel"
 msgstr "Hast."
 
-#: ../src/gtk-sat-list.c:68 ../src/sat-pass-dialogs.c:111
+#: src/gtk-sat-list.c:68 src/sat-pass-dialogs.c:111
 msgid "Dop"
 msgstr "Dop"
 
-#: ../src/gtk-sat-list.c:69 ../src/sat-pass-dialogs.c:112
+#: src/gtk-sat-list.c:69 src/sat-pass-dialogs.c:112
 msgid "Loss"
 msgstr "Tab"
 
-#: ../src/gtk-sat-list.c:70 ../src/sat-pass-dialogs.c:113
+#: src/gtk-sat-list.c:70 src/sat-pass-dialogs.c:113
 msgid "Del"
 msgstr "Forsink."
 
-#: ../src/gtk-sat-list.c:71 ../src/sat-pass-dialogs.c:114
+#: src/gtk-sat-list.c:71 src/sat-pass-dialogs.c:114
 msgid "MA"
 msgstr "MA"
 
-#: ../src/gtk-sat-list.c:72 ../src/sat-pass-dialogs.c:115
+#: src/gtk-sat-list.c:72 src/sat-pass-dialogs.c:115
 msgid "Phase"
 msgstr "Fase"
 
-#: ../src/gtk-sat-list.c:73 ../src/pass-to-txt.c:94
-#: ../src/sat-pass-dialogs.c:65
+#: src/gtk-sat-list.c:73 src/pass-to-txt.c:94 src/sat-pass-dialogs.c:65
 msgid "Orbit"
 msgstr "Omløb"
 
-#: ../src/gtk-sat-list.c:74 ../src/pass-to-txt.c:58 ../src/pass-to-txt.c:95
-#: ../src/sat-pass-dialogs.c:66 ../src/sat-pass-dialogs.c:116
+#: src/gtk-sat-list.c:74 src/pass-to-txt.c:58 src/pass-to-txt.c:95
+#: src/sat-pass-dialogs.c:66 src/sat-pass-dialogs.c:116
 msgid "Vis"
 msgstr "Synl."
 
-#: ../src/gtk-sat-list.c:76
+#: src/gtk-sat-list.c:76
 msgid "Status"
 msgstr "Status"
 
-#: ../src/gtk-sat-list.c:87 ../src/gtk-single-sat.c:47
+#: src/gtk-sat-list.c:87 src/gtk-single-sat.c:47
 msgid "Direction"
 msgstr "Retning"
 
-#: ../src/gtk-sat-list.c:88 ../src/sat-pass-dialogs.c:124
+#: src/gtk-sat-list.c:88 src/sat-pass-dialogs.c:124
 msgid "Right Ascension"
 msgstr "Rektascension"
 
-#: ../src/gtk-sat-list.c:89 ../src/gtk-single-sat.c:49
-#: ../src/sat-pass-dialogs.c:125
+#: src/gtk-sat-list.c:89 src/gtk-single-sat.c:49 src/sat-pass-dialogs.c:125
 msgid "Declination"
 msgstr "Deklination"
 
-#: ../src/gtk-sat-list.c:90 ../src/gtk-single-sat.c:50
-#: ../src/sat-pass-dialogs.c:126
+#: src/gtk-sat-list.c:90 src/gtk-single-sat.c:50 src/sat-pass-dialogs.c:126
 msgid "Slant Range"
 msgstr "Afstand"
 
-#: ../src/gtk-sat-list.c:91 ../src/gtk-single-sat.c:51
-#: ../src/sat-pass-dialogs.c:127
+#: src/gtk-sat-list.c:91 src/gtk-single-sat.c:51 src/sat-pass-dialogs.c:127
 msgid "Range Rate"
 msgstr "Relativ hastighed"
 
-#: ../src/gtk-sat-list.c:95 ../src/sat-pass-dialogs.c:128
+#: src/gtk-sat-list.c:95 src/sat-pass-dialogs.c:128
 msgid "Latitude"
 msgstr "Breddegrad"
 
-#: ../src/gtk-sat-list.c:96 ../src/sat-pass-dialogs.c:129
+#: src/gtk-sat-list.c:96 src/sat-pass-dialogs.c:129
 msgid "Longitude"
 msgstr "Længdegrad"
 
-#: ../src/gtk-sat-list.c:97 ../src/sat-pass-dialogs.c:130
+#: src/gtk-sat-list.c:97 src/sat-pass-dialogs.c:130
 msgid "Sub-Satellite Point"
 msgstr "Subsatellitpunkt"
 
-#: ../src/gtk-sat-list.c:98 ../src/gtk-single-sat.c:58
-#: ../src/sat-pass-dialogs.c:131
+#: src/gtk-sat-list.c:98 src/gtk-single-sat.c:58 src/sat-pass-dialogs.c:131
 msgid "Footprint"
 msgstr "Fodspor"
 
-#. altitude
-#: ../src/gtk-sat-list.c:99 ../src/gtk-single-sat.c:59 ../src/qth-editor.c:591
-#: ../src/sat-pass-dialogs.c:132 ../src/sat-pref-qth-editor.c:706
+#: src/gtk-sat-list.c:99 src/gtk-single-sat.c:59 src/qth-editor.c:591
+#: src/sat-pass-dialogs.c:132 src/sat-pref-qth-editor.c:706
 msgid "Altitude"
 msgstr "Højde"
 
-#: ../src/gtk-sat-list.c:100 ../src/gtk-single-sat.c:60
-#: ../src/sat-pass-dialogs.c:133
+#: src/gtk-sat-list.c:100 src/gtk-single-sat.c:60 src/sat-pass-dialogs.c:133
 msgid "Velocity"
 msgstr "Hastighed"
 
-#: ../src/gtk-sat-list.c:101 ../src/gtk-single-sat.c:88
-#: ../src/sat-pass-dialogs.c:134
+#: src/gtk-sat-list.c:101 src/gtk-single-sat.c:88 src/sat-pass-dialogs.c:134
 msgid "Doppler Shift @ 100MHz"
 msgstr "Dopplerforskydning @ 100MHz"
 
-#: ../src/gtk-sat-list.c:102 ../src/sat-pass-dialogs.c:135
+#: src/gtk-sat-list.c:102 src/sat-pass-dialogs.c:135
 msgid "Signal Loss @ 100MHz"
 msgstr "Signaltab @ 100MHz"
 
-#: ../src/gtk-sat-list.c:103 ../src/gtk-single-sat.c:90
-#: ../src/sat-pass-dialogs.c:136
+#: src/gtk-sat-list.c:103 src/gtk-single-sat.c:90 src/sat-pass-dialogs.c:136
 msgid "Signal Delay"
 msgstr "Signalforsinkelse"
 
-#: ../src/gtk-sat-list.c:104 ../src/gtk-single-sat.c:91
-#: ../src/sat-pass-dialogs.c:137
+#: src/gtk-sat-list.c:104 src/gtk-single-sat.c:91 src/sat-pass-dialogs.c:137
 msgid "Mean Anomaly"
 msgstr "Middelanomali"
 
-#: ../src/gtk-sat-list.c:105 ../src/gtk-single-sat.c:65
-#: ../src/gtk-single-sat.c:92 ../src/sat-pass-dialogs.c:138
+#: src/gtk-sat-list.c:105 src/gtk-single-sat.c:65 src/gtk-single-sat.c:92
+#: src/sat-pass-dialogs.c:138
 msgid "Orbit Phase"
 msgstr "Omløbsfase"
 
-#: ../src/gtk-sat-list.c:106 ../src/gtk-single-sat.c:93
+#: src/gtk-sat-list.c:106 src/gtk-single-sat.c:93
 msgid "Orbit Number"
 msgstr "Omløbsnummer"
 
-#: ../src/gtk-sat-list.c:107 ../src/gtk-single-sat.c:67
-#: ../src/sat-pass-dialogs.c:139
+#: src/gtk-sat-list.c:107 src/gtk-single-sat.c:67 src/sat-pass-dialogs.c:139
 msgid "Visibility"
 msgstr "Synlighed"
 
-#: ../src/gtk-sat-list.c:109
+#: src/gtk-sat-list.c:109
 msgid "Operational Status"
 msgstr "Driftsstatus"
 
-#: ../src/gtk-sat-list.c:110
+#: src/gtk-sat-list.c:110
 msgid "---"
 msgstr "---"
 
-#: ../src/gtk-sat-list.c:523
+#: src/gtk-sat-list.c:524
 #, c-format
 msgid "%s: Invalid GtkSatList!"
 msgstr "%s: Ugyldig GtkSatList!"
 
-#: ../src/gtk-sat-list.c:1000 ../src/sat-pass-dialogs.c:687
-#: ../src/sat-pref-qth.c:799
+#: src/gtk-sat-list.c:1001 src/sat-pass-dialogs.c:687 src/sat-pref-qth.c:799
 #, c-format
 msgid "%s:%d: Invalid column: %d"
 msgstr "%s:%d: Ugyldig kolonne: %d"
 
-#: ../src/gtk-sat-list.c:1449
+#: src/gtk-sat-list.c:1450
 #, c-format
 msgid "%s: GtkSatList has not child with index %d"
 msgstr "%s: GtkSatList har intet underelement med indeks %d"
 
-#: ../src/gtk-sat-map.c:979
+#: src/gtk-sat-map.c:979
 #, c-format
 msgid "<span background=\"#%s\"> Next: %s in %s%d:%s%d%s%d </span>"
 msgstr "<span background=\"#%s\"> Næste: %s om %s%d:%s%d%s%d </span>"
 
-#: ../src/gtk-sat-map.c:985
+#: src/gtk-sat-map.c:985
 #, c-format
 msgid "<span background=\"#%s\"> Next: %s in %s%d%s%d </span>"
 msgstr "<span background=\"#%s\"> Næste: %s om %s%d%s%d </span>"
 
-#: ../src/gtk-sat-map.c:1181
+#: src/gtk-sat-map.c:1181
 #, c-format
 msgid "%s: Can not find clicked object (%d) in hash table"
 msgstr "%s: Kan ikke finde det klikkede objekt (%d) i hashtabellen"
 
-#: ../src/gtk-sat-map.c:1223
+#: src/gtk-sat-map.c:1223
 #, c-format
 msgid "%s:%d: Loading map file %s"
 msgstr "%s:%d: Indlæser kortfil %s"
 
-#: ../src/gtk-sat-map.c:1228
+#: src/gtk-sat-map.c:1228
 #, c-format
 msgid "%s:%d: Map file found"
 msgstr "%s:%d: Kortfil fundet"
 
-#: ../src/gtk-sat-map.c:1233
+#: src/gtk-sat-map.c:1233
 #, c-format
 msgid "%s:%d: Could not find map file %s"
 msgstr "%s:%d: Kunne ikke finde kortfil %s"
 
-#: ../src/gtk-sat-map.c:1240
+#: src/gtk-sat-map.c:1240
 #, c-format
 msgid "%s:%d: Using default map: %s"
 msgstr "%s:%d: Bruger standardkort: %s"
 
-#: ../src/gtk-sat-map.c:1249
+#: src/gtk-sat-map.c:1249
 #, c-format
 msgid "%s:%d: Error loading map file (%s)"
 msgstr "%s:%d: Fejl ved indlæsning af kortfil (%s)"
 
-#: ../src/gtk-sat-map.c:1304
+#: src/gtk-sat-map.c:1304
 #, c-format
 msgid "%s: Bad data measuring distance to North Pole %f %f."
 msgstr "%s: Ugyldige data ved måling af afstand til Nordpolen %f %f."
 
-#: ../src/gtk-sat-map.c:1323
+#: src/gtk-sat-map.c:1323
 #, c-format
 msgid "%s: Bad data measuring distance to South Pole %f %f."
 msgstr "%s: Ugyldige data ved måling af afstand til Sydpolen %f %f."
 
-#: ../src/gtk-sat-map.c:2138
+#: src/gtk-sat-map.c:2138
 #, c-format
 msgid "LOS in %d minutes"
 msgstr "LOS om %d minutter"
 
-#: ../src/gtk-sat-map.c:2140
+#: src/gtk-sat-map.c:2140
 #, c-format
 msgid "AOS in %d minutes"
 msgstr "AOS om %d minutter"
 
-#: ../src/gtk-sat-map-ground-track.c:79
+#: src/gtk-sat-map-ground-track.c:79
 #, c-format
 msgid "%s: Creating ground track for %s"
 msgstr "%s: Opretter sporlinje for %s"
 
-#: ../src/gtk-sat-map-ground-track.c:93
+#: src/gtk-sat-map-ground-track.c:93
 #, c-format
 msgid "%s: Start orbit: %d"
 msgstr "%s: Start omløb: %d"
 
-#: ../src/gtk-sat-map-ground-track.c:95
+#: src/gtk-sat-map-ground-track.c:95
 #, c-format
 msgid "%s: End orbit %d"
 msgstr "%s: Slut omløb %d"
 
-#: ../src/gtk-sat-map-ground-track.c:116
+#: src/gtk-sat-map-ground-track.c:116
 #, c-format
 msgid "%s: T0: %f (%d)"
 msgstr "%s: T0: %f (%d)"
 
-#: ../src/gtk-sat-map-ground-track.c:139
+#: src/gtk-sat-map-ground-track.c:139
 #, c-format
 msgid "%s: MAYDAY: Insufficient memory for ground track!"
 msgstr "%s: MAYDAY: Utilstrækkelig hukommelse til sporlinje!"
 
-#: ../src/gtk-sat-map-ground-track.c:154
+#: src/gtk-sat-map-ground-track.c:154
 #, c-format
 msgid "%s: Problem computing ground track for %s"
 msgstr "%s: Problem ved beregning af sporlinje for %s"
 
-#: ../src/gtk-sat-map-ground-track.c:197
+#: src/gtk-sat-map-ground-track.c:197
 #, c-format
 msgid "%s: Updating ground track for %s"
 msgstr "%s: Opdaterer sporlinje for %s"
 
-#: ../src/gtk-sat-map-ground-track.c:246
+#: src/gtk-sat-map-ground-track.c:246
 #, c-format
 msgid "%s: Deleting ground track for %s"
 msgstr "%s: Sletter sporlinje for %s"
 
-#. highlight cov. area
-#: ../src/gtk-sat-map-popup.c:103
+#: src/gtk-sat-map-popup.c:103
 msgid "Highlight footprint"
 msgstr "Fremhæv fodspor"
 
-#. show track
-#: ../src/gtk-sat-map-popup.c:114
+#: src/gtk-sat-map-popup.c:114
 msgid "Ground Track"
 msgstr "Sporlinje"
 
-#. target
-#: ../src/gtk-sat-map-popup.c:127
+#: src/gtk-sat-map-popup.c:127
 msgid "Set Target"
 msgstr "Vælg som mål"
 
-#: ../src/gtk-sat-module.c:127
+#: src/gtk-sat-module.c:127
 #, c-format
 msgid "Autotrack: Changing target satellite %d -> %d"
 msgstr "Autofølg: Skifter målsatellit %d -> %d"
 
-#: ../src/gtk-sat-module.c:334
+#: src/gtk-sat-module.c:334
 #, c-format
 msgid "%s:%d: Invalid child type (%d). Using GtkSatList."
 msgstr "%s:%d: Ugyldig undertype (%d). Bruger GtkSatList."
 
-#: ../src/gtk-sat-module.c:386
+#: src/gtk-sat-module.c:386
 #, c-format
 msgid "%s: Layout has %d columns and %d rows."
 msgstr "%s: Layoutet har %d kolonner og %d rækker."
 
-#: ../src/gtk-sat-module.c:437 ../src/mod-cfg.c:573
+#: src/gtk-sat-module.c:437 src/mod-cfg.c:573
 #, c-format
 msgid "%s: Failed to get list of satellites (%s)"
 msgstr "%s: Kunne ikke hente liste over satellitter (%s)"
 
-#: ../src/gtk-sat-module.c:460
+#: src/gtk-sat-module.c:460
 #, c-format
 msgid "%s: Error reading data for #%d"
 msgstr "%s: Fejl under læsning af data for #%d"
 
-#: ../src/gtk-sat-module.c:479
+#: src/gtk-sat-module.c:479
 #, c-format
 msgid "%s: Read data for #%d"
 msgstr "%s: Læste data for #%d"
 
-#: ../src/gtk-sat-module.c:484
+#: src/gtk-sat-module.c:484
 #, c-format
 msgid "%s: Sat #%d already in list"
 msgstr "%s: Satellit #%d findes allerede i listen"
 
-#: ../src/gtk-sat-module.c:495
+#: src/gtk-sat-module.c:495
 #, c-format
 msgid "%s: Read %d out of %d satellites"
 msgstr "%s: Indlæst %d ud af %d satellitter"
 
-#: ../src/gtk-sat-module.c:529
+#: src/gtk-sat-module.c:529
 #, c-format
 msgid "%s: Updating GtkSkyGlance for %s"
 msgstr "%s: Opdaterer GtkSkyGlance for %s"
 
-#: ../src/gtk-sat-module.c:615 ../src/gtk-sat-module.c:1426
+#: src/gtk-sat-module.c:615 src/gtk-sat-module.c:1426
 #, c-format
 msgid "%s:%d: Unknown child type"
 msgstr "%s:%d: Ukendt undertype"
 
-#: ../src/gtk-sat-module.c:745
+#: src/gtk-sat-module.c:745
 #, c-format
 msgid "%s: Previous cycle missed it's deadline."
 msgstr "%s: Forrige cyklus overskred sin tidsfrist."
 
-#: ../src/gtk-sat-module.c:877
+#: src/gtk-sat-module.c:877
 #, c-format
 msgid "%s: Could not load config data from %s (%s)."
 msgstr "%s: Kunne ikke indlæse konfigurationsdata fra %s (%s)."
 
-#: ../src/gtk-sat-module.c:887
+#: src/gtk-sat-module.c:887
 #, c-format
 msgid "%s: Reading configuration from %s"
 msgstr "%s: Indlæser konfiguration fra %s"
 
-#: ../src/gtk-sat-module.c:927
+#: src/gtk-sat-module.c:927
 #, c-format
 msgid "%s: Can not load default QTH file %s; using built-in defaults"
 msgstr ""
 "%s: Kan ikke indlæse standard-QTH-filen %s; bruger indbyggede standardværdier"
 
-#: ../src/gtk-sat-module.c:957
+#: src/gtk-sat-module.c:957
 #, c-format
 msgid "%s: Module layout is invalid: %s. Using default."
 msgstr "%s: Modullayoutet er ugyldigt: %s. Bruger standard."
 
-#: ../src/gtk-sat-module.c:969
+#: src/gtk-sat-module.c:969
 #, c-format
 msgid "%s: GRID(%d): %s"
 msgstr "%s: GRID(%d): %s"
 
-#: ../src/gtk-sat-module.c:990
+#: src/gtk-sat-module.c:990
 #, c-format
 msgid "%s: Unable to allocate memory for grid."
 msgstr "%s: Kunne ikke allokere hukommelse til gitter."
 
-#: ../src/gtk-sat-module.c:1016
+#: src/gtk-sat-module.c:1016
 #, c-format
 msgid "%s: Module %s is not valid."
 msgstr "%s: Modul %s er ugyldig."
 
-#: ../src/gtk-sat-module.c:1028
+#: src/gtk-sat-module.c:1028
 #, c-format
 msgid "%s: Module %s has problems."
 msgstr "%s: Modul %s har problemer."
 
-#: ../src/gtk-sat-module.c:1075
+#: src/gtk-sat-module.c:1075
 msgid "Module menu"
 msgstr "Modulmenu"
 
-#: ../src/gtk-sat-module.c:1141
+#: src/gtk-sat-module.c:1141
 #, c-format
 msgid "%s: Module %s received CLOSE signal."
 msgstr "%s: Modul %s modtog CLOSE-signal."
 
-#: ../src/gtk-sat-module.c:1150
+#: src/gtk-sat-module.c:1150
 #, c-format
 msgid "%s: Module %s is in DOCKED state."
 msgstr "%s: Modul %s er i tilstanden DOCKED."
 
-#: ../src/gtk-sat-module.c:1156 ../src/gtk-sat-module.c:1172
-#: ../src/gtk-sat-module.c:1201
+#: src/gtk-sat-module.c:1156 src/gtk-sat-module.c:1172
+#: src/gtk-sat-module.c:1201
 #, c-format
 msgid ""
 "%s: Module %s was not found in mod-mgr (%d)\n"
@@ -1444,32 +1405,32 @@ msgstr ""
 "%s: Modul %s blev ikke fundet i mod-mgr (%d)\n"
 "Er den interne tilstand beskadiget?"
 
-#: ../src/gtk-sat-module.c:1165
+#: src/gtk-sat-module.c:1165
 #, c-format
 msgid "%s: Module %s is in WINDOW state."
 msgstr "%s: Modul %s er i tilstanden WINDOW."
 
-#: ../src/gtk-sat-module.c:1193
+#: src/gtk-sat-module.c:1193
 #, c-format
 msgid "%s: Module %s is in FULLSCREEN state."
 msgstr "%s: Modul %s er i tilstanden FULLSCREEN."
 
-#: ../src/gtk-sat-module.c:1223 ../src/gtk-sat-module.c:1381
+#: src/gtk-sat-module.c:1223 src/gtk-sat-module.c:1381
 #, c-format
 msgid "%s: Module %s has unknown state: %d"
 msgstr "%s: Modul %s har ukendt tilstand: %d"
 
-#: ../src/gtk-sat-module.c:1231
+#: src/gtk-sat-module.c:1231
 #, c-format
 msgid "%s: Module %s closed."
 msgstr "%s: Modul %s lukket."
 
-#: ../src/gtk-sat-module.c:1270
+#: src/gtk-sat-module.c:1270
 #, c-format
 msgid "%s: Module %s received CONFIG signal."
 msgstr "%s: Modul %s modtog CONFIG-signal."
 
-#: ../src/gtk-sat-module.c:1279
+#: src/gtk-sat-module.c:1279
 #, c-format
 msgid ""
 "%s: Could not stop timeout callback\n"
@@ -1478,22 +1439,22 @@ msgstr ""
 "%s: Kunne ikke standse timeout callback\n"
 "%s: Kilde-ID %d ser ud til at være ugyldig."
 
-#: ../src/gtk-sat-module.c:1296
+#: src/gtk-sat-module.c:1296
 #, c-format
 msgid "%s: Module configuration failed for some reason."
 msgstr "%s: Modulkonfiguration har fejlet af en eller anden årsag."
 
-#: ../src/gtk-sat-module.c:1456
+#: src/gtk-sat-module.c:1456
 #, c-format
 msgid "%s: Reloading satellites for module %s"
 msgstr "%s: Genindlæser satellitter for modul %s"
 
-#: ../src/gtk-sat-module.c:1516
+#: src/gtk-sat-module.c:1516
 #, c-format
 msgid "%s: Unknown child type"
 msgstr "%s: Ukendt undertype"
 
-#: ../src/gtk-sat-module-popup.c:68
+#: src/gtk-sat-module-popup.c:68
 msgid ""
 "A module can not be configured while the radio or rotator controller is "
 "active.\n"
@@ -1505,16 +1466,15 @@ msgstr ""
 "\n"
 "Luk radio- og rotorkontrollerne, og prøv igen."
 
-#: ../src/gtk-sat-module-popup.c:156
+#: src/gtk-sat-module-popup.c:156
 msgid "Clone Module"
 msgstr "Klon modul"
 
-#. label
-#: ../src/gtk-sat-module-popup.c:167
+#: src/gtk-sat-module-popup.c:167
 msgid "Name of new module:"
 msgstr "Navn på det nye modul:"
 
-#: ../src/gtk-sat-module-popup.c:176 ../src/mod-cfg.c:654
+#: src/gtk-sat-module-popup.c:176 src/mod-cfg.c:654
 msgid ""
 "Enter a short name for this module.\n"
 "Allowed characters: 0..9, a..z, A..Z, - and _"
@@ -1522,56 +1482,55 @@ msgstr ""
 "Indtast et kort navn til dette modul.\n"
 "Tilladte tegn: 0..9, a..z, A..Z, - og _"
 
-#. check button
-#: ../src/gtk-sat-module-popup.c:195
+#: src/gtk-sat-module-popup.c:195
 msgid "Open module when created"
 msgstr "Åbn modulet, når det er oprettet"
 
-#: ../src/gtk-sat-module-popup.c:198
+#: src/gtk-sat-module-popup.c:198
 msgid "If checked, the new module will be opened after it has been created"
 msgstr "Hvis markeret, åbnes det nye modul, når det er oprettet"
 
-#: ../src/gtk-sat-module-popup.c:213
+#: src/gtk-sat-module-popup.c:213
 #, c-format
 msgid "%s:%d: Cloning %s => %s"
 msgstr "%s:%d: Kloner %s => %s"
 
-#: ../src/gtk-sat-module-popup.c:231
+#: src/gtk-sat-module-popup.c:231
 #, c-format
 msgid "%s:%d: Failed to clone %s."
 msgstr "%s:%d: Kunne ikke klone %s."
 
-#: ../src/gtk-sat-module-popup.c:237
+#: src/gtk-sat-module-popup.c:237
 #, c-format
 msgid "%s:%d: Successfully cloned %s."
 msgstr "%s:%d: %s blev klonet."
 
-#: ../src/gtk-sat-module-popup.c:263 ../src/gtk-sat-module-popup.c:384
-#: ../src/gtk-sat-module-popup.c:530 ../src/menubar.c:146
+#: src/gtk-sat-module-popup.c:263 src/gtk-sat-module-popup.c:384
+#: src/gtk-sat-module-popup.c:530 src/menubar.c:146
 msgid "GPREDICT: "
 msgstr "GPREDICT: "
 
-#: ../src/gtk-sat-module-popup.c:306
+#: src/gtk-sat-module-popup.c:306
 #, c-format
 msgid "%s:%d: Cloning cancelled by user."
 msgstr "%s:%d: Kloning blev annulleret af brugeren."
 
-#: ../src/gtk-sat-module-popup.c:312
+#: src/gtk-sat-module-popup.c:312
 #, c-format
 msgid "%s:%d: Cloning interrupted."
 msgstr "%s:%d: Kloning blev afbrudt."
 
-#: ../src/gtk-sat-module-popup.c:493 ../src/gtk-sat-module-popup.c:673
+#: src/gtk-sat-module-popup.c:493 src/gtk-sat-module-popup.c:673
 #, c-format
 msgid "%s:%d: Unknown module state: %d"
 msgstr "%s:%d: Ukendt modultilstand: %d"
 
-#: ../src/gtk-sat-module-popup.c:756
+#: src/gtk-sat-module-popup.c:756
 #, c-format
 msgid "The sky at a glance (%s)"
 msgstr "Himlen i overblik (%s)"
 
-#: ../src/gtk-sat-module-popup.c:850
+#: src/gtk-sat-module-popup.c:850
 msgid ""
 "You have no radio configuration!\n"
 "Please configure a radio first."
@@ -1579,12 +1538,12 @@ msgstr ""
 "Du har ingen radiokonfiguration!\n"
 "Konfigurer først en radio."
 
-#: ../src/gtk-sat-module-popup.c:862
+#: src/gtk-sat-module-popup.c:862
 #, c-format
 msgid "Gpredict Radio Control: %s"
 msgstr "Gpredict radiokontrol: %s"
 
-#: ../src/gtk-sat-module-popup.c:930
+#: src/gtk-sat-module-popup.c:930
 msgid ""
 "You have no rotator configuration!\n"
 "Please configure an antenna rotator first."
@@ -1592,12 +1551,12 @@ msgstr ""
 "Du har ingen rotorkonfiguration!\n"
 "Konfigurer først en antennerotor."
 
-#: ../src/gtk-sat-module-popup.c:942
+#: src/gtk-sat-module-popup.c:942
 #, c-format
 msgid "Gpredict Rotator Control: %s"
 msgstr "Gpredict rotorkontrol: %s"
 
-#: ../src/gtk-sat-module-popup.c:1003
+#: src/gtk-sat-module-popup.c:1003
 #, c-format
 msgid ""
 "This operation will permanently delete <b>%s</b> from the disk.\n"
@@ -1606,12 +1565,12 @@ msgstr ""
 "Denne handling sletter <b>%s</b> permanent fra disken.\n"
 "Vil du fortsætte?"
 
-#: ../src/gtk-sat-module-popup.c:1017
+#: src/gtk-sat-module-popup.c:1017
 #, c-format
 msgid "Failed to delete %s: %s"
 msgstr "Kunne ikke slette %s: %s"
 
-#: ../src/gtk-sat-module-popup.c:1022
+#: src/gtk-sat-module-popup.c:1022
 #, c-format
 msgid ""
 "An error occurred deleting <b>%s</b>:\n"
@@ -1620,209 +1579,184 @@ msgstr ""
 "Der opstod en fejl under sletning af <b>%s</b>:\n"
 "%s"
 
-#: ../src/gtk-sat-module-popup.c:1029
+#: src/gtk-sat-module-popup.c:1029
 #, c-format
 msgid "%s deleted"
 msgstr "%s slettet"
 
-#: ../src/gtk-sat-module-popup.c:1138
+#: src/gtk-sat-module-popup.c:1138
 #, c-format
 msgid "%s:%d: %s called with NULL parameter!"
 msgstr "%s:%d: %s kaldt med NULL-parameter!"
 
-#: ../src/gtk-sat-module-popup.c:1147
+#: src/gtk-sat-module-popup.c:1147
 msgid "Detach module"
 msgstr "Frigør modul"
 
-#: ../src/gtk-sat-module-popup.c:1154
+#: src/gtk-sat-module-popup.c:1154
 msgid "Attach module"
 msgstr "Fastgør modul"
 
-#: ../src/gtk-sat-module-popup.c:1162
+#: src/gtk-sat-module-popup.c:1162
 msgid "Exit full screen"
 msgstr "Afslut fuldskærm"
 
-#: ../src/gtk-sat-module-popup.c:1169
+#: src/gtk-sat-module-popup.c:1169
 msgid "Full screen"
 msgstr "Fuldskærm"
 
-#. autotrack
-#: ../src/gtk-sat-module-popup.c:1180
+#: src/gtk-sat-module-popup.c:1180
 msgid "Autotrack"
 msgstr "Autofølg"
 
-#. select satellite submenu
-#: ../src/gtk-sat-module-popup.c:1187
+#: src/gtk-sat-module-popup.c:1187
 msgid "Select satellite"
 msgstr "Vælg satellit"
 
-#. sky at a glance
-#: ../src/gtk-sat-module-popup.c:1213
+#: src/gtk-sat-module-popup.c:1213
 msgid "Sky at a glance"
 msgstr "Himlen i overblik"
 
-#. time manager
-#: ../src/gtk-sat-module-popup.c:1219 ../src/gtk-sat-module-tmg.c:266
+#: src/gtk-sat-module-popup.c:1219 src/gtk-sat-module-tmg.c:266
 msgid "Time Controller"
 msgstr "Tidskontroller"
 
-#. Radio Control
-#: ../src/gtk-sat-module-popup.c:1228
+#: src/gtk-sat-module-popup.c:1228
 msgid "Radio Control"
 msgstr "Radiokontrol"
 
-#. Antenna Control
-#: ../src/gtk-sat-module-popup.c:1233
+#: src/gtk-sat-module-popup.c:1233
 msgid "Antenna Control"
 msgstr "Antennekontrol"
 
-#. configure
-#: ../src/gtk-sat-module-popup.c:1242
+#: src/gtk-sat-module-popup.c:1242
 msgid "Configure"
 msgstr "Indstillinger"
 
-#. clone
-#: ../src/gtk-sat-module-popup.c:1247
+#: src/gtk-sat-module-popup.c:1247
 msgid "Clone..."
 msgstr "Klon..."
 
-#. delete module
-#. delete button; don't forget to delete file....
-#: ../src/gtk-sat-module-popup.c:1256 ../src/sat-pref-qth.c:510
-#: ../src/sat-pref-rig.c:823 ../src/sat-pref-rot.c:352
+#: src/gtk-sat-module-popup.c:1256 src/sat-pref-qth.c:510
+#: src/sat-pref-rig.c:823 src/sat-pref-rot.c:352
 msgid "Delete"
 msgstr "Slet"
 
-#. close
-#: ../src/gtk-sat-module-popup.c:1261
+#: src/gtk-sat-module-popup.c:1261
 msgid "Close"
 msgstr "Luk"
 
-#: ../src/gtk-sat-module-tmg.c:62
+#: src/gtk-sat-module-tmg.c:62
 #, c-format
 msgid "%s: Time Controller for %s is already active"
 msgstr "%s: Tidskontroller for %s er allerede aktiv"
 
-#: ../src/gtk-sat-module-tmg.c:90
+#: src/gtk-sat-module-tmg.c:90
 msgid "Play forward"
 msgstr "Fremad"
 
-#: ../src/gtk-sat-module-tmg.c:106
+#: src/gtk-sat-module-tmg.c:106
 msgid "Stop"
 msgstr "Stop"
 
-#: ../src/gtk-sat-module-tmg.c:122
+#: src/gtk-sat-module-tmg.c:122
 msgid "Play backwards"
 msgstr "Tilbage"
 
-#. reset time
-#. reset button
-#: ../src/gtk-sat-module-tmg.c:127 ../src/sat-pref-conditions.c:133
-#: ../src/sat-pref-debug.c:241 ../src/sat-pref-formats.c:98
-#: ../src/sat-pref-layout.c:449 ../src/sat-pref-list-view.c:131
-#: ../src/sat-pref-map-view.c:1439 ../src/sat-pref-multi-pass.c:102
-#: ../src/sat-pref-polar-view.c:791 ../src/sat-pref-refresh.c:211
-#: ../src/sat-pref-single-pass.c:105 ../src/sat-pref-single-sat.c:134
-#: ../src/sat-pref-sky-at-glance.c:226 ../src/sat-pref-tle.c:407
+#: src/gtk-sat-module-tmg.c:127 src/sat-pref-conditions.c:133
+#: src/sat-pref-debug.c:241 src/sat-pref-formats.c:98 src/sat-pref-layout.c:449
+#: src/sat-pref-list-view.c:131 src/sat-pref-map-view.c:1439
+#: src/sat-pref-multi-pass.c:102 src/sat-pref-polar-view.c:791
+#: src/sat-pref-refresh.c:211 src/sat-pref-single-pass.c:105
+#: src/sat-pref-single-sat.c:134 src/sat-pref-sky-at-glance.c:226
+#: src/sat-pref-tle.c:407
 msgid "Reset"
 msgstr "Nulstil"
 
-#: ../src/gtk-sat-module-tmg.c:129
+#: src/gtk-sat-module-tmg.c:129
 msgid "Reset to current date and time"
 msgstr "Nulstil til den nuværende dato og tid"
 
-#: ../src/gtk-sat-module-tmg.c:136 ../src/gtk-sat-module-tmg.c:735
+#: src/gtk-sat-module-tmg.c:136 src/gtk-sat-module-tmg.c:735
 msgid "<b>Real-Time</b>"
 msgstr "<b>Realtid</b>"
 
-#. Time controllers.
-#. * Note that the controllers for hours, minutes, and seconds have ranges;
-#. * however, they can wrap around their limits in order to ensure a smooth
-#. * and continuous control of the time
-#.
-#. hour
-#: ../src/gtk-sat-module-tmg.c:159
+#: src/gtk-sat-module-tmg.c:159
 msgid "Hour:"
 msgstr "Time:"
 
-#: ../src/gtk-sat-module-tmg.c:169
+#: src/gtk-sat-module-tmg.c:169
 msgid "Use this control to set the hour"
 msgstr "Brug denne til at styre timerne"
 
-#. minutes
-#: ../src/gtk-sat-module-tmg.c:176
+#: src/gtk-sat-module-tmg.c:176
 msgid "Min:"
 msgstr "Min:"
 
-#: ../src/gtk-sat-module-tmg.c:186
+#: src/gtk-sat-module-tmg.c:186
 msgid "Use this control to set the minutes"
 msgstr "Brug denne til at styre minutterne"
 
-#. seconds
-#: ../src/gtk-sat-module-tmg.c:193
+#: src/gtk-sat-module-tmg.c:193
 msgid "Sec:"
 msgstr "Sek:"
 
-#: ../src/gtk-sat-module-tmg.c:203
+#: src/gtk-sat-module-tmg.c:203
 msgid "Use this control to set the seconds"
 msgstr "Brug denne til at styre sekunderne"
 
-#. milliseconds
-#: ../src/gtk-sat-module-tmg.c:210
+#: src/gtk-sat-module-tmg.c:210
 msgid "Msec:"
 msgstr "Msek:"
 
-#: ../src/gtk-sat-module-tmg.c:220
+#: src/gtk-sat-module-tmg.c:220
 msgid "Use this control to set the milliseconds"
 msgstr "Brug denne til at styre millisekunderne"
 
-#. time throttle
-#: ../src/gtk-sat-module-tmg.c:227
+#: src/gtk-sat-module-tmg.c:227
 msgid "Throttle:"
 msgstr "Tidsfaktor:"
 
-#: ../src/gtk-sat-module-tmg.c:237
+#: src/gtk-sat-module-tmg.c:237
 msgid "Time throttle / compression factor"
 msgstr "Tidshastighed / kompressionsfaktor"
 
-#: ../src/gtk-sat-module-tmg.c:288
+#: src/gtk-sat-module-tmg.c:288
 #, c-format
 msgid "%s: Time Controller for %s launched"
 msgstr "%s: Tidskontroller for %s startet"
 
-#: ../src/gtk-sat-module-tmg.c:319
+#: src/gtk-sat-module-tmg.c:319
 #, c-format
 msgid "%s: Time Controller for %s closed. Time reset."
 msgstr "%s: Tidskontroller for %s lukket. Tid nulstillet."
 
-#: ../src/gtk-sat-module-tmg.c:730
+#: src/gtk-sat-module-tmg.c:730
 msgid "<b>Simulated Real-Time</b>"
 msgstr "<b>Simuleret realtid</b>"
 
-#: ../src/gtk-sat-module-tmg.c:733
+#: src/gtk-sat-module-tmg.c:733
 msgid "<b>Manual Control</b>"
 msgstr "<b>Manuel kontrol</b>"
 
-#: ../src/gtk-sat-module-tmg.c:796
+#: src/gtk-sat-module-tmg.c:796
 #, c-format
 msgid "%s: %d/%d/%d %d:%d:%d.%d"
 msgstr "%s: %d/%d/%d %d:%d:%d.%d"
 
-#: ../src/gtk-sat-popup-common.c:38
+#: src/gtk-sat-popup-common.c:38
 msgid "Show current pass"
 msgstr "Vis nuværende passage"
 
-#. the next pass menu item
-#: ../src/gtk-sat-popup-common.c:48
+#: src/gtk-sat-popup-common.c:48
 msgid "Show next pass"
 msgstr "Vis næste passage"
 
-#. finally the future pass menu item
-#: ../src/gtk-sat-popup-common.c:57
+#: src/gtk-sat-popup-common.c:57
 msgid "Future passes"
 msgstr "Fremtidige passager"
 
-#: ../src/gtk-sat-popup-common.c:149 ../src/gtk-sat-popup-common.c:220
+#: src/gtk-sat-popup-common.c:149 src/gtk-sat-popup-common.c:220
 #, c-format
 msgid ""
 "Satellite %s has no passes\n"
@@ -1831,7 +1765,7 @@ msgstr ""
 "Satellit %s har ingen passager\n"
 "inden for de næste %d dage"
 
-#: ../src/gtk-sat-popup-common.c:167
+#: src/gtk-sat-popup-common.c:167
 #, c-format
 msgid ""
 "Satellite %s has no passes for\n"
@@ -1848,7 +1782,7 @@ msgstr ""
 "er geostationær, deorbiteret eller blot\n"
 "aldrig kommer over horisonten"
 
-#: ../src/gtk-sat-popup-common.c:241
+#: src/gtk-sat-popup-common.c:241
 #, c-format
 msgid ""
 "Satellite %s has no passes for\n"
@@ -1857,319 +1791,316 @@ msgstr ""
 "Satellit %s har ingen passager for\n"
 "den nuværende jordstation!"
 
-#: ../src/gtk-sat-selector.c:395
+#: src/gtk-sat-selector.c:395
 msgid "Satellite group / category"
 msgstr "Satellitgruppe / kategori"
 
-#: ../src/gtk-sat-selector.c:403
+#: src/gtk-sat-selector.c:403
 msgid "Search for a satellite by name or catalog number"
 msgstr "Søg efter en satellit på navn eller katalognummer"
 
-#: ../src/gtk-sat-selector.c:417
+#: src/gtk-sat-selector.c:417
 msgid "Clear the search field"
 msgstr "Ryd søgefeltet"
 
-#: ../src/gtk-sat-selector.c:459
+#: src/gtk-sat-selector.c:459
 msgid "Available Satellites"
 msgstr "Tilgængelige satellitter"
 
-#: ../src/gtk-sat-selector.c:479
+#: src/gtk-sat-selector.c:479
 msgid "Updated"
 msgstr "Opdateret"
 
-#: ../src/gtk-sat-selector.c:551 ../src/gtk-sat-selector.c:655
+#: src/gtk-sat-selector.c:551 src/gtk-sat-selector.c:655
 #, c-format
 msgid "%s:%s: Failed to open %s: %s"
 msgstr "%s:%s: Kunne ikke åbne %s: %s"
 
-#: ../src/gtk-sat-selector.c:591
+#: src/gtk-sat-selector.c:591
 #, c-format
 msgid "%s:%s: Error reading satellite %d (%s)"
 msgstr "%s:%s: Fejl ved læsning af satellit %d (%s)"
 
-#: ../src/gtk-sat-selector.c:613
+#: src/gtk-sat-selector.c:613
 #, c-format
 msgid "%s:%s: Read %d satellites from %s"
 msgstr "%s:%s: %d satellitter indlæst fra %s"
 
-#: ../src/gtk-sat-selector.c:619
+#: src/gtk-sat-selector.c:619
 #, c-format
 msgid "%s:%s: Failed to read %s"
 msgstr "%s:%s: Kunne ikke læse %s"
 
-#: ../src/gtk-sat-selector.c:733
+#: src/gtk-sat-selector.c:733
 msgid "All satellites"
 msgstr "Alle satellitter"
 
-#: ../src/gtk-sat-selector.c:741
+#: src/gtk-sat-selector.c:741
 #, c-format
 msgid "%s:%s: Failed to open satdata directory %s."
 msgstr "%s:%s: Kunne ikke åbne satdata-mappen %s."
 
-#: ../src/gtk-sat-selector.c:784
+#: src/gtk-sat-selector.c:784
 #, c-format
 msgid "%s:%s: Read %d satellites into MAIN group."
 msgstr "%s:%s: Læste %d satellitter ind i gruppen MAIN."
 
-#: ../src/gtk-sat-selector.c:901
+#: src/gtk-sat-selector.c:901
 #, c-format
 msgid "%s: Error getting %dth satellite"
 msgstr "%s: Fejl ved hentning af %d. satellit"
 
-#: ../src/gtk-single-sat.c:48
+#: src/gtk-single-sat.c:48
 msgid "Right Asc."
 msgstr "Rektascension"
 
-#: ../src/gtk-single-sat.c:55
+#: src/gtk-single-sat.c:55
 msgid "SSP Lat."
 msgstr "SSP bredde"
 
-#: ../src/gtk-single-sat.c:56
+#: src/gtk-single-sat.c:56
 msgid "SSP Lon."
 msgstr "SSP længde"
 
-#: ../src/gtk-single-sat.c:57
+#: src/gtk-single-sat.c:57
 msgid "SSP Loc."
 msgstr "SSP lok."
 
-#: ../src/gtk-single-sat.c:61
+#: src/gtk-single-sat.c:61
 msgid "Doppler@100M"
 msgstr "Doppler@100M"
 
-#: ../src/gtk-single-sat.c:62
+#: src/gtk-single-sat.c:62
 msgid "Sig. Loss"
 msgstr "Sig.tab"
 
-#: ../src/gtk-single-sat.c:63
+#: src/gtk-single-sat.c:63
 msgid "Sig. Delay"
 msgstr "Sig.forsink."
 
-#: ../src/gtk-single-sat.c:64
+#: src/gtk-single-sat.c:64
 msgid "Mean Anom."
 msgstr "Middelanom."
 
-#: ../src/gtk-single-sat.c:66
+#: src/gtk-single-sat.c:66
 msgid "Orbit Num."
 msgstr "Banenr."
 
-#: ../src/gtk-single-sat.c:72
+#: src/gtk-single-sat.c:72
 msgid "Azimuth of the satellite"
 msgstr "Satellittens azimut"
 
-#: ../src/gtk-single-sat.c:73
+#: src/gtk-single-sat.c:73
 msgid "Elevation of the satellite"
 msgstr "Satellittens elevation"
 
-#: ../src/gtk-single-sat.c:74
+#: src/gtk-single-sat.c:74
 msgid "Direction of the satellite"
 msgstr "Satellittens retning"
 
-#: ../src/gtk-single-sat.c:75
+#: src/gtk-single-sat.c:75
 msgid "Right Ascension of the satellite"
 msgstr "Satellittens rektascension"
 
-#: ../src/gtk-single-sat.c:76
+#: src/gtk-single-sat.c:76
 msgid "Declination of the satellite"
 msgstr "Satellittens deklination"
 
-#: ../src/gtk-single-sat.c:77
+#: src/gtk-single-sat.c:77
 msgid "The range between satellite and observer"
 msgstr "Afstanden mellem satellit og observatør"
 
-#: ../src/gtk-single-sat.c:78
+#: src/gtk-single-sat.c:78
 msgid "The rate at which the Slant Range changes"
 msgstr "Hastigheden hvormed skråafstanden ændres"
 
-#: ../src/gtk-single-sat.c:79
+#: src/gtk-single-sat.c:79
 msgid "The time of next AOS or LOS"
 msgstr "Tidspunkt for næste AOS eller LOS"
 
-#: ../src/gtk-single-sat.c:80
+#: src/gtk-single-sat.c:80
 msgid "The time of next AOS"
 msgstr "Tidspunkt for næste AOS"
 
-#: ../src/gtk-single-sat.c:81
+#: src/gtk-single-sat.c:81
 msgid "The time of next LOS"
 msgstr "Tidspunkt for næste LOS"
 
-#: ../src/gtk-single-sat.c:82
+#: src/gtk-single-sat.c:82
 msgid "Latitude of the sub-satellite point"
 msgstr "Subsatellitpunktets breddegrad"
 
-#: ../src/gtk-single-sat.c:83
+#: src/gtk-single-sat.c:83
 msgid "Longitude of the sub-satellite point"
 msgstr "Subsatellitpunktets længdegrad"
 
-#: ../src/gtk-single-sat.c:84
+#: src/gtk-single-sat.c:84
 msgid "Sub-Satellite Point as Maidenhead grid square"
 msgstr "Subsatellitpunkt som Maidenhead-gitterfelt"
 
-#: ../src/gtk-single-sat.c:85
+#: src/gtk-single-sat.c:85
 msgid "Diameter of the satellite footprint"
 msgstr "Satellittens fodsporsdiameter"
 
-#: ../src/gtk-single-sat.c:86
+#: src/gtk-single-sat.c:86
 msgid "Altitude of the satellite"
 msgstr "Satellittens højde over jorden"
 
-#: ../src/gtk-single-sat.c:87
+#: src/gtk-single-sat.c:87
 msgid "Tangential velocity of the satellite"
 msgstr "Satellittens tangentielle hastighed"
 
-#: ../src/gtk-single-sat.c:89
+#: src/gtk-single-sat.c:89
 msgid "Signal loss @ 100MHz"
 msgstr "Signaltab ved 100 MHz"
 
-#: ../src/gtk-single-sat.c:94
+#: src/gtk-single-sat.c:94
 msgid "Visibility of the satellite"
 msgstr "Satellittens synlighed"
 
-#: ../src/gtk-single-sat.c:148
+#: src/gtk-single-sat.c:148
 #, c-format
 msgid "%s:%d: Can not update invisible field (I:%d F:%d)"
 msgstr "%s:%d: Kan ikke opdatere usynligt felt (I:%d F:%d)"
 
-#: ../src/gtk-single-sat.c:158
+#: src/gtk-single-sat.c:158
 #, c-format
 msgid "%s:%d: Can not update non-existing sat"
 msgstr "%s:%d: Kan ikke opdatere ikke-eksisterende satellit"
 
-#: ../src/gtk-single-sat.c:241 ../src/gtk-single-sat.c:256
-#: ../src/gtk-single-sat.c:269
+#: src/gtk-single-sat.c:241 src/gtk-single-sat.c:256 src/gtk-single-sat.c:269
 msgid "N/A"
 msgstr "N/A"
 
-#: ../src/gtk-single-sat.c:368
+#: src/gtk-single-sat.c:368
 #, c-format
 msgid "%s:%d: Invalid field number (%d)"
 msgstr "%s:%d: Ugyldigt feltnummer (%d)"
 
-#: ../src/gtk-single-sat.c:627
+#: src/gtk-single-sat.c:627
 #, c-format
 msgid "%s: Could not find satellite with catalog number %d"
 msgstr "%s: Kunne ikke finde satellit med katalognummer %d"
 
-#: ../src/gtk-single-sat.c:647
+#: src/gtk-single-sat.c:647
 #, c-format
 msgid "%s: Invalid GtkSingleSat!"
 msgstr "%s: Ugyldig GtkSingleSat!"
 
-#: ../src/gtk-single-sat.c:763
+#: src/gtk-single-sat.c:763
 msgid "Satellite options / shortcuts"
 msgstr "Satellitindstillinger / genveje"
 
-#: ../src/gtk-sky-glance.c:378
+#: src/gtk-sky-glance.c:378
 msgid "TIME"
 msgstr "TID"
 
-#: ../src/gtk-sky-glance.c:434
+#: src/gtk-sky-glance.c:434
 #, c-format
 msgid "%s::%s: Could not retrieve pass_t object"
 msgstr "%s::%s: Kunne ikke hente pass_t-objekt"
 
-#: ../src/gtk-sky-glance.c:440
+#: src/gtk-sky-glance.c:440
 #, c-format
 msgid "%s::%s: Showing pass details for %s"
 msgstr "%s::%s: Viser passagedetaljer for %s"
 
-#: ../src/gtk-sky-glance.c:601
+#: src/gtk-sky-glance.c:601
 #, c-format
 msgid "%s:%d: Colour index out of valid range (%d)"
 msgstr "%s:%d: Farveindeks uden for gyldigt område (%d)"
 
-#: ../src/gtk-sky-glance.c:638
+#: src/gtk-sky-glance.c:638
 #, c-format
 msgid "%s:%d: %s has %d passes within %.4f days\n"
 msgstr "%s:%d: %s har %d passager inden for %.4f dage\n"
 
-#: ../src/gtk-sky-glance.c:650
+#: src/gtk-sky-glance.c:650
 #, c-format
 msgid "%s:%s: Could not allocate memory."
 msgstr "%s:%s: Kunne ikke allokere hukommelse."
 
-#. no satellites
-#: ../src/gtk-sky-glance.c:740
+#: src/gtk-sky-glance.c:740
 msgid "This module has no satellites!"
 msgstr "Dette modul har ingen satellitter!"
 
-#. location
-#: ../src/loc-tree.c:115 ../src/qth-editor.c:509 ../src/sat-pref-qth.c:165
-#: ../src/sat-pref-qth-editor.c:623
+#: src/loc-tree.c:115 src/qth-editor.c:509 src/sat-pref-qth.c:165
+#: src/sat-pref-qth-editor.c:623
 msgid "Location"
 msgstr "Placering"
 
-#: ../src/loc-tree.c:181
+#: src/loc-tree.c:181
 msgid "WX"
 msgstr "WX"
 
-#: ../src/loc-tree.c:196
+#: src/loc-tree.c:196
 msgid "X"
 msgstr "X"
 
-#. dialog window
-#: ../src/loc-tree.c:228
+#: src/loc-tree.c:228
 msgid "Select Location"
 msgstr "Vælg placering"
 
-#: ../src/loc-tree.c:257
+#: src/loc-tree.c:257
 #, c-format
 msgid "%s: Selected %s"
 msgstr "%s: Valgte %s"
 
-#: ../src/loc-tree.c:262
+#: src/loc-tree.c:262
 #, c-format
 msgid "%s: No location selected"
 msgstr "%s: Ingen placering valgt"
 
-#: ../src/loc-tree.c:301
+#: src/loc-tree.c:301
 #, c-format
 msgid "%s: %s does not exist!"
 msgstr "%s: %s findes ikke!"
 
-#: ../src/loc-tree.c:390
+#: src/loc-tree.c:390
 #, c-format
 msgid "%s: Read %d cities."
 msgstr "%s: Læste %d byer."
 
-#: ../src/loc-tree.c:408
+#: src/loc-tree.c:408
 #, c-format
 msgid "%s: Failed to open locfile (%s)"
 msgstr "%s: Kunne ikke åbne locfile (%s)"
 
-#: ../src/loc-tree.c:471
+#: src/loc-tree.c:471
 #, c-format
 msgid "%s: Invalid column: %d"
 msgstr "%s: Ugyldig kolonne: %d"
 
-#: ../src/loc-tree.c:594
+#: src/loc-tree.c:594
 #, c-format
 msgid "%s: Failed to get parent for %s."
 msgstr "%s: Kunne ikke hente forælder for %s."
 
-#: ../src/loc-tree.c:606
+#: src/loc-tree.c:606
 #, c-format
 msgid "%s: No selection found!"
 msgstr "%s: Intet valg fundet!"
 
-#: ../src/main.c:65
+#: src/main.c:65
 msgid "just to have a pot"
 msgstr "just to have a pot"
 
-#: ../src/main.c:123
+#: src/main.c:123
 msgid ""
 "Gpredict is a graphical real-time satellite tracking and orbit prediction "
 "program.\n"
 "Gpredict does not require any command line options for nominal operation."
 msgstr ""
-"Gpredict er et grafisk program til satellitsporing og baneberegning i realtid.\n"
+"Gpredict er et grafisk program til satellitsporing og baneberegning i "
+"realtid.\n"
 "Gpredict kræver ingen kommandolinjeindstillinger til normal drift."
 
-#: ../src/main.c:129
+#: src/main.c:129
 #, c-format
 msgid "Option parsing failed: %s\n"
 msgstr "Fortolkning af indstillinger mislykkedes: %s\n"
 
-#: ../src/main.c:146
+#: src/main.c:146
 #, c-format
 msgid ""
 "User config check failed (code %d). This is fatal.\n"
@@ -2180,33 +2111,32 @@ msgstr ""
 "fejl.\n"
 "En mulig løsning er at fjerne datamappen .config/Gpredict i din hjemmemappe"
 
-#: ../src/main.c:453
+#: src/main.c:453
 #, c-format
 msgid "%s: Passed a non-null pointer which should never happen.\n"
 msgstr ""
 "%s: Der blev givet en pointer, som ikke er null, og det burde aldrig ske.\n"
 
-#: ../src/main.c:495
+#: src/main.c:495
 #, c-format
 msgid "%s: Time threshold has been passed."
 msgstr "%s: Tidsgrænsen er overskredet."
 
-#: ../src/main.c:504
+#: src/main.c:504
 #, c-format
 msgid "%s: Starting new update thread."
 msgstr "%s: Starter ny opdateringstråd."
 
-#. * FIXME: store thread and destroy on exit? *
-#: ../src/main.c:507
+#: src/main.c:507
 msgid "gpredict_tle_update"
 msgstr "gpredict_tle_update"
 
-#: ../src/main.c:512
+#: src/main.c:512
 #, c-format
 msgid "%s: Failed to create TLE update thread (%s)"
 msgstr "%s: Kunne ikke oprette TLE-opdateringstråd (%s)"
 
-#: ../src/main.c:524
+#: src/main.c:524
 msgid ""
 "Your TLE files are getting out of date.\n"
 "You can update them by selecting\n"
@@ -2218,76 +2148,75 @@ msgstr ""
 "<b>Rediger -> Opdater TLE</b>\n"
 "i menulinjen."
 
-#: ../src/main.c:553
+#: src/main.c:553
 #, c-format
 msgid "%s: Could not find TLE monitoring task (ID = %d)"
 msgstr "%s: Kunne ikke finde TLE-overvågningsopgave (ID = %d)"
 
-#: ../src/main.c:610
+#: src/main.c:610
 #, c-format
 msgid "%s: Cleaning TLE data in %s"
 msgstr "%s: Rydder TLE-data i %s"
 
-#: ../src/main.c:622 ../src/main.c:666
+#: src/main.c:622 src/main.c:666
 #, c-format
 msgid "%s: Failed to delete %s"
 msgstr "%s: Kunne ikke slette %s"
 
-#: ../src/main.c:627 ../src/main.c:671
+#: src/main.c:627 src/main.c:671
 #, c-format
 msgid "%s: Removed %s"
 msgstr "%s: Fjernede %s"
 
-#: ../src/main.c:653
+#: src/main.c:653
 #, c-format
 msgid "%s: Cleaning transponder data in %s"
 msgstr "%s: Rydder transponderdata i %s"
 
-#: ../src/map-selector.c:107 ../src/map-selector.c:164
+#: src/map-selector.c:107 src/map-selector.c:164
 #, c-format
 msgid "%s:%d: Could not stat %s"
 msgstr "%s:%d: Kunne ikke udføre stat på %s"
 
-#. create a new file chooser dialogue in "open file" mode
-#: ../src/map-selector.c:242
+#: src/map-selector.c:242
 msgid "Select Map"
 msgstr "Vælg kort"
 
-#: ../src/map-selector.c:258
+#: src/map-selector.c:258
 msgid "Image files"
 msgstr "Billedfiler"
 
-#: ../src/menubar.c:58
+#: src/menubar.c:58
 #, c-format
 msgid "%s: Starting new module configurator..."
 msgstr "%s: Starter ny modulkonfigurator..."
 
-#: ../src/menubar.c:64
+#: src/menubar.c:64
 #, c-format
 msgid "%s: New module name is %s."
 msgstr "%s: Det nye modulnavn er %s."
 
-#: ../src/menubar.c:84 ../src/menubar.c:443
+#: src/menubar.c:84 src/menubar.c:443
 #, c-format
 msgid "Could not open %s. Please examine the log messages for details."
 msgstr "Kunne ikke åbne %s. Se logmeddelelserne for detaljer."
 
-#: ../src/menubar.c:101
+#: src/menubar.c:101
 #, c-format
 msgid "%s: New module config cancelled."
 msgstr "%s: Ny modulkonfiguration annulleret."
 
-#: ../src/menubar.c:270
+#: src/menubar.c:270
 #, c-format
 msgid "%s:%s: Scanning directory %s for modules."
 msgstr "%s:%s: Gennemsøger mappen %s efter moduler."
 
-#: ../src/menubar.c:292
+#: src/menubar.c:292
 #, c-format
 msgid "%s:%d: Failed to open module dir %s (%s)"
 msgstr "%s:%d: Kunne ikke åbne modulmappen %s (%s)"
 
-#: ../src/menubar.c:308
+#: src/menubar.c:308
 msgid ""
 "You do not have any modules set up yet. Please use File->New in order to "
 "create a module."
@@ -2295,74 +2224,69 @@ msgstr ""
 "Du har endnu ikke oprettet nogen moduler. Brug Fil->Ny for at oprette et "
 "modul."
 
-#: ../src/menubar.c:335
+#: src/menubar.c:335
 msgid "Module"
 msgstr "Modul"
 
-#. create dialog
-#: ../src/menubar.c:341
+#: src/menubar.c:341
 msgid "Select a module"
 msgstr "Vælg et modul"
 
-#: ../src/menubar.c:369
+#: src/menubar.c:369
 #, c-format
 msgid "%s:%s: Selected module is: %s"
 msgstr "%s:%s: Det valgte modul er: %s"
 
-#: ../src/menubar.c:375
+#: src/menubar.c:375
 #, c-format
 msgid "%s:%s: No selection is list of modules."
 msgstr "%s:%s: Intet valgt på listen over moduler."
 
-#: ../src/menubar.c:402
+#: src/menubar.c:402
 #, c-format
 msgid "%s: Open existing module..."
 msgstr "%s: Åbn eksisterende modul..."
 
-#: ../src/menubar.c:409
+#: src/menubar.c:409
 #, c-format
 msgid "%s: Open module %s."
 msgstr "%s: Åbn modul %s."
 
-#: ../src/menubar.c:418
+#: src/menubar.c:418
 #, c-format
 msgid "%s: Module %s is already open."
 msgstr "%s: Modul %s er allerede åbent."
 
-#: ../src/menubar.c:472
+#: src/menubar.c:472
 #, c-format
 msgid "%s: Open module cancelled."
 msgstr "%s: Åbning af modul annulleret."
 
-#. create new dialog with progress indicator
-#: ../src/menubar.c:515
+#: src/menubar.c:515
 msgid "Transponder Update"
 msgstr "Transponderopdatering"
 
-#: ../src/menubar.c:531
+#: src/menubar.c:531
 msgid "<b>Updating transponder files from network</b>"
 msgstr "<b>Opdaterer transponderfiler fra netværket</b>"
 
-#. statistics
-#: ../src/menubar.c:544
+#: src/menubar.c:544
 msgid "\n"
 msgstr "\n"
 
-#: ../src/menubar.c:567 ../src/menubar.c:645 ../src/menubar.c:786
+#: src/menubar.c:567 src/menubar.c:645 src/menubar.c:786
 msgid "Finished"
 msgstr "Færdig"
 
-#. create new dialog with progress indicator
-#: ../src/menubar.c:590 ../src/menubar.c:729 ../src/sat-pref-general.c:58
+#: src/menubar.c:590 src/menubar.c:729 src/sat-pref-general.c:58
 msgid "TLE Update"
 msgstr "TLE-opdatering"
 
-#: ../src/menubar.c:607
+#: src/menubar.c:607
 msgid "<b>Updating TLE files from network</b>"
 msgstr "<b>Opdaterer TLE-filer fra netværket</b>"
 
-#. statistics
-#: ../src/menubar.c:620 ../src/menubar.c:760
+#: src/menubar.c:620 src/menubar.c:760
 msgid ""
 "Satellites updated:\t 0\n"
 "Satellites skipped:\t 0\n"
@@ -2372,31 +2296,28 @@ msgstr ""
 "Satellitter sprunget over:\t 0\n"
 "Manglende satellitter:\t 0\n"
 
-#. create file chooser
-#: ../src/menubar.c:681
+#: src/menubar.c:681
 msgid "Select directory"
 msgstr "Vælg mappe"
 
-#. create label
-#: ../src/menubar.c:687
+#: src/menubar.c:687
 msgid "Select TLE directory:"
 msgstr "Vælg TLE-mappe:"
 
-#. create the dalog
-#: ../src/menubar.c:697
+#: src/menubar.c:697
 msgid "Update TLE from files"
 msgstr "Opdater TLE fra filer"
 
-#: ../src/menubar.c:722
+#: src/menubar.c:722
 #, c-format
 msgid "%s: Running TLE update from %s"
 msgstr "%s: Kører TLE-opdatering fra %s"
 
-#: ../src/menubar.c:747
+#: src/menubar.c:747
 msgid "<b>Updating TLE files from files</b>"
 msgstr "<b>Opdaterer TLE-filer fra filer</b>"
 
-#: ../src/menubar.c:813
+#: src/menubar.c:813
 msgid ""
 "A comprehensive PDF user manual and \n"
 "video tutorials are available from the \n"
@@ -2406,76 +2327,76 @@ msgstr ""
 "videotutorials findes på \n"
 "Gpredicts hjemmeside:"
 
-#: ../src/menubar.c:870
+#: src/menubar.c:870
 msgid "_New module"
 msgstr "_Nyt modul"
 
-#: ../src/menubar.c:877
+#: src/menubar.c:877
 msgid "_Open module"
 msgstr "_Åbn modul"
 
-#: ../src/menubar.c:887
+#: src/menubar.c:887
 msgid "_Log browser"
 msgstr "_Logbrowser"
 
-#: ../src/menubar.c:897
+#: src/menubar.c:897
 msgid "_Quit"
 msgstr "_Afslut"
 
-#: ../src/menubar.c:912
+#: src/menubar.c:912
 msgid "Update TLE data from _network"
 msgstr "Opdater TLE-data fra _netværk"
 
-#: ../src/menubar.c:917
+#: src/menubar.c:917
 msgid "Update TLE data from local _files"
 msgstr "Opdater TLE-data fra lokale _filer"
 
-#: ../src/menubar.c:922
+#: src/menubar.c:922
 msgid "Update transponder data"
 msgstr "Opdater transponderdata"
 
-#: ../src/menubar.c:930
+#: src/menubar.c:930
 msgid "_Preferences"
 msgstr "_Indstillinger"
 
-#: ../src/menubar.c:943
+#: src/menubar.c:943
 msgid "_Online help"
 msgstr "Online-_hjælp"
 
-#: ../src/menubar.c:952
+#: src/menubar.c:952
 msgid "_License"
 msgstr "_Licens"
 
-#: ../src/menubar.c:957
+#: src/menubar.c:957
 msgid "_News"
 msgstr "_Nyheder"
 
-#: ../src/menubar.c:961
+#: src/menubar.c:961
 msgid "A_uthors"
 msgstr "_Bidragydere"
 
-#: ../src/menubar.c:968
+#: src/menubar.c:968
 msgid "_About Gpredict"
 msgstr "_Om Gpredict"
 
-#: ../src/menubar.c:988
+#: src/menubar.c:988
 msgid "_File"
 msgstr "_Fil"
 
-#: ../src/menubar.c:994
+#: src/menubar.c:994
 msgid "_Edit"
 msgstr "_Rediger"
 
-#: ../src/menubar.c:1000
+#: src/menubar.c:1000
 msgid "_Help"
 msgstr "_Hjælp"
 
-#: ../src/mod-cfg.c:62
+#: src/mod-cfg.c:62
 #, c-format
 msgid "%s: Already have module %s. Ask user to confirm..."
 msgstr "%s: Har allerede modulet %s. Beder brugeren bekræfte..."
 
-#: ../src/mod-cfg.c:69
+#: src/mod-cfg.c:69
 #, c-format
 msgid ""
 "There is already a module called %s.\n"
@@ -2484,368 +2405,356 @@ msgstr ""
 "Der findes allerede et modul med navnet %s.\n"
 "Vil du overskrive dette modul?"
 
-#: ../src/mod-cfg.c:119 ../src/mod-cfg.c:817
+#: src/mod-cfg.c:119 src/mod-cfg.c:816
 #, c-format
 msgid "%s:%s: Could not fetch entry %d in satellite list"
 msgstr "%s:%s: Kunne ikke hente post %d i satellitlisten"
 
-#: ../src/mod-cfg.c:135
+#: src/mod-cfg.c:135
 #, c-format
 msgid "%s:%s: Error reading satellite %d."
 msgstr "%s:%s: Fejl ved indlæsning af satellit %d."
 
-#: ../src/mod-cfg.c:327
+#: src/mod-cfg.c:327
 #, c-format
 msgid "%s: Module has no QTH; use default."
 msgstr "%s: Modulet har ingen QTH; bruger standard."
 
-#. is buff == "** DEFAULT **" clear the configuration key
-#. otherwise store the filename
-#.
-#: ../src/mod-cfg.c:329 ../src/mod-cfg.c:389 ../src/mod-cfg.c:774
+#: src/mod-cfg.c:329 src/mod-cfg.c:389 src/mod-cfg.c:773
 msgid "** DEFAULT **"
 msgstr "** STANDARD **"
 
-#: ../src/mod-cfg.c:379
+#: src/mod-cfg.c:379
 #, c-format
 msgid "%s:%d: Failed to open user cfg dir %s (%s)"
 msgstr "%s:%d: Kunne ikke åbne brugerkonfigurationsmappen %s (%s)"
 
-#: ../src/mod-cfg.c:513
+#: src/mod-cfg.c:513
 msgid "Selected Satellites"
 msgstr "Valgte satellitter"
 
-#: ../src/mod-cfg.c:531
+#: src/mod-cfg.c:531
 msgid "Epoch"
 msgstr "Epoke"
 
-#: ../src/mod-cfg.c:620
+#: src/mod-cfg.c:620
 msgid "Create new module"
 msgstr "Opret nyt modul"
 
-#: ../src/mod-cfg.c:622
+#: src/mod-cfg.c:622
 msgid "Edit module"
 msgstr "Rediger modul"
 
-#: ../src/mod-cfg.c:674
+#: src/mod-cfg.c:674
 msgid "Select a ground station for this module."
 msgstr "Vælg en jordstation til dette modul."
 
-#: ../src/mod-cfg.c:681
+#: src/mod-cfg.c:681
 msgid "Module name"
 msgstr "Modulnavn"
 
-#: ../src/mod-cfg.c:686
+#: src/mod-cfg.c:686
 msgid "Ground station"
 msgstr "Jordstation"
 
-#. add button
-#: ../src/mod-cfg.c:692
+#: src/mod-cfg.c:692
 msgid "Add"
 msgstr "Tilføj"
 
-#: ../src/mod-cfg.c:693
+#: src/mod-cfg.c:693
 msgid "Add a new ground station"
 msgstr "Tilføj en ny jordstation"
 
-#: ../src/mod-cfg.c:704
+#: src/mod-cfg.c:704
 msgid "<b>Satellites</b>"
 msgstr "<b>Satellitter</b>"
 
-#: ../src/mod-cfg.c:724
+#: src/mod-cfg.c:724
 msgid "Add satellite to list"
 msgstr "Tilføj satellit til listen"
 
-#: ../src/mod-cfg.c:729
+#: src/mod-cfg.c:729
 msgid "Delete satellite from list"
 msgstr "Fjern satellit fra listen"
 
-#. quick sat selector tutorial label
-#: ../src/mod-cfg.c:734
-msgid "Double click on a satellite to move it to the other box."
-msgstr "Dobbeltklik på en satellit for at flytte den til den anden boks."
+#: src/mod-cfg.c:734
+msgid "Use arrows or double click on a satellite."
+msgstr "Brug pilene, eller dobbeltklik på en satellit."
 
-#: ../src/mod-cfg.c:827
+#: src/mod-cfg.c:826
 #, c-format
 msgid "%s: Applied changes to %s."
 msgstr "%s: Anvendte ændringer på %s."
 
-#. window icon file name
-#: ../src/mod-cfg.c:847
+#: src/mod-cfg.c:846
 msgid "Module properties"
 msgstr "Modulegenskaber"
 
-#: ../src/mod-cfg.c:943
+#: src/mod-cfg.c:942
 #, c-format
 msgid "%s: Error while saving module data (%d)."
 msgstr "%s: Fejl under lagring af moduldata (%d)."
 
-#: ../src/mod-cfg.c:953 ../src/mod-cfg.c:1044
+#: src/mod-cfg.c:952 src/mod-cfg.c:1043
 #, c-format
 msgid "%s: User tried to create module with no sats."
 msgstr "%s: Brugeren forsøgte at oprette et modul uden satellitter."
 
-#: ../src/mod-cfg.c:966 ../src/mod-cfg.c:1056
+#: src/mod-cfg.c:965 src/mod-cfg.c:1055
 msgid "Please select at least one satellite from the list."
 msgstr "Vælg mindst én satellit fra listen."
 
-#: ../src/mod-cfg.c:1092
+#: src/mod-cfg.c:1091
 #, c-format
 msgid "%s: Attempt to save data to empty file name."
 msgstr "%s: Forsøg på at gemme data i et tomt filnavn."
 
-#: ../src/mod-cfg.c:1100
+#: src/mod-cfg.c:1099
 #, c-format
 msgid "%s: Attempt to save NULL data."
 msgstr "%s: Forsøg på at gemme NULL-data."
 
-#: ../src/mod-cfg-get-param.c:76
+#: src/mod-cfg-get-param.c:76
 #, c-format
 msgid "%s: Failed to read boolean (%s)"
 msgstr "%s: Kunne ikke læse boolesk værdi (%s)"
 
-#: ../src/mod-cfg-get-param.c:108
+#: src/mod-cfg-get-param.c:108
 #, c-format
 msgid "%s: Failed to read integer (%s)"
 msgstr "%s: Kunne ikke læse heltal (%s)"
 
-#: ../src/mod-cfg-get-param.c:141
+#: src/mod-cfg-get-param.c:141
 #, c-format
 msgid "%s: Failed to read string (%s)"
 msgstr "%s: Kunne ikke læse streng (%s)"
 
-#: ../src/mod-cfg-get-param.c:180
+#: src/mod-cfg-get-param.c:180
 #, c-format
 msgid "%s: Failed to get integer list: %s"
 msgstr "%s: Kunne ikke hente heltalsliste: %s"
 
-#: ../src/mod-mgr.c:119
+#: src/mod-mgr.c:119
 #, c-format
 msgid "%s: Skipping duplicate module %s"
 msgstr "%s: Springer duplikeret modul %s over"
 
-#: ../src/mod-mgr.c:154
+#: src/mod-mgr.c:154
 #, c-format
 msgid "%s: Failed to restore %s"
 msgstr "%s: Kunne ikke gendanne %s"
 
-#: ../src/mod-mgr.c:184
+#: src/mod-mgr.c:184
 #, c-format
 msgid "%s: No modules have to be restored."
 msgstr "%s: Ingen moduler skal gendannes."
 
-#: ../src/mod-mgr.c:222
+#: src/mod-mgr.c:222
 #, c-format
 msgid "%s: Added %s to module manager (page %d)."
 msgstr "%s: Tilføjede %s til modulstyringen (side %d)."
 
-#: ../src/mod-mgr.c:229
+#: src/mod-mgr.c:229
 #, c-format
 msgid "%s: Added %s to module manager (NOT DOCKED)."
 msgstr "%s: Tilføjede %s til modulstyringen (IKKE DOCKED)."
 
-#: ../src/mod-mgr.c:237
+#: src/mod-mgr.c:237
 #, c-format
 msgid "%s: Module %s seems to be NULL"
 msgstr "%s: Modul %s ser ud til at være NULL"
 
-#: ../src/mod-mgr.c:273
+#: src/mod-mgr.c:273
 #, c-format
 msgid "%s: Could not find child in notebook. This may hurt..."
 msgstr "%s: Kunne ikke finde underelement i notesbogen. Det kan gøre ondt..."
 
-#: ../src/mod-mgr.c:283
+#: src/mod-mgr.c:283
 #, c-format
 msgid "%s: Removed child from notebook page %d."
 msgstr "%s: Fjernede underelement fra notesbogsside %d."
 
-#: ../src/mod-mgr.c:333
+#: src/mod-mgr.c:335
 #, c-format
 msgid "%s: Attempt to save state but mod-mgr is NULL?"
 msgstr "%s: Forsøg på at gemme tilstand, men mod-mgr er NULL?"
 
-#: ../src/mod-mgr.c:342
+#: src/mod-mgr.c:344
 #, c-format
 msgid "%s: No modules need to save state."
 msgstr "%s: Ingen moduler behøver at gemme tilstand."
 
-#: ../src/mod-mgr.c:369
+#: src/mod-mgr.c:377
 #, c-format
 msgid "%s: Stored %s"
 msgstr "%s: Gemte %s"
 
-#: ../src/mod-mgr.c:376
+#: src/mod-mgr.c:384
 #, c-format
 msgid "%s: Saved states for %d modules."
 msgstr "%s: Gemte tilstande for %d moduler."
 
-#: ../src/mod-mgr.c:472 ../src/mod-mgr.c:541
+#: src/mod-mgr.c:481 src/mod-mgr.c:550
 #, c-format
 msgid "%s: Module %s not found in list. Trying to recover."
 msgstr "%s: Modul %s blev ikke fundet i listen. Forsøger at komme videre."
 
-#: ../src/mod-mgr.c:481
+#: src/mod-mgr.c:490
 #, c-format
 msgid "%s: Module %s already in notebook!"
 msgstr "%s: Modul %s er allerede i notesbogen!"
 
-#: ../src/mod-mgr.c:494
+#: src/mod-mgr.c:503
 #, c-format
 msgid "%s: Docked %s into notebook (page %d)"
 msgstr "%s: Dockede %s i notesbogen (side %d)"
 
-#: ../src/mod-mgr.c:550
+#: src/mod-mgr.c:559
 #, c-format
 msgid "%s: Module %s does not seem to be docked!"
 msgstr "%s: Modul %s ser ikke ud til at være docked!"
 
-#: ../src/mod-mgr.c:560
+#: src/mod-mgr.c:569
 #, c-format
 msgid "%s: Removed %s from notebook page %d."
 msgstr "%s: Fjernede %s fra notesbogsside %d."
 
-#: ../src/mod-mgr.c:593
+#: src/mod-mgr.c:602
 msgid "Gpredict: (none)"
 msgstr "Gpredict: (ingen)"
 
-#: ../src/mod-mgr.c:599 ../src/mod-mgr.c:618
+#: src/mod-mgr.c:608 src/mod-mgr.c:627
 #, c-format
 msgid "Gpredict: %s"
 msgstr "Gpredict: %s"
 
-#: ../src/mod-mgr.c:634
+#: src/mod-mgr.c:643
 #, c-format
 msgid "%s: Attempt to reload sats but mod-mgr is NULL?"
 msgstr "%s: Forsøg på at genindlæse satellitter, men mod-mgr er NULL?"
 
-#: ../src/mod-mgr.c:643
+#: src/mod-mgr.c:652
 #, c-format
 msgid "%s: No modules need to reload sats."
 msgstr "%s: Ingen moduler behøver at genindlæse satellitter."
 
-#: ../src/mod-mgr.c:699
+#: src/mod-mgr.c:708
 msgid "Gpredict: "
 msgstr "Gpredict: "
 
-#. pass details
-#: ../src/pass-popup-menu.c:84
+#: src/pass-popup-menu.c:84
 msgid "Show details"
 msgstr "Vis detaljer"
 
-#. Polar plot pass
-#: ../src/pass-popup-menu.c:96
+#: src/pass-popup-menu.c:96
 msgid "Polar plot"
 msgstr "Polært diagram"
 
-#. Az/El plot pass
-#: ../src/pass-popup-menu.c:105
+#: src/pass-popup-menu.c:105
 msgid "Az/El plot"
 msgstr "Az/El-diagram"
 
-#: ../src/pass-to-txt.c:40
+#: src/pass-to-txt.c:40
 msgid " Time"
 msgstr " Tid"
 
-#: ../src/pass-to-txt.c:41
+#: src/pass-to-txt.c:41
 msgid "  Az  "
 msgstr "  Az  "
 
-#. 6
-#: ../src/pass-to-txt.c:42
+#: src/pass-to-txt.c:42
 msgid "   El "
 msgstr "   El "
 
-#: ../src/pass-to-txt.c:43
+#: src/pass-to-txt.c:43
 msgid "  Ra  "
 msgstr "  Ra  "
 
-#: ../src/pass-to-txt.c:44
+#: src/pass-to-txt.c:44
 msgid "  Dec "
 msgstr " Dekl "
 
-#: ../src/pass-to-txt.c:46
+#: src/pass-to-txt.c:46
 msgid " Rate "
 msgstr " Rel. "
 
-#: ../src/pass-to-txt.c:47
+#: src/pass-to-txt.c:47
 msgid "  Lat "
 msgstr "  Lat "
 
-#: ../src/pass-to-txt.c:48
+#: src/pass-to-txt.c:48
 msgid "  Lon  "
 msgstr "  Lon  "
 
-#: ../src/pass-to-txt.c:49
+#: src/pass-to-txt.c:49
 msgid " SSP  "
 msgstr " SSP  "
 
-#: ../src/pass-to-txt.c:51
+#: src/pass-to-txt.c:51
 msgid " Alt "
 msgstr " Høj "
 
-#: ../src/pass-to-txt.c:52
+#: src/pass-to-txt.c:52
 msgid " Vel "
 msgstr " Hast "
 
-#: ../src/pass-to-txt.c:53
+#: src/pass-to-txt.c:53
 msgid " Dop "
 msgstr " Dop "
 
-#: ../src/pass-to-txt.c:54
+#: src/pass-to-txt.c:54
 msgid " Loss "
 msgstr " Tab  "
 
-#: ../src/pass-to-txt.c:55
+#: src/pass-to-txt.c:55
 msgid " Del "
 msgstr " Fsk "
 
-#: ../src/pass-to-txt.c:56
+#: src/pass-to-txt.c:56
 msgid "  MA  "
 msgstr "  MA  "
 
-#: ../src/pass-to-txt.c:57
+#: src/pass-to-txt.c:57
 msgid " Pha  "
 msgstr " Fas  "
 
-#: ../src/pass-to-txt.c:86
+#: src/pass-to-txt.c:86
 msgid " AOS"
 msgstr " AOS"
 
-#: ../src/pass-to-txt.c:87
+#: src/pass-to-txt.c:87
 msgid "  TCA"
 msgstr "  TCA"
 
-#. 6
-#: ../src/pass-to-txt.c:88
+#: src/pass-to-txt.c:88
 msgid "  LOS"
 msgstr "  LOS"
 
-#: ../src/pass-to-txt.c:89 ../src/sat-pass-dialogs.c:60
+#: src/pass-to-txt.c:89 src/sat-pass-dialogs.c:60
 msgid "Duration"
 msgstr "Varighed"
 
-#: ../src/pass-to-txt.c:90 ../src/sat-pass-dialogs.c:61
-#: ../src/sat-pref-rot.c:502
+#: src/pass-to-txt.c:90 src/sat-pass-dialogs.c:61 src/sat-pref-rot.c:502
 msgid "Max El"
 msgstr "Maks. El"
 
-#: ../src/pass-to-txt.c:91 ../src/sat-pass-dialogs.c:62
+#: src/pass-to-txt.c:91 src/sat-pass-dialogs.c:62
 msgid "AOS Az"
 msgstr "AOS Az"
 
-#: ../src/pass-to-txt.c:92 ../src/sat-pass-dialogs.c:63
+#: src/pass-to-txt.c:92 src/sat-pass-dialogs.c:63
 msgid "Max El Az"
 msgstr "Maks. El Az"
 
-#: ../src/pass-to-txt.c:93 ../src/sat-pass-dialogs.c:64
+#: src/pass-to-txt.c:93 src/sat-pass-dialogs.c:64
 msgid "LOS Az"
 msgstr "LOS Az"
 
-#: ../src/pass-to-txt.c:136
+#: src/pass-to-txt.c:136
 msgid "Local"
 msgstr "Lokal"
 
-#: ../src/pass-to-txt.c:170
+#: src/pass-to-txt.c:170
 #, c-format
 msgid ""
 "Pass details for %s (orbit %d)\n"
@@ -2860,7 +2769,7 @@ msgstr ""
 "AOS: %s %s\n"
 "LOS: %s %s\n"
 
-#: ../src/pass-to-txt.c:471
+#: src/pass-to-txt.c:471
 #, c-format
 msgid ""
 "Upcoming passes for %s\n"
@@ -2871,134 +2780,128 @@ msgstr ""
 "Observatør: %s, %s\n"
 "LAT:%.2f LON:%.2f\n"
 
-#: ../src/predict-tools.c:709
+#: src/predict-tools.c:769
 #, c-format
 msgid "%s: Found %d passes for %s in time window [%f;%f]"
 msgstr "%s: Fandt %d passager for %s i tidsvinduet [%f;%f]"
 
-#: ../src/predict-tools.c:929
+#: src/predict-tools.c:989
 #, c-format
 msgid "%s: Returning a pass for %s that starts after the seeded time."
 msgstr ""
 "%s: Returnerer en passage for %s, der starter efter det angivne tidspunkt."
 
-#: ../src/predict-tools.c:935
+#: src/predict-tools.c:995
 #, c-format
 msgid "%s: Returning a pass for %s that ends before the seeded time."
 msgstr ""
 "%s: Returnerer en passage for %s, der slutter før det angivne tidspunkt."
 
-#. FIXME
-#. page header
-#. create dialog
-#: ../src/print-pass.c:123 ../src/sat-pass-dialogs.c:477
+#: src/print-pass.c:123 src/sat-pass-dialogs.c:477
 #, c-format
 msgid "Pass details for %s (orbit %d)"
 msgstr "Passagedetaljer for %s (bane %d)"
 
-#. avoid unused parameter compiler warning
-#: ../src/print-pass.c:180
+#: src/print-pass.c:180
 #, c-format
 msgid "%s: Not implemented!"
 msgstr "%s: Ikke implementeret!"
 
-#: ../src/qth-data.c:71
+#: src/qth-data.c:71
 #, c-format
 msgid "%s: Could not load data from %s (%s)"
 msgstr "%s: Kunne ikke indlæse data fra %s (%s)"
 
-#. send a debug message, then read data
-#: ../src/qth-data.c:78
+#: src/qth-data.c:78
 #, c-format
 msgid "%s: QTH data: %s"
 msgstr "%s: QTH-data: %s"
 
-#: ../src/qth-data.c:96
+#: src/qth-data.c:96
 #, c-format
 msgid "%s: QTH has no location (%s)."
 msgstr "%s: QTH har ingen placering (%s)."
 
-#: ../src/qth-data.c:108
+#: src/qth-data.c:108
 #, c-format
 msgid "%s: QTH has no description."
 msgstr "%s: QTH har ingen beskrivelse."
 
-#: ../src/qth-data.c:120
+#: src/qth-data.c:120
 #, c-format
 msgid "%s: QTH has no weather station."
 msgstr "%s: QTH har ingen vejrstation."
 
-#: ../src/qth-data.c:133
+#: src/qth-data.c:133
 #, c-format
 msgid "%s: Error reading QTH latitude (%s)."
 msgstr "%s: Fejl under læsning af QTH-breddegrad (%s)."
 
-#: ../src/qth-data.c:155
+#: src/qth-data.c:155
 #, c-format
 msgid "%s: Error reading QTH longitude (%s)."
 msgstr "%s: Fejl under læsning af QTH-længdegrad (%s)."
 
-#: ../src/qth-data.c:177
+#: src/qth-data.c:177
 #, c-format
 msgid "%s: Error reading QTH altitude (%s)."
 msgstr "%s: Fejl under læsning af QTH-højde (%s)."
 
-#: ../src/qth-data.c:194
+#: src/qth-data.c:194
 #, c-format
 msgid "%s: Error reading QTH type (%s)."
 msgstr "%s: Fejl under læsning af QTH-type (%s)."
 
-#: ../src/qth-data.c:209
+#: src/qth-data.c:209
 #, c-format
 msgid "%s: Error reading GPSD port (%s)."
 msgstr "%s: Fejl under læsning af GPSD-port (%s)."
 
-#: ../src/qth-data.c:222
+#: src/qth-data.c:222
 #, c-format
 msgid "%s: QTH has no GPSD Server."
 msgstr "%s: QTH har ingen GPSD-server."
 
-#: ../src/qth-data.c:234 ../src/qth-data.c:642
+#: src/qth-data.c:234 src/qth-data.c:642
 #, c-format
 msgid "%s: Could not set QRA for %s at %f, %f."
 msgstr "%s: Kunne ikke sætte QRA for %s ved %f, %f."
 
-#: ../src/qth-data.c:242
+#: src/qth-data.c:242
 #, c-format
 msgid "%s: QTH data: %s, %.4f, %.4f, %d"
 msgstr "%s: QTH-data: %s, %.4f, %.4f, %d"
 
-#: ../src/qth-data.c:685 ../src/qth-data.c:708 ../src/qth-data.c:731
-#: ../src/qth-data.c:759
+#: src/qth-data.c:685 src/qth-data.c:708 src/qth-data.c:731 src/qth-data.c:759
 #, c-format
 msgid "%s: Could not open gpsd at  %s:%d"
 msgstr "%s: Kunne ikke åbne gpsd på %s:%d"
 
-#: ../src/qth-data.c:773
+#: src/qth-data.c:773
 #, c-format
 msgid "%s: Unsupported gpsd api major version (%d)"
 msgstr "%s: Ikke-understøttet gpsd-API-hovedversion (%d)"
 
-#: ../src/qth-data.c:871 ../src/qth-data.c:872
+#: src/qth-data.c:871 src/qth-data.c:872
 msgid "Error"
 msgstr "Fejl"
 
-#: ../src/qth-data.c:908
+#: src/qth-data.c:908
 #, c-format
 msgid "%s: QTH data had bogus lat %f"
 msgstr "%s: QTH-data havde ugyldig breddegrad %f"
 
-#: ../src/qth-data.c:915
+#: src/qth-data.c:915
 #, c-format
 msgid "%s: QTH data had bogus lon %f"
 msgstr "%s: QTH-data havde ugyldig længdegrad %f"
 
-#: ../src/qth-data.c:925
+#: src/qth-data.c:925
 #, c-format
 msgid "%s: File contained bogus QTH data. Correcting: %s, %.4f, %.4f, %d"
 msgstr "%s: Filen indeholdt ugyldige QTH-data. Retter: %s, %.4f, %.4f, %d"
 
-#: ../src/qth-editor.c:95
+#: src/qth-editor.c:95
 #, c-format
 msgid ""
 "%s:%d: Loaded %s for editing:\n"
@@ -3007,36 +2910,32 @@ msgstr ""
 "%s:%d: Indlæste %s til redigering:\n"
 "LAT:%.2f LON:%.2f ALT:%d"
 
-#: ../src/qth-editor.c:376 ../src/sat-pref-qth-editor.c:481
+#: src/qth-editor.c:376 src/sat-pref-qth-editor.c:481
 #, c-format
 msgid "%s:%s: %.2f %.2f => %s"
 msgstr "%s:%s: %.2f %.2f => %s"
 
-#: ../src/qth-editor.c:391 ../src/sat-pref-qth-editor.c:496
+#: src/qth-editor.c:391 src/sat-pref-qth-editor.c:496
 #, c-format
 msgid "%s:%d: Error converting lon/lat to locator"
 msgstr "%s:%d: Fejl under konvertering af længde-/breddegrad til locator"
 
-#. debug message
-#: ../src/qth-editor.c:421 ../src/sat-pref-qth-editor.c:529
+#: src/qth-editor.c:421 src/sat-pref-qth-editor.c:529
 #, c-format
 msgid "%s:%s: %s => %.2f %.2f"
 msgstr "%s:%s: %s => %.2f %.2f"
 
-#: ../src/qth-editor.c:462 ../src/sat-pref-qth-editor.c:571
+#: src/qth-editor.c:462 src/sat-pref-qth-editor.c:571
 #, c-format
 msgid "%s:%d: Invalid locator: %s"
 msgstr "%s:%d: Ugyldig locator: %s"
 
-#. QTH name
-#. Config name
-#: ../src/qth-editor.c:483 ../src/sat-pref-qth.c:157
-#: ../src/sat-pref-qth-editor.c:592 ../src/sat-pref-rig-editor.c:260
-#: ../src/sat-pref-rot-editor.c:171
+#: src/qth-editor.c:483 src/sat-pref-qth.c:157 src/sat-pref-qth-editor.c:592
+#: src/sat-pref-rig-editor.c:260 src/sat-pref-rot-editor.c:171
 msgid "Name"
 msgstr "Navn"
 
-#: ../src/qth-editor.c:492 ../src/sat-pref-qth-editor.c:600
+#: src/qth-editor.c:492 src/sat-pref-qth-editor.c:600
 msgid ""
 "Enter a short name for this ground station, e.g. callsign.\n"
 "Allowed characters: 0..9, a..z, A..Z, - and _"
@@ -3044,110 +2943,104 @@ msgstr ""
 "Angiv et kort navn til denne jordstation, f.eks. kaldesignal.\n"
 "Tilladte tegn: 0..9, a..z, A..Z, - og _"
 
-#. QTH description
-#: ../src/qth-editor.c:497 ../src/sat-pref-qth-editor.c:611
+#: src/qth-editor.c:497 src/sat-pref-qth-editor.c:611
 msgid "Description"
 msgstr "Beskrivelse"
 
-#: ../src/qth-editor.c:505 ../src/sat-pref-qth-editor.c:618
+#: src/qth-editor.c:505 src/sat-pref-qth-editor.c:618
 msgid "Enter an optional description for this ground station."
 msgstr "Angiv en valgfri beskrivelse af denne jordstation."
 
-#: ../src/qth-editor.c:517
+#: src/qth-editor.c:517
 msgid "Optional location of the ground station, fx. Copenhagen, Denmark."
 msgstr "Valgfri placering af jordstationen, f.eks. København, Danmark."
 
-#: ../src/qth-editor.c:520 ../src/qth-editor.c:621
-#: ../src/sat-pref-qth-editor.c:634 ../src/sat-pref-qth-editor.c:741
+#: src/qth-editor.c:520 src/qth-editor.c:621 src/sat-pref-qth-editor.c:634
+#: src/sat-pref-qth-editor.c:741
 msgid "Select"
 msgstr "Vælg"
 
-#: ../src/qth-editor.c:521 ../src/sat-pref-qth-editor.c:635
+#: src/qth-editor.c:521 src/sat-pref-qth-editor.c:635
 msgid "Select a location from a list"
 msgstr "Vælg en placering fra en liste"
 
-#. latitude
-#: ../src/qth-editor.c:527 ../src/sat-pref-qth-editor.c:642
+#: src/qth-editor.c:527 src/sat-pref-qth-editor.c:642
 msgid "Latitude (°)"
 msgstr "Breddegrad (°)"
 
-#: ../src/qth-editor.c:537 ../src/sat-pref-qth-editor.c:651
+#: src/qth-editor.c:537 src/sat-pref-qth-editor.c:651
 msgid "Select the latitude of the ground station in decimal degrees."
 msgstr "Vælg jordstationens breddegrad i decimalgrader."
 
-#: ../src/qth-editor.c:541 ../src/sat-pref-qth-editor.c:656
+#: src/qth-editor.c:541 src/sat-pref-qth-editor.c:656
 msgid "North"
 msgstr "Nord"
 
-#: ../src/qth-editor.c:542 ../src/sat-pref-qth-editor.c:657
+#: src/qth-editor.c:542 src/sat-pref-qth-editor.c:657
 msgid "South"
 msgstr "Syd"
 
-#. longitude
-#: ../src/qth-editor.c:547 ../src/sat-pref-qth-editor.c:662
+#: src/qth-editor.c:547 src/sat-pref-qth-editor.c:662
 msgid "Longitude (°)"
 msgstr "Længdegrad (°)"
 
-#: ../src/qth-editor.c:557 ../src/sat-pref-qth-editor.c:671
+#: src/qth-editor.c:557 src/sat-pref-qth-editor.c:671
 msgid "Select the longitude of the ground station in decimal degrees."
 msgstr "Vælg jordstationens længdegrad i decimalgrader."
 
-#: ../src/qth-editor.c:561 ../src/sat-pref-qth-editor.c:676
+#: src/qth-editor.c:561 src/sat-pref-qth-editor.c:676
 msgid "East"
 msgstr "Øst"
 
-#: ../src/qth-editor.c:562 ../src/sat-pref-qth-editor.c:677
+#: src/qth-editor.c:562 src/sat-pref-qth-editor.c:677
 msgid "West"
 msgstr "Vest"
 
-#. QRA locator
-#: ../src/qth-editor.c:580 ../src/sat-pref-qth-editor.c:695
+#: src/qth-editor.c:580 src/sat-pref-qth-editor.c:695
 msgid "Locator"
 msgstr "Locator"
 
-#: ../src/qth-editor.c:586 ../src/sat-pref-qth-editor.c:701
+#: src/qth-editor.c:586 src/sat-pref-qth-editor.c:701
 msgid "Maidenhead locator grid."
 msgstr "Maidenhead-locatorgitter."
 
-#: ../src/qth-editor.c:600
+#: src/qth-editor.c:600
 msgid "Select the altitude of the ground station"
 msgstr "Vælg jordstationens højde"
 
-#: ../src/qth-editor.c:604 ../src/sat-pref-qth-editor.c:724
+#: src/qth-editor.c:604 src/sat-pref-qth-editor.c:724
 msgid "ft ASL"
 msgstr "ft over havet"
 
-#: ../src/qth-editor.c:606 ../src/sat-pref-qth-editor.c:726
+#: src/qth-editor.c:606 src/sat-pref-qth-editor.c:726
 msgid "m ASL"
 msgstr "m over havet"
 
-#. weather station
-#: ../src/qth-editor.c:612 ../src/sat-pref-qth-editor.c:732
+#: src/qth-editor.c:612 src/sat-pref-qth-editor.c:732
 msgid "Weather St"
 msgstr "Vejrstation"
 
-#: ../src/qth-editor.c:618 ../src/sat-pref-qth-editor.c:738
+#: src/qth-editor.c:618 src/sat-pref-qth-editor.c:738
 msgid "Four letter code for weather station"
 msgstr "Firebogstavskode for vejrstation"
 
-#: ../src/qth-editor.c:622 ../src/sat-pref-qth-editor.c:742
+#: src/qth-editor.c:622 src/sat-pref-qth-editor.c:742
 msgid "Select a weather station"
 msgstr "Vælg en vejrstation"
 
-#. GPSD enabled
-#: ../src/qth-editor.c:629 ../src/sat-pref-qth-editor.c:749
+#: src/qth-editor.c:629 src/sat-pref-qth-editor.c:749
 msgid "QTH Type"
 msgstr "QTH-type"
 
-#: ../src/qth-editor.c:634 ../src/sat-pref-qth-editor.c:754
+#: src/qth-editor.c:634 src/sat-pref-qth-editor.c:754
 msgid "Static"
 msgstr "Statisk"
 
-#: ../src/qth-editor.c:635 ../src/sat-pref-qth-editor.c:755
+#: src/qth-editor.c:635 src/sat-pref-qth-editor.c:755
 msgid "GPSD"
 msgstr "GPSD"
 
-#: ../src/qth-editor.c:639 ../src/sat-pref-qth-editor.c:758
+#: src/qth-editor.c:639 src/sat-pref-qth-editor.c:758
 msgid ""
 "A qth can be static, ie. it does not change, or gpsd based for computers "
 "with gps attached."
@@ -3155,30 +3048,27 @@ msgstr ""
 "En QTH kan være statisk, dvs. den ændrer sig ikke, eller gpsd-baseret til "
 "computere med tilsluttet GPS."
 
-#. GPSD Server
-#: ../src/qth-editor.c:643 ../src/sat-pref-qth-editor.c:764
+#: src/qth-editor.c:643 src/sat-pref-qth-editor.c:764
 msgid "GPSD Server"
 msgstr "GPSD-server"
 
-#: ../src/qth-editor.c:649 ../src/sat-pref-qth-editor.c:770
+#: src/qth-editor.c:649 src/sat-pref-qth-editor.c:770
 msgid "GPSD Server."
 msgstr "GPSD-server."
 
-#. GPSD Port
-#: ../src/qth-editor.c:653 ../src/sat-pref-qth-editor.c:774
+#: src/qth-editor.c:653 src/sat-pref-qth-editor.c:774
 msgid "GPSD Port"
 msgstr "GPSD-port"
 
-#: ../src/qth-editor.c:662 ../src/sat-pref-qth-editor.c:782
+#: src/qth-editor.c:662 src/sat-pref-qth-editor.c:782
 msgid "Set the port for GPSD to use. Default for gpsd is 2947."
 msgstr "Angiv den port, GPSD skal bruge. Standard for gpsd er 2947."
 
-#. create dialog and add contents
-#: ../src/qth-editor.c:699 ../src/sat-pref-qth-editor.c:807
+#: src/qth-editor.c:699 src/sat-pref-qth-editor.c:807
 msgid "Edit ground station data"
 msgstr "Rediger jordstationsdata"
 
-#: ../src/qth-editor.c:740
+#: src/qth-editor.c:740
 #, c-format
 msgid ""
 "An error occurred while trying to save\n"
@@ -3189,377 +3079,349 @@ msgstr ""
 "jordstationsdata i %s.qth!\n"
 "Prøv igen med et andet navn."
 
-#: ../src/radio-conf.c:77 ../src/radio-conf.c:310 ../src/rotor-conf.c:71
+#: src/radio-conf.c:77 src/radio-conf.c:310 src/rotor-conf.c:71
 #, c-format
 msgid "%s: NULL configuration name!"
 msgstr "%s: Konfigurationsnavn er NULL!"
 
-#: ../src/radio-conf.c:92 ../src/rotor-conf.c:86
+#: src/radio-conf.c:92 src/rotor-conf.c:86
 #, c-format
 msgid "%s: Could not load file %s\n"
 msgstr "%s: Kunne ikke indlæse filen %s\n"
 
-#: ../src/radio-conf.c:105 ../src/radio-conf.c:116 ../src/radio-conf.c:130
-#: ../src/radio-conf.c:151 ../src/radio-conf.c:170 ../src/radio-conf.c:190
-#: ../src/radio-conf.c:210 ../src/radio-conf.c:227 ../src/radio-conf.c:239
-#: ../src/radio-conf.c:257 ../src/radio-conf.c:272
+#: src/radio-conf.c:105 src/radio-conf.c:116 src/radio-conf.c:130
+#: src/radio-conf.c:151 src/radio-conf.c:170 src/radio-conf.c:190
+#: src/radio-conf.c:210 src/radio-conf.c:227 src/radio-conf.c:239
+#: src/radio-conf.c:257 src/radio-conf.c:272
 #, c-format
 msgid "%s: Error reading radio conf from %s (%s)."
 msgstr "%s: Fejl under læsning af radiokonfiguration fra %s (%s)."
 
-#: ../src/radio-conf.c:288
+#: src/radio-conf.c:288
 #, c-format
 msgid "%s: Read radio configuration %s"
 msgstr "%s: Læste radiokonfiguration %s"
 
-#: ../src/rotor-conf.c:99 ../src/rotor-conf.c:110 ../src/rotor-conf.c:124
-#: ../src/rotor-conf.c:144
+#: src/rotor-conf.c:99 src/rotor-conf.c:110 src/rotor-conf.c:124
+#: src/rotor-conf.c:144
 #, c-format
 msgid "%s: Error reading rotor conf from %s (%s)."
 msgstr "%s: Fejl under læsning af rotorkonfiguration fra %s (%s)."
 
-#: ../src/rotor-conf.c:162
+#: src/rotor-conf.c:162
 #, c-format
 msgid "%s: Az type not defined for %s. Assuming 0..360°"
 msgstr "%s: Az-type er ikke defineret for %s. Antager 0..360°"
 
-#: ../src/rotor-conf.c:173
+#: src/rotor-conf.c:173
 #, c-format
 msgid "%s: MinAz not defined for %s. Assuming 0°."
 msgstr "%s: MinAz er ikke defineret for %s. Antager 0°."
 
-#: ../src/rotor-conf.c:183
+#: src/rotor-conf.c:183
 #, c-format
 msgid "%s: MaxAz not defined for %s. Assuming 360°."
 msgstr "%s: MaxAz er ikke defineret for %s. Antager 360°."
 
-#: ../src/rotor-conf.c:193
+#: src/rotor-conf.c:193
 #, c-format
 msgid "%s: MinEl not defined for %s. Assuming 0°."
 msgstr "%s: MinEl er ikke defineret for %s. Antager 0°."
 
-#: ../src/rotor-conf.c:203
+#: src/rotor-conf.c:203
 #, c-format
 msgid "%s: MaxEl not defined for %s. Assuming 90°."
 msgstr "%s: MaxEl er ikke defineret for %s. Antager 90°."
 
-#: ../src/rotor-conf.c:213
+#: src/rotor-conf.c:213
 #, c-format
 msgid "%s: AzStopPos not defined for %s. Assuming at minaz (%f°)."
 msgstr "%s: AzStopPos er ikke defineret for %s. Antager minaz (%f°)."
 
-#: ../src/sat-cfg.c:284
+#: src/sat-cfg.c:284
 #, c-format
 msgid "%s: Error reading config file (%s)"
 msgstr "%s: Fejl under læsning af konfigurationsfil (%s)"
 
-#: ../src/sat-cfg.c:287
+#: src/sat-cfg.c:287
 #, c-format
 msgid "%s: Using built-in defaults"
 msgstr "%s: Bruger indbyggede standardværdier"
 
-#: ../src/sat-cfg.c:293
+#: src/sat-cfg.c:293
 #, c-format
 msgid "%s: Everything OK."
 msgstr "%s: Alt OK."
 
-#: ../src/sat-cfg.c:401 ../src/sat-cfg.c:463 ../src/sat-cfg.c:486
-#: ../src/sat-cfg.c:518 ../src/sat-cfg.c:579 ../src/sat-cfg.c:613
-#: ../src/sat-cfg.c:640 ../src/sat-cfg.c:693 ../src/sat-cfg.c:717
+#: src/sat-cfg.c:401 src/sat-cfg.c:463 src/sat-cfg.c:486 src/sat-cfg.c:518
+#: src/sat-cfg.c:579 src/sat-cfg.c:613 src/sat-cfg.c:640 src/sat-cfg.c:693
+#: src/sat-cfg.c:717
 #, c-format
 msgid "%s: Module not initialised\n"
 msgstr "%s: Modul ikke initialiseret\n"
 
-#: ../src/sat-cfg.c:424 ../src/sat-cfg.c:442 ../src/sat-cfg.c:475
-#: ../src/sat-cfg.c:499
+#: src/sat-cfg.c:424 src/sat-cfg.c:442 src/sat-cfg.c:475 src/sat-cfg.c:499
 #, c-format
 msgid "%s: Unknown BOOL param index (%d)\n"
 msgstr "%s: Ukendt BOOL-parameterindeks (%d)\n"
 
-#: ../src/sat-cfg.c:539 ../src/sat-cfg.c:563 ../src/sat-cfg.c:601
-#: ../src/sat-cfg.c:626
+#: src/sat-cfg.c:539 src/sat-cfg.c:563 src/sat-cfg.c:601 src/sat-cfg.c:626
 #, c-format
 msgid "%s: Unknown STR param index (%d)\n"
 msgstr "%s: Ukendt STR-parameterindeks (%d)\n"
 
-#: ../src/sat-cfg.c:663 ../src/sat-cfg.c:680 ../src/sat-cfg.c:706
-#: ../src/sat-cfg.c:730
+#: src/sat-cfg.c:663 src/sat-cfg.c:680 src/sat-cfg.c:706 src/sat-cfg.c:730
 #, c-format
 msgid "%s: Unknown INT param index (%d)\n"
 msgstr "%s: Ukendt INT-parameterindeks (%d)\n"
 
-#: ../src/sat-info.c:72
+#: src/sat-info.c:72
 msgid "No transponders"
 msgstr "Ingen transpondere"
 
-#: ../src/sat-info.c:108
+#: src/sat-info.c:108
 #, c-format
 msgid "Uplink: %.4f ‒ %.4f MHz"
 msgstr "Uplink: %.4f ‒ %.4f MHz"
 
-#: ../src/sat-info.c:115
+#: src/sat-info.c:115
 #, c-format
 msgid "Uplink: %.4f MHz"
 msgstr "Uplink: %.4f MHz"
 
-#: ../src/sat-info.c:132
+#: src/sat-info.c:132
 #, c-format
 msgid "Downlink: %.4f ‒ %.4f MHz"
 msgstr "Downlink: %.4f ‒ %.4f MHz"
 
-#: ../src/sat-info.c:139
+#: src/sat-info.c:139
 #, c-format
 msgid "Downlink: %.4f MHz"
 msgstr "Downlink: %.4f MHz"
 
-#: ../src/sat-info.c:153
+#: src/sat-info.c:153
 #, c-format
 msgid "Inverting: %s"
 msgstr "Inverterende: %s"
 
-#: ../src/sat-info.c:164
+#: src/sat-info.c:164
 #, c-format
 msgid "Mode: %s"
 msgstr "Mode: %s"
 
-#: ../src/sat-info.c:172
+#: src/sat-info.c:172
 #, c-format
 msgid "Baudrate: %9.2f"
 msgstr "Baudrate: %9.2f"
 
-#: ../src/sat-info.c:293
+#: src/sat-info.c:293
 msgid "<b>Satellite name:</b>"
 msgstr "<b>Satellitnavn:</b>"
 
-#: ../src/sat-info.c:298
+#: src/sat-info.c:298
 #, c-format
 msgid "<b>%s</b>"
 msgstr "<b>%s</b>"
 
-#. operational status
-#: ../src/sat-info.c:305
+#: src/sat-info.c:305
 msgid "Operational Status:"
 msgstr "Driftsstatus:"
 
-#: ../src/sat-info.c:313
+#: src/sat-info.c:313
 msgid "Operational"
 msgstr "I drift"
 
-#: ../src/sat-info.c:317
+#: src/sat-info.c:317
 msgid "Non-operational"
 msgstr "Ude af drift"
 
-#: ../src/sat-info.c:321
+#: src/sat-info.c:321
 msgid "Partially operational"
 msgstr "Delvist i drift"
 
-#: ../src/sat-info.c:325
+#: src/sat-info.c:325
 msgid "Backup/Standby"
 msgstr "Reserve/standby"
 
-#: ../src/sat-info.c:329
+#: src/sat-info.c:329
 msgid "Spare"
 msgstr "Reserve"
 
-#: ../src/sat-info.c:333
+#: src/sat-info.c:333
 msgid "Extended Mission"
 msgstr "Forlænget mission"
 
-#: ../src/sat-info.c:337 ../src/sat-vis.c:40
+#: src/sat-info.c:337 src/sat-vis.c:40
 msgid "Unknown"
 msgstr "Ukendt"
 
-#. Catnum
-#: ../src/sat-info.c:346
+#: src/sat-info.c:346
 msgid "Catalogue number:"
 msgstr "Katalognummer:"
 
-#. international designator
-#: ../src/sat-info.c:357
+#: src/sat-info.c:357
 msgid "International designator:"
 msgstr "International betegnelse:"
 
-#. elset number
-#: ../src/sat-info.c:366
+#: src/sat-info.c:366
 msgid "Element set number:"
 msgstr "Elementsætnummer:"
 
-#. elset epoch
-#: ../src/sat-info.c:377
+#: src/sat-info.c:377
 msgid "Epoch time:"
 msgstr "Epoketid:"
 
-#. Revolution Number @ Epoch
-#: ../src/sat-info.c:388
+#: src/sat-info.c:388
 msgid "Orbit number @ epoch:"
 msgstr "Banenummer ved epoke:"
 
-#. Orbit inclination
-#: ../src/sat-info.c:406
+#: src/sat-info.c:406
 msgid "Inclination:"
 msgstr "Inklination:"
 
-#. RAAN
-#: ../src/sat-info.c:417
+#: src/sat-info.c:417
 msgid "RAAN:"
 msgstr "RAAN:"
 
-#. Eccentricity
-#: ../src/sat-info.c:428
+#: src/sat-info.c:428
 msgid "Eccentricity:"
 msgstr "Excentricitet:"
 
-#. Argument of perigee
-#: ../src/sat-info.c:439
+#: src/sat-info.c:439
 msgid "Arg. of perigee:"
 msgstr "Perigæumsargument:"
 
-#. Mean Anomaly
-#: ../src/sat-info.c:450
+#: src/sat-info.c:450
 msgid "Mean anomaly:"
 msgstr "Middelanomali:"
 
-#. Mean Motion
-#: ../src/sat-info.c:461
+#: src/sat-info.c:461
 msgid "Mean motion:"
 msgstr "Middelbevægelse:"
 
-#. one half of the first time derivative of mean motion
-#: ../src/sat-info.c:472
+#: src/sat-info.c:472
 msgid "½ d/dt (mean motion):"
 msgstr "½ d/dt (middelbevægelse):"
 
-#: ../src/sat-info.c:487
+#: src/sat-info.c:487
 msgid "1/6 d<sup>2</sup>/dt<sup>2</sup> (mean motion):"
 msgstr "1/6 d<sup>2</sup>/dt<sup>2</sup> (middelbevægelse):"
 
-#. B* drag term
-#: ../src/sat-info.c:500
+#: src/sat-info.c:500
 msgid "B* drag term:"
 msgstr "B*-modstandsled:"
 
-#: ../src/sat-info.c:520
+#: src/sat-info.c:520
 msgid "Orbit Info"
 msgstr "Baneinfo"
 
-#: ../src/sat-info.c:523
+#: src/sat-info.c:523
 msgid "Transponders"
 msgstr "Transpondere"
 
-#. create dialog window with NULL parent
-#: ../src/sat-info.c:526
+#: src/sat-info.c:526
 msgid "Satellite Info"
 msgstr "Satellitinfo"
 
-#: ../src/sat-log-browser.c:44 ../src/sat-pass-dialogs.c:98
-#: ../src/sat-pass-dialogs.c:121
+#: src/sat-log-browser.c:44 src/sat-pass-dialogs.c:98
+#: src/sat-pass-dialogs.c:121
 msgid "Time"
 msgstr "Tid"
 
-#: ../src/sat-log-browser.c:45
+#: src/sat-log-browser.c:45
 msgid "Level"
 msgstr "Niveau"
 
-#: ../src/sat-log-browser.c:46
+#: src/sat-log-browser.c:46
 msgid "Message"
 msgstr "Meddelelse"
 
-#: ../src/sat-log-browser.c:54
+#: src/sat-log-browser.c:54
 msgid "NONE"
 msgstr "INGEN"
 
-#: ../src/sat-log-browser.c:56
+#: src/sat-log-browser.c:56
 msgid "WARNING"
 msgstr "ADVARSEL"
 
-#: ../src/sat-log-browser.c:57
+#: src/sat-log-browser.c:57
 msgid "INFO"
 msgstr "INFO"
 
-#: ../src/sat-log-browser.c:58 ../src/sat-log.c:64
+#: src/sat-log-browser.c:58 src/sat-log.c:64
 msgid "DEBUG"
 msgstr "DEBUG"
 
-#: ../src/sat-log-browser.c:179
+#: src/sat-log-browser.c:179
 msgid "Log file is corrupt"
 msgstr "Logfilen er beskadiget"
 
-#: ../src/sat-log-browser.c:202
+#: src/sat-log-browser.c:202
 #, c-format
 msgid "%s:%d: Error open debug log (%s)"
 msgstr "%s:%d: Fejl ved åbning af fejlsøgningslog (%s)"
 
-#. create file chooser dialog
-#: ../src/sat-log-browser.c:235
+#: src/sat-log-browser.c:235
 msgid "Select Log File"
 msgstr "Vælg logfil"
 
-#. Update title with filename
-#. update window title if file read cleanly
-#: ../src/sat-log-browser.c:259 ../src/sat-log-browser.c:514
+#: src/sat-log-browser.c:259 src/sat-log-browser.c:514
 #, c-format
 msgid "Log Browser: %s"
 msgstr "Logbrowser: %s"
 
-#. clear filename from title if unable to read file
-#. create dialog window; we use "fake" stock responses to catch user
-#. button clicks (save_as and pause)
-#.
-#. Remove filename if file not read
-#: ../src/sat-log-browser.c:266 ../src/sat-log-browser.c:478
-#: ../src/sat-log-browser.c:522
+#: src/sat-log-browser.c:266 src/sat-log-browser.c:478
+#: src/sat-log-browser.c:522
 msgid "Log Browser"
 msgstr "Logbrowser"
 
-#: ../src/sat-log-browser.c:330
+#: src/sat-log-browser.c:330
 msgid "Errors"
 msgstr "Fejl"
 
-#: ../src/sat-log-browser.c:334
+#: src/sat-log-browser.c:334
 msgid "Warnings"
 msgstr "Advarsler"
 
-#: ../src/sat-log-browser.c:338
+#: src/sat-log-browser.c:338
 msgid "Info"
 msgstr "Info"
 
-#: ../src/sat-log-browser.c:342
+#: src/sat-log-browser.c:342
 msgid "Debug"
 msgstr "Debug"
 
-#: ../src/sat-log-browser.c:352
+#: src/sat-log-browser.c:352
 msgid "<b>Total</b>"
 msgstr "<b>I alt</b>"
 
-#. frame around the table
-#: ../src/sat-log-browser.c:362
+#: src/sat-log-browser.c:362
 msgid " Summary "
 msgstr " Oversigt "
 
-#: ../src/sat-log.c:60
+#: src/sat-log.c:60
 msgid " --- "
 msgstr " --- "
 
-#: ../src/sat-log.c:62
+#: src/sat-log.c:62
 msgid " WARN"
 msgstr " WARN"
 
-#: ../src/sat-log.c:63
+#: src/sat-log.c:63
 msgid " INFO"
 msgstr " INFO"
 
-#. print an error message
-#: ../src/sat-log.c:99
+#: src/sat-log.c:99
 #, c-format
 msgid "ERROR: Could not create %s\n"
 msgstr "FEJL: Kunne ikke oprette %s\n"
 
-#: ../src/sat-log.c:115 ../src/sat-log.c:326
+#: src/sat-log.c:115 src/sat-log.c:326
 #, c-format
 msgid "%s: Failed to delete old log file %s\n"
 msgstr "%s: Kunne ikke slette gammel logfil %s\n"
 
-#: ../src/sat-log.c:123
+#: src/sat-log.c:123
 #, c-format
 msgid ""
 "\n"
@@ -3574,140 +3436,137 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: ../src/sat-log.c:136
+#: src/sat-log.c:136
 #, c-format
 msgid "%s: Session started"
 msgstr "%s: Session startet"
 
-#: ../src/sat-log.c:145
+#: src/sat-log.c:145
 #, c-format
 msgid "%s: Session ended"
 msgstr "%s: Session afsluttet"
 
-#: ../src/sat-log.c:275
+#: src/sat-log.c:275
 #, c-format
 msgid "%s: Failed to rename %s to %s\n"
 msgstr "%s: Kunne ikke omdøbe %s til %s\n"
 
-#: ../src/sat-pass-dialogs.c:58
+#: src/sat-pass-dialogs.c:58
 msgid "TCA"
 msgstr "TCA"
 
-#: ../src/sat-pass-dialogs.c:71
+#: src/sat-pass-dialogs.c:71
 msgid "Acquisition of signal (AOS)"
 msgstr "Signalopfangst (AOS)"
 
-#: ../src/sat-pass-dialogs.c:72
+#: src/sat-pass-dialogs.c:72
 msgid "Time of Closest Approach (TCA)"
 msgstr "Tidspunkt for nærmeste passage (TCA)"
 
-#: ../src/sat-pass-dialogs.c:73
+#: src/sat-pass-dialogs.c:73
 msgid "Loss of signal (LOS)"
 msgstr "Signaltab (LOS)"
 
-#: ../src/sat-pass-dialogs.c:74
+#: src/sat-pass-dialogs.c:74
 msgid "Duration of pass"
 msgstr "Passagens varighed"
 
-#: ../src/sat-pass-dialogs.c:75
+#: src/sat-pass-dialogs.c:75
 msgid "Maximum elevation"
 msgstr "Maksimal elevation"
 
-#: ../src/sat-pass-dialogs.c:76
+#: src/sat-pass-dialogs.c:76
 msgid "Azimuth at AOS"
 msgstr "Azimut ved AOS"
 
-#: ../src/sat-pass-dialogs.c:77
+#: src/sat-pass-dialogs.c:77
 msgid "Az at max. elevation"
 msgstr "Az ved maks. elevation"
 
-#: ../src/sat-pass-dialogs.c:78
+#: src/sat-pass-dialogs.c:78
 msgid "Azimuth at LOS"
 msgstr "Azimut ved LOS"
 
-#: ../src/sat-pass-dialogs.c:79
+#: src/sat-pass-dialogs.c:79
 msgid "Orbit number"
 msgstr "Banenummer"
 
-#: ../src/sat-pass-dialogs.c:80
+#: src/sat-pass-dialogs.c:80
 msgid "Visibility during pass"
 msgstr "Synlighed under passagen"
 
-#: ../src/sat-pass-dialogs.c:447
+#: src/sat-pass-dialogs.c:447
 msgid "Data"
 msgstr "Data"
 
-#: ../src/sat-pass-dialogs.c:459
+#: src/sat-pass-dialogs.c:459
 msgid "Polar"
 msgstr "Polær"
 
-#: ../src/sat-pass-dialogs.c:471
+#: src/sat-pass-dialogs.c:471
 msgid "Az/El"
 msgstr "Az/El"
 
-#. create dialog
-#: ../src/sat-pass-dialogs.c:1035
+#: src/sat-pass-dialogs.c:1035
 #, c-format
 msgid "Upcoming passes for %s"
 msgstr "Kommende passager for %s"
 
-#: ../src/sat-pass-dialogs.c:1095
+#: src/sat-pass-dialogs.c:1095
 #, c-format
 msgid "%s: PRINT not implemented"
 msgstr "%s: PRINT er ikke implementeret"
 
-#: ../src/sat-pref.c:44
+#: src/sat-pref.c:44
 msgid "GPREDICT Preferences :: General"
 msgstr "GPREDICT Indstillinger :: Generelt"
 
-#: ../src/sat-pref.c:45
+#: src/sat-pref.c:45
 msgid "GPREDICT Preferences :: Modules"
 msgstr "GPREDICT Indstillinger :: Moduler"
 
-#: ../src/sat-pref.c:46
+#: src/sat-pref.c:46
 msgid "GPREDICT Preferences :: Interfaces"
 msgstr "GPREDICT Indstillinger :: Grænseflader"
 
-#: ../src/sat-pref.c:47
+#: src/sat-pref.c:47
 msgid "GPREDICT Preferences :: Predict"
 msgstr "GPREDICT Indstillinger :: Forudsigelse"
 
-#: ../src/sat-pref.c:84 ../src/sat-pref.c:100
+#: src/sat-pref.c:84 src/sat-pref.c:100
 msgid "General"
 msgstr "Generelt"
 
-#: ../src/sat-pref.c:87 ../src/sat-pref.c:108
+#: src/sat-pref.c:87 src/sat-pref.c:108
 msgid "Modules"
 msgstr "Moduler"
 
-#: ../src/sat-pref.c:90 ../src/sat-pref.c:116
+#: src/sat-pref.c:90 src/sat-pref.c:116
 msgid "Interfaces"
 msgstr "Grænseflader"
 
-#: ../src/sat-pref.c:93 ../src/sat-pref.c:124
+#: src/sat-pref.c:93 src/sat-pref.c:124
 msgid "Predict"
 msgstr "Forudsigelse"
 
-#. create and display preferences window
-#: ../src/sat-pref.c:148
+#: src/sat-pref.c:148
 msgid "Gpredict Preferences :: General"
 msgstr "Gpredict Indstillinger :: Generelt"
 
-#: ../src/sat-pref-conditions.c:136 ../src/sat-pref-debug.c:243
-#: ../src/sat-pref-layout.c:456 ../src/sat-pref-list-view.c:138
-#: ../src/sat-pref-multi-pass.c:106 ../src/sat-pref-polar-view.c:798
-#: ../src/sat-pref-refresh.c:218 ../src/sat-pref-single-pass.c:109
-#: ../src/sat-pref-single-sat.c:141 ../src/sat-pref-sky-at-glance.c:230
-#: ../src/sat-pref-tle.c:411
+#: src/sat-pref-conditions.c:136 src/sat-pref-debug.c:243
+#: src/sat-pref-layout.c:456 src/sat-pref-list-view.c:138
+#: src/sat-pref-multi-pass.c:106 src/sat-pref-polar-view.c:798
+#: src/sat-pref-refresh.c:218 src/sat-pref-single-pass.c:109
+#: src/sat-pref-single-sat.c:141 src/sat-pref-sky-at-glance.c:230
+#: src/sat-pref-tle.c:411
 msgid "Reset settings to the default values."
 msgstr "Nulstil indstillinger til standardværdierne."
 
-#. minimum elevation
-#: ../src/sat-pref-conditions.c:161
+#: src/sat-pref-conditions.c:161
 msgid "Minimum elevation"
 msgstr "Minimumselevation"
 
-#: ../src/sat-pref-conditions.c:166
+#: src/sat-pref-conditions.c:166
 msgid ""
 "Elevation threshold for passes.\n"
 "Passes with maximum elevation below this limit will be omitted"
@@ -3715,64 +3574,60 @@ msgstr ""
 "Elevationstærskel for passager.\n"
 "Passager med en maksimal elevation under denne grænse udelades"
 
-#: ../src/sat-pref-conditions.c:177 ../src/sat-pref-conditions.c:305
-#: ../src/sat-pref-map-view.c:1422
+#: src/sat-pref-conditions.c:177 src/sat-pref-conditions.c:305
+#: src/sat-pref-map-view.c:1422
 msgid "[deg]"
 msgstr "[grader]"
 
-#: ../src/sat-pref-conditions.c:186
+#: src/sat-pref-conditions.c:186
 msgid "<b>Multiple Passes:</b>"
 msgstr "<b>Flere passager:</b>"
 
-#. number of passes
-#: ../src/sat-pref-conditions.c:191
+#: src/sat-pref-conditions.c:191
 msgid "Number of passes to predict"
 msgstr "Antal passager der skal forudsiges"
 
-#: ../src/sat-pref-conditions.c:196
+#: src/sat-pref-conditions.c:196
 msgid "The maximum number of passes to predict."
 msgstr "Det maksimale antal passager, der skal forudsiges."
 
-#. lookahead
-#: ../src/sat-pref-conditions.c:207
+#: src/sat-pref-conditions.c:207
 msgid "Passes should occur within"
 msgstr "Passager skal forekomme inden for"
 
-#: ../src/sat-pref-conditions.c:212
+#: src/sat-pref-conditions.c:212
 msgid ""
 "Only passes that occur within the specified number of days will be shown."
 msgstr "Kun passager, der forekommer inden for det angivne antal dage, vises."
 
-#: ../src/sat-pref-conditions.c:224
+#: src/sat-pref-conditions.c:224
 msgid "[days]"
 msgstr "[dage]"
 
-#: ../src/sat-pref-conditions.c:233
+#: src/sat-pref-conditions.c:233
 msgid "<b>Pass Details:</b>"
 msgstr "<b>Passagedetaljer:</b>"
 
-#. time resolution
-#: ../src/sat-pref-conditions.c:238
+#: src/sat-pref-conditions.c:238
 msgid "Time resolution"
 msgstr "Tidsopløsning"
 
-#: ../src/sat-pref-conditions.c:243
+#: src/sat-pref-conditions.c:243
 msgid ""
 "Gpredict will try to show the pass details with the specified time "
 "resolution."
 msgstr ""
 "Gpredict forsøger at vise passagedetaljerne med den angivne tidsopløsning."
 
-#: ../src/sat-pref-conditions.c:253
+#: src/sat-pref-conditions.c:253
 msgid "[sec]"
 msgstr "[sek]"
 
-#. number of entries
-#: ../src/sat-pref-conditions.c:258
+#: src/sat-pref-conditions.c:258
 msgid "Number of entries"
 msgstr "Antal poster"
 
-#: ../src/sat-pref-conditions.c:263
+#: src/sat-pref-conditions.c:263
 msgid ""
 "Gpredict will try to keep the number of rows in the detailed prediction "
 "within this limit."
@@ -3780,16 +3635,15 @@ msgstr ""
 "Gpredict forsøger at holde antallet af rækker i den detaljerede forudsigelse "
 "inden for denne grænse."
 
-#: ../src/sat-pref-conditions.c:281
+#: src/sat-pref-conditions.c:281
 msgid "<b>Satellite Visibility:</b>"
 msgstr "<b>Satellitsynlighed:</b>"
 
-#. twilight threshold
-#: ../src/sat-pref-conditions.c:286
+#: src/sat-pref-conditions.c:286
 msgid "Twilight threshold"
 msgstr "Tusmørketærskel"
 
-#: ../src/sat-pref-conditions.c:291
+#: src/sat-pref-conditions.c:291
 msgid ""
 "Satellites are only considered visible if the elevation of the Sun is below "
 "the specified threshold.\n"
@@ -3803,12 +3657,11 @@ msgstr ""
 "  • Nautisk: -12° til -6°\n"
 "  • Borgerlig: -6° til 0°"
 
-#. T0 for predictions
-#: ../src/sat-pref-conditions.c:314
+#: src/sat-pref-conditions.c:314
 msgid "Always use real time for pass predictions"
 msgstr "Brug altid realtid til passageforudsigelser"
 
-#: ../src/sat-pref-conditions.c:317
+#: src/sat-pref-conditions.c:317
 msgid ""
 "Check this box if you want Gpredict to always use the current (real) time as "
 "starting time when predicting future satellite passes.\n"
@@ -3824,62 +3677,62 @@ msgstr ""
 "tiden fra tidskontrolleren som starttidspunkt for forudsigelse af "
 "satellitpassager."
 
-#: ../src/sat-pref-debug.c:171
+#: src/sat-pref-debug.c:171
 msgid "Debug level:"
 msgstr "Fejlsøgningsniveau:"
 
-#: ../src/sat-pref-debug.c:176
+#: src/sat-pref-debug.c:176
 msgid "Level 0: None"
 msgstr "Niveau 0: Ingen"
 
-#: ../src/sat-pref-debug.c:178
+#: src/sat-pref-debug.c:178
 msgid "Level 1: Error"
 msgstr "Niveau 1: Fejl"
 
-#: ../src/sat-pref-debug.c:180
+#: src/sat-pref-debug.c:180
 msgid "Level 2: Warning"
 msgstr "Niveau 2: Advarsel"
 
-#: ../src/sat-pref-debug.c:182
+#: src/sat-pref-debug.c:182
 msgid "Level 3: Info"
 msgstr "Niveau 3: Info"
 
-#: ../src/sat-pref-debug.c:184
+#: src/sat-pref-debug.c:184
 msgid "Level 4: Debug"
 msgstr "Niveau 4: Debug"
 
-#: ../src/sat-pref-debug.c:189
+#: src/sat-pref-debug.c:189
 msgid ""
 "Select the debug level. The higher the level, the more messages will be "
 "logged."
 msgstr ""
 "Vælg fejlsøgningsniveau. Jo højere niveau, jo flere meddelelser logges."
 
-#: ../src/sat-pref-debug.c:201
+#: src/sat-pref-debug.c:201
 msgid "Delete log files older than:"
 msgstr "Slet logfiler ældre end:"
 
-#: ../src/sat-pref-debug.c:206
+#: src/sat-pref-debug.c:206
 msgid "Always delete"
 msgstr "Slet altid"
 
-#: ../src/sat-pref-debug.c:207
+#: src/sat-pref-debug.c:207
 msgid "1 day"
 msgstr "1 dag"
 
-#: ../src/sat-pref-debug.c:208
+#: src/sat-pref-debug.c:208
 msgid "1 week"
 msgstr "1 uge"
 
-#: ../src/sat-pref-debug.c:209
+#: src/sat-pref-debug.c:209
 msgid "1 month"
 msgstr "1 måned"
 
-#: ../src/sat-pref-debug.c:213
+#: src/sat-pref-debug.c:213
 msgid "Select how often gpredict should delete old log files."
 msgstr "Vælg, hvor ofte gpredict skal slette gamle logfiler."
 
-#: ../src/sat-pref-debug.c:229
+#: src/sat-pref-debug.c:229
 #, c-format
 msgid ""
 "Gpredict stores all run-time messages in the %s%slogs%s\n"
@@ -3894,7 +3747,7 @@ msgstr ""
 "af en fejl. Hvis gamle logfiler bevares, hedder de gpredict-XYZ.log,\n"
 "hvor XYZ er et unikt tidsstempel."
 
-#: ../src/sat-pref-formats.c:32
+#: src/sat-pref-formats.c:32
 msgid ""
 "Display local time instead of UTC. Note: The local time is that of your "
 "operating system and not the local time at the location, which you select as "
@@ -3903,7 +3756,7 @@ msgstr ""
 "Vis lokal tid i stedet for UTC. Bemærk: Den lokale tid er din computers og "
 "ikke den lokale tid på den placering, du vælger som sporingsreference."
 
-#: ../src/sat-pref-formats.c:37
+#: src/sat-pref-formats.c:37
 msgid ""
 "Enter a format string using the following codes:\n"
 "\n"
@@ -3929,7 +3782,7 @@ msgstr ""
 "\n"
 "Se brugervejledningen for flere koder og eksempler."
 
-#: ../src/sat-pref-formats.c:45
+#: src/sat-pref-formats.c:45
 msgid ""
 "Checking this box will cause geographical coordinates to be displayed using "
 "a suffix instead of sign (eg. 23.43°W instead of -23.43°)."
@@ -3937,103 +3790,101 @@ msgstr ""
 "Hvis du markerer dette felt, vises geografiske koordinater med et suffiks i "
 "stedet for fortegn (f.eks. 23,43°W i stedet for -23,43°)."
 
-#: ../src/sat-pref-formats.c:51
+#: src/sat-pref-formats.c:51
 msgid ""
 "Display distances using Imperial units, for example miles instead of "
 "kilometres."
 msgstr "Vis afstande i imperiale enheder, f.eks. miles i stedet for kilometer."
 
-#: ../src/sat-pref-formats.c:77
+#: src/sat-pref-formats.c:77
 msgid "Show local time instead of UTC."
 msgstr "Vis lokal tid i stedet for UTC."
 
-#: ../src/sat-pref-formats.c:100
+#: src/sat-pref-formats.c:100
 msgid "Reset to default value"
 msgstr "Nulstil til standardværdi"
 
-#: ../src/sat-pref-formats.c:104
+#: src/sat-pref-formats.c:104
 msgid "Time format:"
 msgstr "Tidsformat:"
 
-#: ../src/sat-pref-formats.c:113
+#: src/sat-pref-formats.c:113
 msgid "Use N/S/E/W for geographical coordinates."
 msgstr "Brug N/S/E/W til geografiske koordinater."
 
-#: ../src/sat-pref-formats.c:122
+#: src/sat-pref-formats.c:122
 msgid "Use Imperial units instead of Metric."
 msgstr "Brug imperiale enheder i stedet for metriske."
 
-#: ../src/sat-pref-general.c:52
+#: src/sat-pref-general.c:52
 msgid "Number Formats"
 msgstr "Talformater"
 
-#: ../src/sat-pref-general.c:55
+#: src/sat-pref-general.c:55
 msgid "Ground Stations"
 msgstr "Jordstationer"
 
-#: ../src/sat-pref-general.c:61
+#: src/sat-pref-general.c:61
 msgid "Message Logs"
 msgstr "Meddelelseslogge"
 
-#: ../src/sat-pref-interfaces.c:53
+#: src/sat-pref-interfaces.c:53
 msgid "Radios"
 msgstr "Radioer"
 
-#: ../src/sat-pref-interfaces.c:56
+#: src/sat-pref-interfaces.c:56
 msgid "Rotators"
 msgstr "Rotorer"
 
-#: ../src/sat-pref-layout.c:55
+#: src/sat-pref-layout.c:55
 msgid "World map, polar and single sat"
 msgstr "Verdenskort, polær og enkelt satellit"
 
-#: ../src/sat-pref-layout.c:57
+#: src/sat-pref-layout.c:57
 msgid "World map"
 msgstr "Verdenskort"
 
-#: ../src/sat-pref-layout.c:58
+#: src/sat-pref-layout.c:58
 msgid "Table"
 msgstr "Tabel"
 
-#: ../src/sat-pref-layout.c:59
+#: src/sat-pref-layout.c:59
 msgid "World map and table"
 msgstr "Verdenskort og tabel"
 
-#: ../src/sat-pref-layout.c:61
+#: src/sat-pref-layout.c:61
 msgid "Polar and single sat"
 msgstr "Polær og enkelt satellit"
 
-#: ../src/sat-pref-layout.c:63
+#: src/sat-pref-layout.c:63
 msgid "Polar and upcoming passes"
 msgstr "Polær og kommende passager"
 
-#: ../src/sat-pref-layout.c:66
+#: src/sat-pref-layout.c:66
 msgid "All views (narrow)"
 msgstr "Alle visninger (smal)"
 
-#: ../src/sat-pref-layout.c:68
+#: src/sat-pref-layout.c:68
 msgid "All views (wide)"
 msgstr "Alle visninger (bred)"
 
-#: ../src/sat-pref-layout.c:70
+#: src/sat-pref-layout.c:70
 msgid "Map, table, polar and single sat (wide)"
 msgstr "Kort, tabel, polær og enkelt satellit (bred)"
 
-#: ../src/sat-pref-layout.c:71
+#: src/sat-pref-layout.c:71
 msgid "Custom"
 msgstr "Brugerdefineret"
 
-#. create header
-#: ../src/sat-pref-layout.c:259
+#: src/sat-pref-layout.c:259
 msgid "Select layout:"
 msgstr "Vælg layout:"
 
-#. layout string
-#: ../src/sat-pref-layout.c:291
+#: src/sat-pref-layout.c:291
 msgid "Layout code:"
 msgstr "Layoutkode:"
 
-#: ../src/sat-pref-layout.c:299
+#: src/sat-pref-layout.c:299
 msgid ""
 "This entry holds the layout code for the module.\n"
 "Consult the user manual for how to create custom layouts using layout codes."
@@ -4042,15 +3893,15 @@ msgstr ""
 "Se brugervejledningen for, hvordan du opretter brugerdefinerede layouts med "
 "layoutkoder."
 
-#: ../src/sat-pref-layout.c:334
+#: src/sat-pref-layout.c:334
 msgid "<b>Window Placements:</b>"
 msgstr "<b>Vinduesplaceringer:</b>"
 
-#: ../src/sat-pref-layout.c:339
+#: src/sat-pref-layout.c:339
 msgid "Restore position of main window"
 msgstr "Gendan hovedvinduets position"
 
-#: ../src/sat-pref-layout.c:344
+#: src/sat-pref-layout.c:344
 msgid ""
 "If you check this button, gpredict will try to place the main window at the "
 "position it was during the last session.\n"
@@ -4060,11 +3911,11 @@ msgstr ""
 "den position, det havde under den sidste session.\n"
 "Bemærk, at vinduesstyringer kan ignorere denne anmodning."
 
-#: ../src/sat-pref-layout.c:354
+#: src/sat-pref-layout.c:354
 msgid "Restore position of module windows"
 msgstr "Gendan modulvinduers position"
 
-#: ../src/sat-pref-layout.c:359
+#: src/sat-pref-layout.c:359
 msgid ""
 "If you check this button, gpredict will try to place the module windows at "
 "the position they were the last time.\n"
@@ -4074,11 +3925,11 @@ msgstr ""
 "de positioner, de havde sidste gang.\n"
 "Bemærk, at vinduesstyringer kan ignorere denne anmodning."
 
-#: ../src/sat-pref-layout.c:370
+#: src/sat-pref-layout.c:370
 msgid "Restore the state of modules when reopened (docked or window)"
 msgstr "Gendan modulernes tilstand, når de genåbnes (docked eller vindue)"
 
-#: ../src/sat-pref-layout.c:374
+#: src/sat-pref-layout.c:374
 msgid ""
 "If you check this button, gpredict will restore the states of the modules "
 "from the last time they were used."
@@ -4086,160 +3937,146 @@ msgstr ""
 "Hvis du markerer denne knap, gendanner gpredict modulernes tilstande fra "
 "sidste gang, de blev brugt."
 
-#: ../src/sat-pref-layout.c:462 ../src/sat-pref-list-view.c:144
-#: ../src/sat-pref-polar-view.c:805 ../src/sat-pref-refresh.c:224
-#: ../src/sat-pref-single-sat.c:147
+#: src/sat-pref-layout.c:462 src/sat-pref-list-view.c:144
+#: src/sat-pref-polar-view.c:805 src/sat-pref-refresh.c:224
+#: src/sat-pref-single-sat.c:147
 msgid "Reset module settings to the global values."
 msgstr "Nulstil modulindstillinger til de globale værdier."
 
-#: ../src/sat-pref-list-view.c:180 ../src/sat-pref-single-sat.c:171
+#: src/sat-pref-list-view.c:180 src/sat-pref-single-sat.c:171
 msgid "<b>Visible Fields:</b>"
 msgstr "<b>Synlige felter:</b>"
 
-#: ../src/sat-pref-map-view.c:747
+#: src/sat-pref-map-view.c:747
 msgid "<b>Background Map:</b>"
 msgstr "<b>Baggrundskort:</b>"
 
-#. select button
-#: ../src/sat-pref-map-view.c:803
+#: src/sat-pref-map-view.c:803
 msgid "Select map"
 msgstr "Vælg kort"
 
-#: ../src/sat-pref-map-view.c:804
+#: src/sat-pref-map-view.c:804
 msgid "Click to select a map"
 msgstr "Klik for at vælge et kort"
 
-#: ../src/sat-pref-map-view.c:828 ../src/sat-pref-polar-view.c:401
+#: src/sat-pref-map-view.c:828 src/sat-pref-polar-view.c:401
 msgid "<b>Contents:</b>"
 msgstr "<b>Indhold:</b>"
 
-#: ../src/sat-pref-map-view.c:841
+#: src/sat-pref-map-view.c:841
 msgid "Show the satellite name on the map"
 msgstr "Vis satellitnavnet på kortet"
 
-#. Satellite footprint
-#: ../src/sat-pref-map-view.c:859
+#: src/sat-pref-map-view.c:859
 msgid "Satellite Footprint"
 msgstr "Satellitfodspor"
 
-#: ../src/sat-pref-map-view.c:860
+#: src/sat-pref-map-view.c:860
 msgid "Show the satellite footprint on the map"
 msgstr "Vis satellittens fodspor på kortet"
 
-#. Satellite marker
-#: ../src/sat-pref-map-view.c:878 ../src/sat-pref-polar-view.c:431
+#: src/sat-pref-map-view.c:878 src/sat-pref-polar-view.c:431
 msgid "Satellite Marker"
 msgstr "Satellitmarkør"
 
-#: ../src/sat-pref-map-view.c:879
+#: src/sat-pref-map-view.c:879
 msgid "Show the satellite marker on the map"
 msgstr "Vis satellitmarkøren på kortet"
 
-#. QTH info
-#: ../src/sat-pref-map-view.c:897 ../src/sat-pref-polar-view.c:449
+#: src/sat-pref-map-view.c:897 src/sat-pref-polar-view.c:449
 msgid "QTH Info"
 msgstr "QTH-info"
 
-#: ../src/sat-pref-map-view.c:899
+#: src/sat-pref-map-view.c:899
 msgid "Show location information on the map"
 msgstr "Vis placeringsoplysninger på kortet"
 
-#: ../src/sat-pref-map-view.c:920
+#: src/sat-pref-map-view.c:920
 msgid "Show which satellite comes up next and at what time"
 msgstr "Vis hvilken satellit der kommer næste gang, og på hvilket tidspunkt"
 
-#. Cursor position
-#: ../src/sat-pref-map-view.c:940 ../src/sat-pref-polar-view.c:493
+#: src/sat-pref-map-view.c:940 src/sat-pref-polar-view.c:493
 msgid "Cursor Position"
 msgstr "Markørposition"
 
-#: ../src/sat-pref-map-view.c:942
+#: src/sat-pref-map-view.c:942
 msgid "Show the latitude and longitude of the mouse pointer"
 msgstr "Vis musemarkørens bredde- og længdegrad"
 
-#. Grid
-#: ../src/sat-pref-map-view.c:962
+#: src/sat-pref-map-view.c:962
 msgid "Grid Lines"
 msgstr "Gitterlinjer"
 
-#: ../src/sat-pref-map-view.c:964
+#: src/sat-pref-map-view.c:964
 msgid "Show horizontal and vertical grid lines"
 msgstr "Vis vandrette og lodrette gitterlinjer"
 
-#. Solar Terminator
-#: ../src/sat-pref-map-view.c:983
+#: src/sat-pref-map-view.c:983
 msgid "Solar Terminator"
 msgstr "Solterminator"
 
-#: ../src/sat-pref-map-view.c:985
+#: src/sat-pref-map-view.c:985
 msgid "Show solar Terminator"
 msgstr "Vis solterminator"
 
-#: ../src/sat-pref-map-view.c:1023 ../src/sat-pref-polar-view.c:556
-#: ../src/sat-pref-sky-at-glance.c:297
+#: src/sat-pref-map-view.c:1023 src/sat-pref-polar-view.c:556
+#: src/sat-pref-sky-at-glance.c:297
 msgid "<b>Colours:</b>"
 msgstr "<b>Farver:</b>"
 
-#. background
-#: ../src/sat-pref-map-view.c:1035
+#: src/sat-pref-map-view.c:1035
 msgid "Ground Station:"
 msgstr "Jordstation:"
 
-#: ../src/sat-pref-map-view.c:1041
+#: src/sat-pref-map-view.c:1041
 msgid "Select the ground station colour"
 msgstr "Vælg jordstationens farve"
 
-#. Grid in case it is enabled
-#: ../src/sat-pref-map-view.c:1057
+#: src/sat-pref-map-view.c:1057
 msgid "Grid:"
 msgstr "Gitter:"
 
-#: ../src/sat-pref-map-view.c:1063
+#: src/sat-pref-map-view.c:1063
 msgid "Select the grid colour"
 msgstr "Vælg gitterets farve"
 
-#. tick labels
-#: ../src/sat-pref-map-view.c:1079 ../src/sat-pref-polar-view.c:613
+#: src/sat-pref-map-view.c:1079 src/sat-pref-polar-view.c:613
 msgid "Tick Labels:"
 msgstr "Skalamærker:"
 
-#: ../src/sat-pref-map-view.c:1085
+#: src/sat-pref-map-view.c:1085
 msgid "Select a colour for tick labels"
 msgstr "Vælg en farve til skalamærkerne"
 
-#. satellite
-#: ../src/sat-pref-map-view.c:1101 ../src/sat-pref-polar-view.c:638
+#: src/sat-pref-map-view.c:1101 src/sat-pref-polar-view.c:638
 msgid "Satellite:"
 msgstr "Satellit:"
 
-#: ../src/sat-pref-map-view.c:1107
+#: src/sat-pref-map-view.c:1107
 msgid "Select the satellite colour"
 msgstr "Vælg satellittens farve"
 
-#. selected satellite
-#: ../src/sat-pref-map-view.c:1123 ../src/sat-pref-polar-view.c:661
+#: src/sat-pref-map-view.c:1123 src/sat-pref-polar-view.c:661
 msgid "Selected Sat.:"
 msgstr "Valgt sat.:"
 
-#: ../src/sat-pref-map-view.c:1130
+#: src/sat-pref-map-view.c:1130
 msgid "Select colour for selected satellites"
 msgstr "Vælg farve til valgte satellitter"
 
-#. tack
-#: ../src/sat-pref-map-view.c:1147
+#: src/sat-pref-map-view.c:1147
 msgid "Ground Track:"
 msgstr "Sporlinje:"
 
-#: ../src/sat-pref-map-view.c:1153
+#: src/sat-pref-map-view.c:1153
 msgid "Select ground track colour"
 msgstr "Vælg sporlinjens farve"
 
-#. coverage
-#: ../src/sat-pref-map-view.c:1170
+#: src/sat-pref-map-view.c:1170
 msgid "Footprint:"
 msgstr "Fodspor:"
 
-#: ../src/sat-pref-map-view.c:1177
+#: src/sat-pref-map-view.c:1177
 msgid ""
 "Select colour for satellite footprint area.\n"
 "Hint: Make it transparent"
@@ -4247,56 +4084,51 @@ msgstr ""
 "Vælg farve til satellittens fodsporsområde.\n"
 "Tip: Gør den gennemsigtig"
 
-#. Info foreground
-#: ../src/sat-pref-map-view.c:1195
+#: src/sat-pref-map-view.c:1195
 msgid "Info Text FG:"
 msgstr "Infotekst FG:"
 
-#: ../src/sat-pref-map-view.c:1202
+#: src/sat-pref-map-view.c:1202
 msgid "Select info text foreground colour"
 msgstr "Vælg infotekstens forgrundsfarve"
 
-#. Info background
-#: ../src/sat-pref-map-view.c:1219
+#: src/sat-pref-map-view.c:1219
 msgid "Info Text BG:"
 msgstr "Infotekst BG:"
 
-#: ../src/sat-pref-map-view.c:1226
+#: src/sat-pref-map-view.c:1226
 msgid "Select info text background colour"
 msgstr "Vælg infotekstens baggrundsfarve"
 
-#. Solar terminator
-#: ../src/sat-pref-map-view.c:1243
+#: src/sat-pref-map-view.c:1243
 msgid "Solar terminator:"
 msgstr "Solterminator:"
 
-#: ../src/sat-pref-map-view.c:1250
+#: src/sat-pref-map-view.c:1250
 msgid "Select solar terminator colour"
 msgstr "Vælg solterminatorens farve"
 
-#. Earth shadow
-#: ../src/sat-pref-map-view.c:1268
+#: src/sat-pref-map-view.c:1268
 msgid "Global shadow:"
 msgstr "Global skygge:"
 
-#: ../src/sat-pref-map-view.c:1274
+#: src/sat-pref-map-view.c:1274
 msgid "Select Earth shadow colour"
 msgstr "Vælg farve til Jordens skygge"
 
-#. Shadow
-#: ../src/sat-pref-map-view.c:1292
+#: src/sat-pref-map-view.c:1292
 msgid "Shadow:"
 msgstr "Skygge:"
 
-#: ../src/sat-pref-map-view.c:1296
+#: src/sat-pref-map-view.c:1296
 msgid "<i>Transp.</i>"
 msgstr "<i>Gennemsig.</i>"
 
-#: ../src/sat-pref-map-view.c:1300
+#: src/sat-pref-map-view.c:1300
 msgid "<i>Opaque</i>"
 msgstr "<i>Uigennemsig.</i>"
 
-#: ../src/sat-pref-map-view.c:1318
+#: src/sat-pref-map-view.c:1318
 msgid ""
 "Shadow transparency under the satellite marker.\n"
 "\n"
@@ -4309,73 +4141,72 @@ msgstr ""
 "Skyggen forbedrer satellitternes synlighed, hvor baggrundens farve er lys, "
 "f.eks. ved Sydpolen. Fuldt gennemsigtig svarer til ingen skygge."
 
-#: ../src/sat-pref-map-view.c:1349
+#: src/sat-pref-map-view.c:1349
 msgid "Display ground track for"
 msgstr "Vis sporlinje for"
 
-#: ../src/sat-pref-map-view.c:1373
+#: src/sat-pref-map-view.c:1373
 msgid "orbit(s)"
 msgstr "omløb"
 
-#: ../src/sat-pref-map-view.c:1397
+#: src/sat-pref-map-view.c:1397
 msgid "Center map at longitude"
 msgstr "Centrér kortet ved længdegrad"
 
-#: ../src/sat-pref-map-view.c:1402
+#: src/sat-pref-map-view.c:1402
 msgid "Select longitude. West is negative."
 msgstr "Vælg længdegrad. Vest er negativ."
 
-#: ../src/sat-pref-map-view.c:1445
+#: src/sat-pref-map-view.c:1445
 msgid "Reset settings to default values"
 msgstr "Nulstil indstillinger til standardværdier"
 
-#: ../src/sat-pref-map-view.c:1450
+#: src/sat-pref-map-view.c:1450
 msgid "Reset module to global settings"
 msgstr "Nulstil modul til globale indstillinger"
 
-#: ../src/sat-pref-modules.c:65
+#: src/sat-pref-modules.c:65
 msgid "Layout"
 msgstr "Layout"
 
-#: ../src/sat-pref-modules.c:68
+#: src/sat-pref-modules.c:68
 msgid "Refresh Rates"
 msgstr "Opdateringshastigheder"
 
-#: ../src/sat-pref-modules.c:71
+#: src/sat-pref-modules.c:71
 msgid "List View"
 msgstr "Listevisning"
 
-#: ../src/sat-pref-modules.c:74
+#: src/sat-pref-modules.c:74
 msgid "Map View"
 msgstr "Kortvisning"
 
-#: ../src/sat-pref-modules.c:77
+#: src/sat-pref-modules.c:77
 msgid "Polar View"
 msgstr "Polær visning"
 
-#: ../src/sat-pref-modules.c:80
+#: src/sat-pref-modules.c:80
 msgid "Single Sat View"
 msgstr "Enkeltsatellitvisning"
 
-#: ../src/sat-pref-multi-pass.c:130 ../src/sat-pref-single-pass.c:134
+#: src/sat-pref-multi-pass.c:130 src/sat-pref-single-pass.c:134
 msgid "<b>Visible Columns:</b>"
 msgstr "<b>Synlige kolonner:</b>"
 
-#: ../src/sat-pref-polar-view.c:265
+#: src/sat-pref-polar-view.c:265
 #, c-format
 msgid "%s:%s: Invalid chart orientation %d (using N/E/S/W)"
 msgstr "%s:%s: Ugyldig diagramorientering %d (bruger N/E/S/W)"
 
-#: ../src/sat-pref-polar-view.c:295
+#: src/sat-pref-polar-view.c:295
 msgid "<b>Orientation:</b>"
 msgstr "<b>Orientering:</b>"
 
-#. N/E/S/W
-#: ../src/sat-pref-polar-view.c:304
+#: src/sat-pref-polar-view.c:304
 msgid "N/E/S/W"
 msgstr "N/E/S/W"
 
-#: ../src/sat-pref-polar-view.c:306
+#: src/sat-pref-polar-view.c:306
 msgid ""
 "\tN\n"
 "W\t\tE\n"
@@ -4385,11 +4216,11 @@ msgstr ""
 "W\t\tE\n"
 "\tS"
 
-#: ../src/sat-pref-polar-view.c:311
+#: src/sat-pref-polar-view.c:311
 msgid "N/W/S/E"
 msgstr "N/W/S/E"
 
-#: ../src/sat-pref-polar-view.c:313
+#: src/sat-pref-polar-view.c:313
 msgid ""
 "\tN\n"
 "E\t\tW\n"
@@ -4399,11 +4230,11 @@ msgstr ""
 "E\t\tW\n"
 "\tS"
 
-#: ../src/sat-pref-polar-view.c:317
+#: src/sat-pref-polar-view.c:317
 msgid "S/E/N/W"
 msgstr "S/E/N/W"
 
-#: ../src/sat-pref-polar-view.c:319
+#: src/sat-pref-polar-view.c:319
 msgid ""
 "\tS\n"
 "W\t\tE\n"
@@ -4413,11 +4244,11 @@ msgstr ""
 "W\t\tE\n"
 "\tN"
 
-#: ../src/sat-pref-polar-view.c:324
+#: src/sat-pref-polar-view.c:324
 msgid "S/W/N/E"
 msgstr "S/W/N/E"
 
-#: ../src/sat-pref-polar-view.c:326
+#: src/sat-pref-polar-view.c:326
 msgid ""
 "\tS\n"
 "E\t\tW\n"
@@ -4427,94 +4258,88 @@ msgstr ""
 "E\t\tW\n"
 "\tN"
 
-#: ../src/sat-pref-polar-view.c:362
+#: src/sat-pref-polar-view.c:362
 #, c-format
 msgid "%f:%d: Invalid PolarView orientation (%d)"
 msgstr "%f:%d: Ugyldig PolarView-orientering (%d)"
 
-#: ../src/sat-pref-polar-view.c:414
+#: src/sat-pref-polar-view.c:414
 msgid "Show the satellite name on the polar plot"
 msgstr "Vis satellitnavnet på det polære diagram"
 
-#: ../src/sat-pref-polar-view.c:432
+#: src/sat-pref-polar-view.c:432
 msgid "Show the satellite marker on the polar plot"
 msgstr "Vis satellitmarkøren på det polære diagram"
 
-#: ../src/sat-pref-polar-view.c:452
+#: src/sat-pref-polar-view.c:452
 msgid "Show location information on the polar plot"
 msgstr "Vis placeringsoplysninger på det polære diagram"
 
-#: ../src/sat-pref-polar-view.c:474
+#: src/sat-pref-polar-view.c:474
 msgid "Show which satellites comes up next and at what time"
 msgstr "Vis hvilke satellitter der kommer næste gang, og på hvilket tidspunkt"
 
-#: ../src/sat-pref-polar-view.c:496
+#: src/sat-pref-polar-view.c:496
 msgid "Show the azimuth and elevation of the mouse pointer"
 msgstr "Vis musemarkørens azimut og elevation"
 
-#. Extra tick marks
-#: ../src/sat-pref-polar-view.c:515
+#: src/sat-pref-polar-view.c:515
 msgid "Extra Az Ticks"
 msgstr "Ekstra Az-mærker"
 
-#: ../src/sat-pref-polar-view.c:518
+#: src/sat-pref-polar-view.c:518
 msgid "Show extra tick marks for every 30°"
 msgstr "Vis ekstra skalamærker for hver 30°"
 
-#. background
-#: ../src/sat-pref-polar-view.c:567
+#: src/sat-pref-polar-view.c:567
 msgid "Background:"
 msgstr "Baggrund:"
 
-#: ../src/sat-pref-polar-view.c:573 ../src/sat-pref-polar-view.c:715
+#: src/sat-pref-polar-view.c:573 src/sat-pref-polar-view.c:715
 msgid "Click to select background colour"
 msgstr "Klik for at vælge baggrundsfarve"
 
-#. Axis
-#: ../src/sat-pref-polar-view.c:590
+#: src/sat-pref-polar-view.c:590
 msgid "Axes/Circles:"
 msgstr "Akser/cirkler:"
 
-#: ../src/sat-pref-polar-view.c:596
+#: src/sat-pref-polar-view.c:596
 msgid "Click to select the axis colour"
 msgstr "Klik for at vælge aksefarve"
 
-#: ../src/sat-pref-polar-view.c:621
+#: src/sat-pref-polar-view.c:621
 msgid "Click to select the colour for tick labels"
 msgstr "Klik for at vælge farve til skalamærker"
 
-#: ../src/sat-pref-polar-view.c:644
+#: src/sat-pref-polar-view.c:644
 msgid "Click to select satellite colour"
 msgstr "Klik for at vælge satellitfarve"
 
-#: ../src/sat-pref-polar-view.c:669
+#: src/sat-pref-polar-view.c:669
 msgid "Click to select colour for selected satellites"
 msgstr "Klik for at vælge farve til valgte satellitter"
 
-#. track
-#: ../src/sat-pref-polar-view.c:686
+#: src/sat-pref-polar-view.c:686
 msgid "Sky Track:"
 msgstr "Himmelspor:"
 
-#: ../src/sat-pref-polar-view.c:692
+#: src/sat-pref-polar-view.c:692
 msgid "Click to select track colour"
 msgstr "Klik for at vælge sporfarve"
 
-#. Info
-#: ../src/sat-pref-polar-view.c:709
+#: src/sat-pref-polar-view.c:709
 msgid "Info Text:"
 msgstr "Infotekst:"
 
-#: ../src/sat-pref-polar-view.c:746
+#: src/sat-pref-polar-view.c:746
 msgid "<b>Miscellaneous:</b>"
 msgstr "<b>Diverse:</b>"
 
-#. show sky tracks
-#: ../src/sat-pref-polar-view.c:755
+#: src/sat-pref-polar-view.c:755
 msgid "Show the sky tracks automatically"
 msgstr "Vis himmelspor automatisk"
 
-#: ../src/sat-pref-polar-view.c:758
+#: src/sat-pref-polar-view.c:758
 msgid ""
 "Automatically show the sky track of a satellite when it comes in range. You "
 "can always turn the sky track OFF for each individual object"
@@ -4522,23 +4347,23 @@ msgstr ""
 "Vis automatisk en satellits himmelspor, når den kommer inden for rækkevidde. "
 "Du kan altid slå himmelsporet FRA for hvert enkelt objekt"
 
-#: ../src/sat-pref-predict.c:56
+#: src/sat-pref-predict.c:56
 msgid "Pass Conditions"
 msgstr "Passagebetingelser"
 
-#: ../src/sat-pref-predict.c:59
+#: src/sat-pref-predict.c:59
 msgid "Multiple Passes"
 msgstr "Flere passager"
 
-#: ../src/sat-pref-predict.c:62
+#: src/sat-pref-predict.c:62
 msgid "Single Pass"
 msgstr "Enkelt passage"
 
-#: ../src/sat-pref-predict.c:65
+#: src/sat-pref-predict.c:65
 msgid "Sky at a Glance"
 msgstr "Himlen i overblik"
 
-#: ../src/sat-pref-qth.c:201
+#: src/sat-pref-qth.c:201
 msgid ""
 "Alt\n"
 "(ft)"
@@ -4546,7 +4371,7 @@ msgstr ""
 "Højde\n"
 "(ft)"
 
-#: ../src/sat-pref-qth.c:210
+#: src/sat-pref-qth.c:210
 msgid ""
 "Alt\n"
 "(m)"
@@ -4554,15 +4379,15 @@ msgstr ""
 "Højde\n"
 "(m)"
 
-#: ../src/sat-pref-qth.c:219
+#: src/sat-pref-qth.c:219
 msgid "QRA"
 msgstr "QRA"
 
-#: ../src/sat-pref-qth.c:238
+#: src/sat-pref-qth.c:238
 msgid "Default"
 msgstr "Standard"
 
-#: ../src/sat-pref-qth.c:252
+#: src/sat-pref-qth.c:252
 msgid ""
 "GPSD\n"
 "Server"
@@ -4570,7 +4395,7 @@ msgstr ""
 "GPSD\n"
 "Server"
 
-#: ../src/sat-pref-qth.c:261
+#: src/sat-pref-qth.c:261
 msgid ""
 "GPSD\n"
 "Port"
@@ -4578,7 +4403,7 @@ msgstr ""
 "GPSD\n"
 "Port"
 
-#: ../src/sat-pref-qth.c:269
+#: src/sat-pref-qth.c:269
 msgid ""
 "QTH\n"
 "Type"
@@ -4586,65 +4411,62 @@ msgstr ""
 "QTH\n"
 "Type"
 
-#: ../src/sat-pref-qth.c:334
+#: src/sat-pref-qth.c:334
 #, c-format
 msgid "%s:%d: Read QTH data from %s."
 msgstr "%s:%d: Læste QTH-data fra %s."
 
-#: ../src/sat-pref-qth.c:341
+#: src/sat-pref-qth.c:341
 #, c-format
 msgid "%s:%d: Error reading %s (see prev msg)"
 msgstr "%s:%d: Fejl under læsning af %s (se forrige meddelelse)"
 
-#: ../src/sat-pref-qth.c:351 ../src/sat-pref-qth.c:922
+#: src/sat-pref-qth.c:351 src/sat-pref-qth.c:922
 #, c-format
 msgid "%s:%d: Failed to open user cfg dir (%s)"
 msgstr "%s:%d: Kunne ikke åbne brugerkonfigurationsmappen (%s)"
 
-#: ../src/sat-pref-qth.c:392
+#: src/sat-pref-qth.c:392
 #, c-format
 msgid "%s:%d: Failed to allocate memory!\n"
 msgstr "%s:%d: Kunne ikke allokere hukommelse!\n"
 
-#: ../src/sat-pref-qth.c:414
+#: src/sat-pref-qth.c:414
 #, c-format
 msgid "%s:%d: Could not convert (%.2f,%.2f) to QRA."
 msgstr "%s:%d: Kunne ikke konvertere (%.2f,%.2f) til QRA."
 
-#: ../src/sat-pref-qth.c:422
+#: src/sat-pref-qth.c:422
 #, c-format
 msgid "%s:%d: QRA locator is %s"
 msgstr "%s:%d: QRA-locator er %s"
 
-#: ../src/sat-pref-qth.c:434
+#: src/sat-pref-qth.c:434
 #, c-format
 msgid "%s:%d: This appears to be the default QTH."
 msgstr "%s:%d: Dette ser ud til at være standard-QTH."
 
-#. add button
-#: ../src/sat-pref-qth.c:498 ../src/sat-pref-rig.c:813
+#: src/sat-pref-qth.c:498 src/sat-pref-rig.c:813
 msgid "Add new"
 msgstr "Tilføj ny"
 
-#: ../src/sat-pref-qth.c:500
+#: src/sat-pref-qth.c:500
 msgid "Add a new ground station to the list"
 msgstr "Tilføj en ny jordstation til listen"
 
-#. edit button
-#: ../src/sat-pref-qth.c:504 ../src/sat-pref-rig.c:818
-#: ../src/sat-pref-rot.c:348
+#: src/sat-pref-qth.c:504 src/sat-pref-rig.c:818 src/sat-pref-rot.c:348
 msgid "Edit"
 msgstr "Rediger"
 
-#: ../src/sat-pref-qth.c:506
+#: src/sat-pref-qth.c:506
 msgid "Edit the selected ground station"
 msgstr "Rediger den valgte jordstation"
 
-#: ../src/sat-pref-qth.c:512
+#: src/sat-pref-qth.c:512
 msgid "Delete selected ground station"
 msgstr "Slet den valgte jordstation"
 
-#: ../src/sat-pref-qth.c:591
+#: src/sat-pref-qth.c:591
 msgid ""
 "Can not delete ground station!\n"
 "\n"
@@ -4658,52 +4480,52 @@ msgstr ""
 "opsat, ellers fungerer gpredict muligvis\n"
 "ikke korrekt."
 
-#: ../src/sat-pref-qth.c:636
+#: src/sat-pref-qth.c:636
 #, c-format
 msgid "%s:%d: Empty ground station list!"
 msgstr "%s:%d: Tom jordstationsliste!"
 
-#: ../src/sat-pref-qth.c:677
+#: src/sat-pref-qth.c:677
 #, c-format
 msgid ""
 "%s:%d: Default QTH can not be cleared! Select another QTH to change default."
 msgstr ""
 "%s:%d: Standard-QTH kan ikke ryddes! Vælg en anden QTH for at ændre standard."
 
-#: ../src/sat-pref-qth.c:691
+#: src/sat-pref-qth.c:691
 #, c-format
 msgid "%s:%d: New default QTH is %s.qth."
 msgstr "%s:%d: Ny standard-QTH er %s.qth."
 
-#: ../src/sat-pref-qth.c:735
+#: src/sat-pref-qth.c:735
 #, c-format
 msgid "%s:%d: Clearing default flag for %s."
 msgstr "%s:%d: Fjerner standardmarkering for %s."
 
-#: ../src/sat-pref-qth.c:855
+#: src/sat-pref-qth.c:855
 #, c-format
 msgid "%s:%d: %s appears to be default QTH"
 msgstr "%s:%d: %s ser ud til at være standard-QTH"
 
-#: ../src/sat-pref-qth.c:905
+#: src/sat-pref-qth.c:905
 #, c-format
 msgid "%s:%d: Failed to remove %s"
 msgstr "%s:%d: Kunne ikke fjerne %s"
 
-#: ../src/sat-pref-qth.c:911
+#: src/sat-pref-qth.c:911
 #, c-format
 msgid "%s:%d: Removed %s"
 msgstr "%s:%d: Fjernede %s"
 
-#: ../src/sat-pref-qth.c:973
+#: src/sat-pref-qth.c:973
 msgid "Alt (ft)"
 msgstr "Højde (ft)"
 
-#: ../src/sat-pref-qth.c:979
+#: src/sat-pref-qth.c:979
 msgid "Alt (m)"
 msgstr "Højde (m)"
 
-#: ../src/sat-pref-qth-editor.c:166
+#: src/sat-pref-qth-editor.c:166
 #, c-format
 msgid ""
 "%s:%d: Loaded %s for editing:\n"
@@ -4712,12 +4534,12 @@ msgstr ""
 "%s:%d: Indlæste %s til redigering:\n"
 "LAT:%.4f LON:%.4f ALT:%d"
 
-#: ../src/sat-pref-qth-editor.c:178
+#: src/sat-pref-qth-editor.c:178
 #, c-format
 msgid "%s:%d: No ground station selected!"
 msgstr "%s:%d: Ingen jordstation valgt!"
 
-#: ../src/sat-pref-qth-editor.c:276
+#: src/sat-pref-qth-editor.c:276
 #, c-format
 msgid ""
 "%s:%d: Oooops, gpredict encountered an internal error (no selection in qth "
@@ -4725,99 +4547,94 @@ msgid ""
 msgstr ""
 "%s:%d: Ups, gpredict stødte på en intern fejl (intet valgt i QTH-listen)"
 
-#: ../src/sat-pref-qth-editor.c:630
+#: src/sat-pref-qth-editor.c:630
 msgid "Optional location of the ground station, e.g. Copenhagen, Denmark."
 msgstr "Valgfri placering af jordstationen, f.eks. København, Danmark."
 
-#: ../src/sat-pref-qth-editor.c:718
+#: src/sat-pref-qth-editor.c:718
 msgid ""
 "Select the altitude of the ground station in meters or feet depending on "
 "your settings"
 msgstr ""
 "Vælg jordstationens højde i meter eller fod afhængigt af dine indstillinger"
 
-#. data refresh
-#: ../src/sat-pref-refresh.c:250
+#: src/sat-pref-refresh.c:250
 msgid "Refresh data every"
 msgstr "Opdater data hver"
 
-#: ../src/sat-pref-refresh.c:274
+#: src/sat-pref-refresh.c:274
 msgid "[msec]"
 msgstr "[msek]"
 
-#. List View
-#: ../src/sat-pref-refresh.c:282
+#: src/sat-pref-refresh.c:282
 msgid "Refresh list view every"
 msgstr "Opdater listevisning hver"
 
-#: ../src/sat-pref-refresh.c:306 ../src/sat-pref-refresh.c:335
-#: ../src/sat-pref-refresh.c:365 ../src/sat-pref-refresh.c:395
+#: src/sat-pref-refresh.c:306 src/sat-pref-refresh.c:335
+#: src/sat-pref-refresh.c:365 src/sat-pref-refresh.c:395
 msgid "[cycle]"
 msgstr "[cyklus]"
 
-#. Map View
-#: ../src/sat-pref-refresh.c:311
+#: src/sat-pref-refresh.c:311
 msgid "Refresh map view every"
 msgstr "Opdater kortvisning hver"
 
-#. Polar View
-#: ../src/sat-pref-refresh.c:340
+#: src/sat-pref-refresh.c:340
 msgid "Refresh polar view every"
 msgstr "Opdater polær visning hver"
 
-#. Single-Sat View
-#: ../src/sat-pref-refresh.c:370
+#: src/sat-pref-refresh.c:370
 msgid "Refresh single-sat view every"
 msgstr "Opdater enkeltsatellitvisning hver"
 
-#: ../src/sat-pref-rig.c:112 ../src/sat-pref-rot.c:297
+#: src/sat-pref-rig.c:112 src/sat-pref-rot.c:297
 #, c-format
 msgid "%s:%d: Read %s"
 msgstr "%s:%d: Læste %s"
 
-#: ../src/sat-pref-rig.c:125 ../src/sat-pref-rot.c:310
+#: src/sat-pref-rig.c:125 src/sat-pref-rot.c:310
 #, c-format
 msgid "%s:%d: Failed to read %s"
 msgstr "%s:%d: Kunne ikke læse %s"
 
-#: ../src/sat-pref-rig.c:206 ../src/sat-pref-rig-editor.c:310
+#: src/sat-pref-rig.c:206 src/sat-pref-rig-editor.c:310
 msgid "RX only"
 msgstr "Kun RX"
 
-#: ../src/sat-pref-rig.c:210 ../src/sat-pref-rig-editor.c:311
+#: src/sat-pref-rig.c:210 src/sat-pref-rig-editor.c:311
 msgid "TX only"
 msgstr "Kun TX"
 
-#: ../src/sat-pref-rig.c:214 ../src/sat-pref-rig-editor.c:312
+#: src/sat-pref-rig.c:214 src/sat-pref-rig-editor.c:312
 msgid "Half-duplex"
 msgstr "Halv-duplex"
 
-#: ../src/sat-pref-rig.c:218 ../src/sat-pref-rig-editor.c:313
+#: src/sat-pref-rig.c:218 src/sat-pref-rig-editor.c:313
 msgid "Full-duplex"
 msgstr "Fuld-duplex"
 
-#: ../src/sat-pref-rig.c:222 ../src/sat-pref-rig-editor.c:315
+#: src/sat-pref-rig.c:222 src/sat-pref-rig-editor.c:315
 msgid "FT817/857/897 (auto)"
 msgstr "FT817/857/897 (auto)"
 
-#: ../src/sat-pref-rig.c:226
+#: src/sat-pref-rig.c:226
 msgid "FT817/857/897 (man)"
 msgstr "FT817/857/897 (man.)"
 
-#: ../src/sat-pref-rig.c:265
+#: src/sat-pref-rig.c:265
 msgid "PTT"
 msgstr "PTT"
 
-#: ../src/sat-pref-rig.c:268
+#: src/sat-pref-rig.c:268
 msgid "DCD"
 msgstr "DCD"
 
-#: ../src/sat-pref-rig.c:417 ../src/sat-pref-rot.c:118
+#: src/sat-pref-rig.c:417 src/sat-pref-rot.c:118
 #, c-format
 msgid "%s:%s: Edit button should have been disabled."
 msgstr "%s:%s: Knappen Rediger burde have været deaktiveret."
 
-#: ../src/sat-pref-rig.c:456
+#: src/sat-pref-rig.c:456
 msgid ""
 "Select the radio you want to edit\n"
 "and try again!"
@@ -4825,78 +4642,74 @@ msgstr ""
 "Vælg den radio, du vil redigere,\n"
 "og prøv igen!"
 
-#: ../src/sat-pref-rig.c:524 ../src/sat-pref-rot.c:451
+#: src/sat-pref-rig.c:524 src/sat-pref-rot.c:451
 msgid "Config Name"
 msgstr "Konfigurationsnavn"
 
-#. Host
-#: ../src/sat-pref-rig.c:534 ../src/sat-pref-rig-editor.c:275
-#: ../src/sat-pref-rot.c:458 ../src/sat-pref-rot-editor.c:189
+#: src/sat-pref-rig.c:534 src/sat-pref-rig-editor.c:275 src/sat-pref-rot.c:458
+#: src/sat-pref-rot-editor.c:189
 msgid "Host"
 msgstr "Vært"
 
-#. port
-#: ../src/sat-pref-rig.c:541 ../src/sat-pref-rig-editor.c:291
-#: ../src/sat-pref-rot.c:465 ../src/sat-pref-rot-editor.c:205
+#: src/sat-pref-rig.c:541 src/sat-pref-rig-editor.c:291 src/sat-pref-rot.c:465
+#: src/sat-pref-rot-editor.c:205
 msgid "Port"
 msgstr "Port"
 
-#: ../src/sat-pref-rig.c:548
+#: src/sat-pref-rig.c:548
 msgid "Rig Type"
 msgstr "Radiotype"
 
-#: ../src/sat-pref-rig.c:559
+#: src/sat-pref-rig.c:559
 msgid "PTT Status"
 msgstr "PTT-status"
 
-#: ../src/sat-pref-rig.c:569
+#: src/sat-pref-rig.c:569
 msgid "VFO Up"
 msgstr "VFO op"
 
-#: ../src/sat-pref-rig.c:580
+#: src/sat-pref-rig.c:580
 msgid "VFO Down"
 msgstr "VFO ned"
 
-#. Downconverter LO frequency
-#: ../src/sat-pref-rig.c:591 ../src/sat-pref-rig-editor.c:408
+#: src/sat-pref-rig.c:591 src/sat-pref-rig-editor.c:408
 msgid "LO Down"
 msgstr "LO ned"
 
-#. Upconverter LO frequency
-#: ../src/sat-pref-rig.c:602 ../src/sat-pref-rig-editor.c:426
+#: src/sat-pref-rig.c:602 src/sat-pref-rig-editor.c:426
 msgid "LO Up"
 msgstr "LO op"
 
-#: ../src/sat-pref-rig.c:612
+#: src/sat-pref-rig.c:612
 msgid "Downlink"
 msgstr "Downlink"
 
-#: ../src/sat-pref-rig.c:623
+#: src/sat-pref-rig.c:623
 msgid "Uplink"
 msgstr "Uplink"
 
-#: ../src/sat-pref-rig.c:634
+#: src/sat-pref-rig.c:634
 msgid "Signal AOS"
 msgstr "Signal AOS"
 
-#: ../src/sat-pref-rig.c:645
+#: src/sat-pref-rig.c:645
 msgid "Signal LOS"
 msgstr "Signal LOS"
 
-#: ../src/sat-pref-rig.c:659
+#: src/sat-pref-rig.c:659
 msgid "Signal AOIQ"
 msgstr "Signal AOIQ"
 
-#: ../src/sat-pref-rig.c:670
+#: src/sat-pref-rig.c:670
 msgid "Signal LOIQ"
 msgstr "Signal LOIQ"
 
-#: ../src/sat-pref-rig.c:702 ../src/sat-pref-rot.c:200
+#: src/sat-pref-rig.c:702 src/sat-pref-rot.c:200
 #, c-format
 msgid "%s:%s: Delete button should have been disabled."
 msgstr "%s:%s: Knappen Slet burde have været deaktiveret."
 
-#: ../src/sat-pref-rig.c:724
+#: src/sat-pref-rig.c:724
 msgid ""
 "Select the radio you want to delete\n"
 "and try again!"
@@ -4904,30 +4717,30 @@ msgstr ""
 "Vælg den radio, du vil slette,\n"
 "og prøv igen!"
 
-#: ../src/sat-pref-rig.c:814
+#: src/sat-pref-rig.c:814
 msgid "Add a new radio to the list"
 msgstr "Tilføj en ny radio til listen"
 
-#: ../src/sat-pref-rig.c:819
+#: src/sat-pref-rig.c:819
 msgid "Edit selected radio"
 msgstr "Rediger den valgte radio"
 
-#: ../src/sat-pref-rig.c:824
+#: src/sat-pref-rig.c:824
 msgid "Delete selected radio"
 msgstr "Slet den valgte radio"
 
-#: ../src/sat-pref-rig.c:912 ../src/sat-pref-rot.c:596 ../src/tle-update.c:696
-#: ../src/trsp-update.c:345
+#: src/sat-pref-rig.c:912 src/sat-pref-rot.c:596 src/tle-update.c:725
+#: src/trsp-update.c:345
 #, c-format
 msgid "%s: Failed to remove %s"
 msgstr "%s: Kunne ikke fjerne %s"
 
-#: ../src/sat-pref-rig.c:958
+#: src/sat-pref-rig.c:958
 #, c-format
 msgid "%s: Failed to get RIG %s"
 msgstr "%s: Kunne ikke hente RIG %s"
 
-#: ../src/sat-pref-rig-editor.c:268
+#: src/sat-pref-rig-editor.c:268
 msgid ""
 "Enter a short name for this configuration, e.g. IC910-1.\n"
 "Allowed characters: 0..9, a..z, A..Z, - and _"
@@ -4935,7 +4748,7 @@ msgstr ""
 "Angiv et kort navn til denne konfiguration, f.eks. IC910-1.\n"
 "Tilladte tegn: 0..9, a..z, A..Z, - og _"
 
-#: ../src/sat-pref-rig-editor.c:283
+#: src/sat-pref-rig-editor.c:283
 msgid ""
 "Enter the host where rigctld is running. You can use both host name and IP "
 "address, e.g. 192.168.1.100\n"
@@ -4947,20 +4760,19 @@ msgstr ""
 "\n"
 "Hvis gpredict og rigctld kører på den samme computer, brug localhost"
 
-#: ../src/sat-pref-rig-editor.c:299
+#: src/sat-pref-rig-editor.c:299
 msgid "Enter the port number where rigctld is listening"
 msgstr "Angiv det portnummer, rigctld lytter på"
 
-#. radio type
-#: ../src/sat-pref-rig-editor.c:304
+#: src/sat-pref-rig-editor.c:304
 msgid "Radio type"
 msgstr "Radiotype"
 
-#: ../src/sat-pref-rig-editor.c:317
+#: src/sat-pref-rig-editor.c:317
 msgid "FT817/857/897 (manual)"
 msgstr "FT817/857/897 (manuel)"
 
-#: ../src/sat-pref-rig-editor.c:321
+#: src/sat-pref-rig-editor.c:321
 msgid ""
 "<b>RX only:</b>  The radio shall only be used as receiver. If <i>Monitor PTT "
 "status</i> is checked the doppler tuning will be suspended while PTT is ON "
@@ -5014,20 +4826,19 @@ msgstr ""
 "fra at skift til TX sker ved at trykke på MELLEMRUM-tasten på tastaturet. "
 "Gpredict opdaterer så TX-Doppler, før der faktisk skiftes til TX."
 
-#. ptt
-#: ../src/sat-pref-rig-editor.c:359
+#: src/sat-pref-rig-editor.c:359
 msgid "PTT status"
 msgstr "PTT-status"
 
-#: ../src/sat-pref-rig-editor.c:365
+#: src/sat-pref-rig-editor.c:365
 msgid "Read PTT"
 msgstr "Læs PTT"
 
-#: ../src/sat-pref-rig-editor.c:366
+#: src/sat-pref-rig-editor.c:366
 msgid "Read DCD"
 msgstr "Læs DCD"
 
-#: ../src/sat-pref-rig-editor.c:370
+#: src/sat-pref-rig-editor.c:370
 msgid ""
 "Select PTT type.\n"
 "\n"
@@ -5057,32 +4868,31 @@ msgstr ""
 "understøtter CAT-kommandoen read_ptt, og du har en særlig grænseflade, der "
 "kan læse squelch-status og sende den via CTS."
 
-#. VFO Up/Down
-#: ../src/sat-pref-rig-editor.c:381
+#: src/sat-pref-rig-editor.c:381
 msgid "VFO Up/Down"
 msgstr "VFO op/ned"
 
-#: ../src/sat-pref-rig-editor.c:386
+#: src/sat-pref-rig-editor.c:386
 msgid "Not applicable"
 msgstr "Ikke relevant"
 
-#: ../src/sat-pref-rig-editor.c:388
+#: src/sat-pref-rig-editor.c:388
 msgid "MAIN ↑ / SUB ↓"
 msgstr "MAIN ↑ / SUB ↓"
 
-#: ../src/sat-pref-rig-editor.c:390
+#: src/sat-pref-rig-editor.c:390
 msgid "SUB ↑ / MAIN ↓"
 msgstr "SUB ↑ / MAIN ↓"
 
-#: ../src/sat-pref-rig-editor.c:392
+#: src/sat-pref-rig-editor.c:392
 msgid "A ↑ / B ↓"
 msgstr "A ↑ / B ↓"
 
-#: ../src/sat-pref-rig-editor.c:394
+#: src/sat-pref-rig-editor.c:394
 msgid "B ↑ / A ↓"
 msgstr "B ↑ / A ↓"
 
-#: ../src/sat-pref-rig-editor.c:399
+#: src/sat-pref-rig-editor.c:399
 msgid ""
 "Select which VFO to use for uplink and downlink. This setting is used for "
 "full-duplex radios only, such as the IC-910H, FT-847 and the TS-2000.\n"
@@ -5098,73 +4908,69 @@ msgstr ""
 "<b>FT-847:</b> SUB↑ / MAIN↓\n"
 "<b>TS-2000:</b> B↑ / A↓"
 
-#: ../src/sat-pref-rig-editor.c:417
+#: src/sat-pref-rig-editor.c:417
 msgid ""
 "Enter the frequency of the local oscillator  of the downconverter, if any."
 msgstr "Angiv frekvensen på downconverterens lokaloscillator, hvis der er en."
 
-#: ../src/sat-pref-rig-editor.c:421 ../src/sat-pref-rig-editor.c:439
-#: ../src/sat-pref-rig-editor.c:455 ../src/sat-pref-rig-editor.c:471
+#: src/sat-pref-rig-editor.c:421 src/sat-pref-rig-editor.c:439
+#: src/sat-pref-rig-editor.c:455 src/sat-pref-rig-editor.c:471
 msgid "MHz"
 msgstr "MHz"
 
-#: ../src/sat-pref-rig-editor.c:435
+#: src/sat-pref-rig-editor.c:435
 msgid "Enter the frequency of the local oscillator of the upconverter, if any."
 msgstr "Angiv frekvensen på upconverterens lokaloscillator, hvis der er en."
 
-#. Default downlink frequency
-#: ../src/sat-pref-rig-editor.c:444
+#: src/sat-pref-rig-editor.c:444
 msgid "Default downlink"
 msgstr "Standard-downlink"
 
-#: ../src/sat-pref-rig-editor.c:452
+#: src/sat-pref-rig-editor.c:452
 msgid "Enter the default downlink frequency"
 msgstr "Angiv standardfrekvensen for downlink"
 
-#. Default uplink frequency
-#: ../src/sat-pref-rig-editor.c:460
+#: src/sat-pref-rig-editor.c:460
 msgid "Default uplink"
 msgstr "Standard-uplink"
 
-#: ../src/sat-pref-rig-editor.c:468
+#: src/sat-pref-rig-editor.c:468
 msgid "Enter the default uplink frequency"
 msgstr "Angiv standardfrekvensen for uplink"
 
-#. AOS / LOS signalling
-#: ../src/sat-pref-rig-editor.c:476
+#: src/sat-pref-rig-editor.c:476
 msgid "Signalling"
 msgstr "Signalering"
 
-#: ../src/sat-pref-rig-editor.c:483
+#: src/sat-pref-rig-editor.c:483
 msgid "Enable AOS signalling for this radio."
 msgstr "Aktiver AOS-signalering for denne radio."
 
-#: ../src/sat-pref-rig-editor.c:488
+#: src/sat-pref-rig-editor.c:488
 msgid "Enable LOS signalling for this radio."
 msgstr "Aktiver LOS-signalering for denne radio."
 
-#: ../src/sat-pref-rig-editor.c:490
+#: src/sat-pref-rig-editor.c:490
 msgid "AOIQ"
 msgstr "AOIQ"
 
-#: ../src/sat-pref-rig-editor.c:493
+#: src/sat-pref-rig-editor.c:493
 msgid "Enable AOIQ signalling (start IQ recording)."
 msgstr "Aktiver AOIQ-signalering (start IQ-optagelse)."
 
-#: ../src/sat-pref-rig-editor.c:495
+#: src/sat-pref-rig-editor.c:495
 msgid "LOIQ"
 msgstr "LOIQ"
 
-#: ../src/sat-pref-rig-editor.c:498
+#: src/sat-pref-rig-editor.c:498
 msgid "Enable LOIQ signalling (stop IQ recording)."
 msgstr "Aktiver LOIQ-signalering (stop IQ-optagelse)."
 
-#. create dialog and add contents
-#: ../src/sat-pref-rig-editor.c:596
+#: src/sat-pref-rig-editor.c:596
 msgid "Edit radio configuration"
 msgstr "Rediger radiokonfiguration"
 
-#: ../src/sat-pref-rot.c:152
+#: src/sat-pref-rot.c:152
 msgid ""
 "Select the rotator you want to edit\n"
 "and try again!"
@@ -5172,7 +4978,7 @@ msgstr ""
 "Vælg den rotor, du vil redigere,\n"
 "og prøv igen!"
 
-#: ../src/sat-pref-rot.c:223
+#: src/sat-pref-rot.c:223
 msgid ""
 "Select the rotator you want to delete\n"
 "and try again!"
@@ -5180,54 +4986,54 @@ msgstr ""
 "Vælg den rotor, du vil slette,\n"
 "og prøv igen!"
 
-#: ../src/sat-pref-rot.c:344
+#: src/sat-pref-rot.c:344
 msgid "Add New"
 msgstr "Tilføj ny"
 
-#: ../src/sat-pref-rot.c:345
+#: src/sat-pref-rot.c:345
 msgid "Add a new rotator"
 msgstr "Tilføj en ny rotor"
 
-#: ../src/sat-pref-rot.c:349
+#: src/sat-pref-rot.c:349
 msgid "Edit selected rotator"
 msgstr "Rediger den valgte rotor"
 
-#: ../src/sat-pref-rot.c:353
+#: src/sat-pref-rot.c:353
 msgid "Delete selected rotator"
 msgstr "Slet den valgte rotor"
 
-#: ../src/sat-pref-rot.c:428
+#: src/sat-pref-rot.c:428
 #, c-format
 msgid "Unknown (%d)"
 msgstr "Ukendt (%d)"
 
-#: ../src/sat-pref-rot.c:472
+#: src/sat-pref-rot.c:472
 msgid "Min Az"
 msgstr "Min Az"
 
-#: ../src/sat-pref-rot.c:482
+#: src/sat-pref-rot.c:482
 msgid "Max Az"
 msgstr "Maks Az"
 
-#: ../src/sat-pref-rot.c:492
+#: src/sat-pref-rot.c:492
 msgid "Min El"
 msgstr "Min El"
 
-#: ../src/sat-pref-rot.c:514
+#: src/sat-pref-rot.c:514
 msgid "Azimuth Type"
 msgstr "Azimuttype"
 
-#: ../src/sat-pref-rot.c:638
+#: src/sat-pref-rot.c:638
 #, c-format
 msgid "%s: Failed to get ROT %s"
 msgstr "%s: Kunne ikke hente ROT %s"
 
-#: ../src/sat-pref-rot-editor.c:155
+#: src/sat-pref-rot-editor.c:155
 #, c-format
 msgid "%s:%s: Invalid AZ rotator type."
 msgstr "%s:%s: Ugyldig AZ-rotortype."
 
-#: ../src/sat-pref-rot-editor.c:178
+#: src/sat-pref-rot-editor.c:178
 msgid ""
 "Enter a short name for this configuration,  e.g. ROTOR-1.\n"
 "Allowed characters: 0..9, a..z, A..Z, - and _"
@@ -5235,7 +5041,7 @@ msgstr ""
 "Angiv et kort navn til denne konfiguration, f.eks. ROTOR-1.\n"
 "Tilladte tegn: 0..9, a..z, A..Z, - og _"
 
-#: ../src/sat-pref-rot-editor.c:197
+#: src/sat-pref-rot-editor.c:197
 msgid ""
 "Enter the host where rotctld is running. You can use both host name and IP "
 "address, e.g. 192.168.1.100\n"
@@ -5247,16 +5053,15 @@ msgstr ""
 "\n"
 "Hvis gpredict og rotctld kører på den samme computer, brug localhost"
 
-#: ../src/sat-pref-rot-editor.c:213
+#: src/sat-pref-rot-editor.c:213
 msgid "Enter the port number where rotctld is listening. Default is 4533."
 msgstr "Angiv det portnummer, rotctld lytter på. Standard er 4533."
 
-#. Az-type
-#: ../src/sat-pref-rot-editor.c:222
+#: src/sat-pref-rot-editor.c:222
 msgid "Az type"
 msgstr "Az-type"
 
-#: ../src/sat-pref-rot-editor.c:233
+#: src/sat-pref-rot-editor.c:233
 msgid ""
 "Select your azimuth range here. Note that gpredict assumes that 0° is at "
 "North and + direction is clockwise for both types"
@@ -5264,28 +5069,27 @@ msgstr ""
 "Vælg dit azimutområde her. Bemærk, at gpredict antager, at 0° er nord, og at "
 "+ er retningen med uret for begge typer"
 
-#. Az and El limits
-#: ../src/sat-pref-rot-editor.c:241
+#: src/sat-pref-rot-editor.c:241
 msgid " Min Az"
 msgstr " Min Az"
 
-#: ../src/sat-pref-rot-editor.c:250
+#: src/sat-pref-rot-editor.c:250
 msgid " Max Az"
 msgstr " Maks Az"
 
-#: ../src/sat-pref-rot-editor.c:259
+#: src/sat-pref-rot-editor.c:259
 msgid " Min El"
 msgstr " Min El"
 
-#: ../src/sat-pref-rot-editor.c:268
+#: src/sat-pref-rot-editor.c:268
 msgid " Max El"
 msgstr " Maks El"
 
-#: ../src/sat-pref-rot-editor.c:277
+#: src/sat-pref-rot-editor.c:277
 msgid " Azimuth end stop position"
 msgstr " Azimutens endestopposition"
 
-#: ../src/sat-pref-rot-editor.c:285
+#: src/sat-pref-rot-editor.c:285
 msgid ""
 "Set the position of the azimuth end stop here, where 0° is at North, -180° "
 "is south, etc. The default for a 0° → 180° → 360° rotor is 0°, and the "
@@ -5295,21 +5099,19 @@ msgstr ""
 "osv. Standarden for en 0° → 180° → 360°-rotor er 0°, og standarden for en "
 "-180° → 0° → +180°-rotor er -180°."
 
-#. create dialog and add contents
-#: ../src/sat-pref-rot-editor.c:349
+#: src/sat-pref-rot-editor.c:349
 msgid "Edit rotator configuration"
 msgstr "Rediger rotorkonfiguration"
 
-#: ../src/sat-pref-sky-at-glance.c:265
+#: src/sat-pref-sky-at-glance.c:265
 msgid "<b>Time:</b>"
 msgstr "<b>Tid:</b>"
 
-#. number of hours
-#: ../src/sat-pref-sky-at-glance.c:270
+#: src/sat-pref-sky-at-glance.c:270
 msgid "Find and show passes that occur within"
 msgstr "Find og vis passager, der forekommer inden for"
 
-#: ../src/sat-pref-sky-at-glance.c:276
+#: src/sat-pref-sky-at-glance.c:276
 msgid ""
 "The passes shown on the Sky at a Glance chart\n"
 "will begin within this number of hours."
@@ -5317,130 +5119,119 @@ msgstr ""
 "Passagerne, der vises i diagrammet Himlen i overblik,\n"
 "begynder inden for dette antal timer."
 
-#: ../src/sat-pref-sky-at-glance.c:286
+#: src/sat-pref-sky-at-glance.c:286
 msgid "hours"
 msgstr "timer"
 
-#. colour 1
-#: ../src/sat-pref-sky-at-glance.c:302
+#: src/sat-pref-sky-at-glance.c:302
 msgid "Satellite 1: "
 msgstr "Satellit 1: "
 
-#: ../src/sat-pref-sky-at-glance.c:307
+#: src/sat-pref-sky-at-glance.c:307
 msgid "Select colour 1"
 msgstr "Vælg farve 1"
 
-#: ../src/sat-pref-sky-at-glance.c:309 ../src/sat-pref-sky-at-glance.c:323
-#: ../src/sat-pref-sky-at-glance.c:337 ../src/sat-pref-sky-at-glance.c:351
-#: ../src/sat-pref-sky-at-glance.c:365 ../src/sat-pref-sky-at-glance.c:379
-#: ../src/sat-pref-sky-at-glance.c:393 ../src/sat-pref-sky-at-glance.c:407
-#: ../src/sat-pref-sky-at-glance.c:421 ../src/sat-pref-sky-at-glance.c:435
+#: src/sat-pref-sky-at-glance.c:309 src/sat-pref-sky-at-glance.c:323
+#: src/sat-pref-sky-at-glance.c:337 src/sat-pref-sky-at-glance.c:351
+#: src/sat-pref-sky-at-glance.c:365 src/sat-pref-sky-at-glance.c:379
+#: src/sat-pref-sky-at-glance.c:393 src/sat-pref-sky-at-glance.c:407
+#: src/sat-pref-sky-at-glance.c:421 src/sat-pref-sky-at-glance.c:435
 msgid "Click to select a colour"
 msgstr "Klik for at vælge en farve"
 
-#. colour 2
-#: ../src/sat-pref-sky-at-glance.c:316
+#: src/sat-pref-sky-at-glance.c:316
 msgid "Satellite 2: "
 msgstr "Satellit 2: "
 
-#: ../src/sat-pref-sky-at-glance.c:321
+#: src/sat-pref-sky-at-glance.c:321
 msgid "Select colour 2"
 msgstr "Vælg farve 2"
 
-#. colour 3
-#: ../src/sat-pref-sky-at-glance.c:330
+#: src/sat-pref-sky-at-glance.c:330
 msgid "Satellite 3: "
 msgstr "Satellit 3: "
 
-#: ../src/sat-pref-sky-at-glance.c:335
+#: src/sat-pref-sky-at-glance.c:335
 msgid "Select colour 3"
 msgstr "Vælg farve 3"
 
-#. colour 4
-#: ../src/sat-pref-sky-at-glance.c:344
+#: src/sat-pref-sky-at-glance.c:344
 msgid "Satellite 4: "
 msgstr "Satellit 4: "
 
-#: ../src/sat-pref-sky-at-glance.c:349
+#: src/sat-pref-sky-at-glance.c:349
 msgid "Select colour 4"
 msgstr "Vælg farve 4"
 
-#. colour 5
-#: ../src/sat-pref-sky-at-glance.c:358
+#: src/sat-pref-sky-at-glance.c:358
 msgid "Satellite 5: "
 msgstr "Satellit 5: "
 
-#: ../src/sat-pref-sky-at-glance.c:363
+#: src/sat-pref-sky-at-glance.c:363
 msgid "Select colour 5"
 msgstr "Vælg farve 5"
 
-#. colour 6
-#: ../src/sat-pref-sky-at-glance.c:372
+#: src/sat-pref-sky-at-glance.c:372
 msgid "Satellite 6: "
 msgstr "Satellit 6: "
 
-#: ../src/sat-pref-sky-at-glance.c:377
+#: src/sat-pref-sky-at-glance.c:377
 msgid "Select colour 6"
 msgstr "Vælg farve 6"
 
-#. colour 7
-#: ../src/sat-pref-sky-at-glance.c:386
+#: src/sat-pref-sky-at-glance.c:386
 msgid "Satellite 7: "
 msgstr "Satellit 7: "
 
-#: ../src/sat-pref-sky-at-glance.c:391
+#: src/sat-pref-sky-at-glance.c:391
 msgid "Select colour 7"
 msgstr "Vælg farve 7"
 
-#. colour 8
-#: ../src/sat-pref-sky-at-glance.c:400
+#: src/sat-pref-sky-at-glance.c:400
 msgid "Satellite 8: "
 msgstr "Satellit 8: "
 
-#: ../src/sat-pref-sky-at-glance.c:405
+#: src/sat-pref-sky-at-glance.c:405
 msgid "Select colour 8"
 msgstr "Vælg farve 8"
 
-#. colour 9
-#: ../src/sat-pref-sky-at-glance.c:414
+#: src/sat-pref-sky-at-glance.c:414
 msgid "Satellite 9: "
 msgstr "Satellit 9: "
 
-#: ../src/sat-pref-sky-at-glance.c:419
+#: src/sat-pref-sky-at-glance.c:419
 msgid "Select colour 9"
 msgstr "Vælg farve 9"
 
-#. colour 10
-#: ../src/sat-pref-sky-at-glance.c:428
+#: src/sat-pref-sky-at-glance.c:428
 msgid "Satellite 10: "
 msgstr "Satellit 10: "
 
-#: ../src/sat-pref-sky-at-glance.c:433
+#: src/sat-pref-sky-at-glance.c:433
 msgid "Select colour 10"
 msgstr "Vælg farve 10"
 
-#: ../src/sat-pref-tle.c:73
+#: src/sat-pref-tle.c:73
 msgid "<b>Auto-Update:</b>"
 msgstr "<b>Automatisk opdatering:</b>"
 
-#: ../src/sat-pref-tle.c:88
+#: src/sat-pref-tle.c:88
 msgid "Check the age of TLE data:"
 msgstr "Kontrollér alderen på TLE-data:"
 
-#. radio buttons selecting action
-#: ../src/sat-pref-tle.c:98
+#: src/sat-pref-tle.c:98
 msgid "If TLEs are too old:"
 msgstr "Hvis TLE'er er for gamle:"
 
-#: ../src/sat-pref-tle.c:101
+#: src/sat-pref-tle.c:101
 msgid "Notify me"
 msgstr "Giv mig besked"
 
-#: ../src/sat-pref-tle.c:105
+#: src/sat-pref-tle.c:105
 msgid "Perform automatic update in the background"
 msgstr "Udfør automatisk opdatering i baggrunden"
 
-#: ../src/sat-pref-tle.c:179
+#: src/sat-pref-tle.c:179
 msgid ""
 "Can not delete TLE source!\n"
 "\n"
@@ -5457,31 +5248,31 @@ msgstr ""
 "Hvis du vil ændre TLE-kilden, skal du klikke to gange på rækken for at "
 "redigere den."
 
-#: ../src/sat-pref-tle.c:204
+#: src/sat-pref-tle.c:204
 msgid "Add TLE source"
 msgstr "Tilføj TLE-kilde"
 
-#: ../src/sat-pref-tle.c:206
+#: src/sat-pref-tle.c:206
 msgid "Add a new TLE source to the list"
 msgstr "Tilføj en ny TLE-kilde til listen"
 
-#: ../src/sat-pref-tle.c:209
+#: src/sat-pref-tle.c:209
 msgid "Delete TLE source"
 msgstr "Slet TLE-kilde"
 
-#: ../src/sat-pref-tle.c:210
+#: src/sat-pref-tle.c:210
 msgid "Delete the selected TLE source"
 msgstr "Slet den valgte TLE-kilde"
 
-#: ../src/sat-pref-tle.c:261
+#: src/sat-pref-tle.c:261
 msgid "<b>Update from the Internet:</b>"
 msgstr "<b>Opdater fra internettet:</b>"
 
-#: ../src/sat-pref-tle.c:271
+#: src/sat-pref-tle.c:271
 msgid "Proxy server:"
 msgstr "Proxyserver:"
 
-#: ../src/sat-pref-tle.c:280
+#: src/sat-pref-tle.c:280
 msgid ""
 "Enter URL for local proxy server. e.g.\n"
 "http://my.proxy.com"
@@ -5489,12 +5280,11 @@ msgstr ""
 "Angiv URL til den lokale proxyserver, f.eks.\n"
 "http://my.proxy.com"
 
-#. URLs
-#: ../src/sat-pref-tle.c:286
+#: src/sat-pref-tle.c:286
 msgid "TLE sources:"
 msgstr "TLE-kilder:"
 
-#: ../src/sat-pref-tle.c:296
+#: src/sat-pref-tle.c:296
 msgid ""
 "List of files with TLE data to retrieve from the Internet\n"
 "Click twice on a row to edit"
@@ -5502,11 +5292,11 @@ msgstr ""
 "Liste over filer med TLE-data, der skal hentes fra internettet\n"
 "Klik to gange på en række for at redigere"
 
-#: ../src/sat-pref-tle.c:328
+#: src/sat-pref-tle.c:328
 msgid "Add new satellites to local database"
 msgstr "Tilføj nye satellitter til den lokale database"
 
-#: ../src/sat-pref-tle.c:329
+#: src/sat-pref-tle.c:329
 msgid ""
 "Note that selecting this option may cause previously deleted satellites to "
 "be re-added to the database."
@@ -5514,82 +5304,78 @@ msgstr ""
 "Bemærk, at hvis du vælger denne indstilling, kan tidligere slettede "
 "satellitter blive tilføjet til databasen igen."
 
-#: ../src/sat-pref-tle.c:483
+#: src/sat-pref-tle.c:483
 #, c-format
 msgid "%s:%s: Error fetching entry %d in URL list"
 msgstr "%s:%s: Fejl ved hentning af post %d i URL-listen"
 
-#: ../src/sat-vis.c:41
+#: src/sat-vis.c:41
 msgid "Visible"
 msgstr "Synlig"
 
-#: ../src/sat-vis.c:42
+#: src/sat-vis.c:42
 msgid "Daylight"
 msgstr "Dagslys"
 
-#: ../src/sat-vis.c:43
+#: src/sat-vis.c:43
 msgid "Eclipsed"
 msgstr "Formørket"
 
-#: ../src/save-pass.c:104
+#: src/save-pass.c:104
 msgid "Save Pass Details"
 msgstr "Gem passagedetaljer"
 
-#. directory chooser
-#: ../src/save-pass.c:118 ../src/save-pass.c:265
+#: src/save-pass.c:118 src/save-pass.c:265
 msgid "Save in folder:"
 msgstr "Gem i mappe:"
 
-#: ../src/save-pass.c:123 ../src/save-pass.c:270
+#: src/save-pass.c:123 src/save-pass.c:270
 msgid "Select a folder"
 msgstr "Vælg en mappe"
 
-#. file name
-#: ../src/save-pass.c:140 ../src/save-pass.c:287
+#: src/save-pass.c:140 src/save-pass.c:287
 msgid "Save using file name:"
 msgstr "Gem med filnavn:"
 
-#. file contents
-#: ../src/save-pass.c:159 ../src/save-pass.c:306
+#: src/save-pass.c:159 src/save-pass.c:306
 msgid "File contents:"
 msgstr "Filindhold:"
 
-#: ../src/save-pass.c:166
+#: src/save-pass.c:166
 msgid "Info+header+data"
 msgstr "Info+overskrift+data"
 
-#: ../src/save-pass.c:168
+#: src/save-pass.c:168
 msgid "Header + data"
 msgstr "Overskrift + data"
 
-#: ../src/save-pass.c:170
+#: src/save-pass.c:170
 msgid "Data only"
 msgstr "Kun data"
 
-#. create the dialog
-#: ../src/save-pass.c:251
+#: src/save-pass.c:251
 msgid "Save Passes"
 msgstr "Gem passager"
 
-#: ../src/save-pass.c:313
+#: src/save-pass.c:313
 msgid "Complete report"
 msgstr "Fuldstændig rapport"
 
-#: ../src/save-pass.c:314
+#: src/save-pass.c:314
 msgid "Summary"
 msgstr "Oversigt"
 
-#: ../src/save-pass.c:491 ../src/save-pass.c:594
+#: src/save-pass.c:491 src/save-pass.c:594
 #, c-format
 msgid "%s: Invalid file format: %d"
 msgstr "%s: Ugyldigt filformat: %d"
 
-#: ../src/save-pass.c:612
+#: src/save-pass.c:612
 #, c-format
 msgid "%s: Could not create file %s (%s)"
 msgstr "%s: Kunne ikke oprette filen %s (%s)"
 
-#: ../src/save-pass.c:621
+#: src/save-pass.c:621
 #, c-format
 msgid ""
 "Could not create file %s\n"
@@ -5600,12 +5386,12 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../src/save-pass.c:637
+#: src/save-pass.c:637
 #, c-format
 msgid "%s: An error occurred while saving data to %s (%s)"
 msgstr "%s: Der opstod en fejl under lagring af data i %s (%s)"
 
-#: ../src/save-pass.c:646
+#: src/save-pass.c:646
 #, c-format
 msgid ""
 "An error occurred while saving data to %s\n"
@@ -5616,32 +5402,32 @@ msgstr ""
 "\n"
 "%s"
 
-#: ../src/save-pass.c:655
+#: src/save-pass.c:655
 #, c-format
 msgid "%s: Written %d characters to %s"
 msgstr "%s: Skrev %d tegn til %s"
 
-#: ../src/tle-tools.c:73
+#: src/tle-tools.c:73
 #, c-format
 msgid "%s: NULL input data!"
 msgstr "%s: NULL-inddata!"
 
-#: ../src/tle-tools.c:78
+#: src/tle-tools.c:78
 #, c-format
 msgid "%s: NULL output storage!"
 msgstr "%s: NULL-uddatalager!"
 
-#: ../src/tle-update.c:128
+#: src/tle-update.c:126
 #, c-format
 msgid "%s: A TLE update process is already running. Aborting."
 msgstr "%s: En TLE-opdatering kører allerede. Afbryder."
 
-#: ../src/tle-update.c:144 ../src/tle-update.c:222
+#: src/tle-update.c:142 src/tle-update.c:220
 #, c-format
 msgid "%s: Error opening directory %s (%s)"
 msgstr "%s: Fejl ved åbning af mappen %s (%s)"
 
-#: ../src/tle-update.c:150 ../src/tle-update.c:229
+#: src/tle-update.c:148 src/tle-update.c:227
 #, c-format
 msgid ""
 "<b>ERROR</b> opening directory %s\n"
@@ -5650,26 +5436,26 @@ msgstr ""
 "<b>FEJL</b> ved åbning af mappen %s\n"
 "%s"
 
-#: ../src/tle-update.c:171
+#: src/tle-update.c:169
 #, c-format
 msgid "Reading data from %s"
 msgstr "Læser data fra %s"
 
-#: ../src/tle-update.c:196
+#: src/tle-update.c:194
 #, c-format
 msgid "%s: No valid TLE data found in %s"
 msgstr "%s: Ingen gyldige TLE-data fundet i %s"
 
-#: ../src/tle-update.c:202
+#: src/tle-update.c:200
 #, c-format
 msgid "%s: Read %d sats from %s into memory"
 msgstr "%s: Læste %d satellitter fra %s ind i hukommelsen"
 
-#: ../src/tle-update.c:293
+#: src/tle-update.c:291
 msgid "Updating data..."
 msgstr "Opdaterer data..."
 
-#: ../src/tle-update.c:300
+#: src/tle-update.c:298
 #, c-format
 msgid ""
 "Satellites updated:\t %d\n"
@@ -5680,7 +5466,7 @@ msgstr ""
 "Satellitter sprunget over:\t %d\n"
 "Manglende satellitter:\t %d\n"
 
-#: ../src/tle-update.c:382
+#: src/tle-update.c:380
 #, c-format
 msgid ""
 "Satellites updated:\t %d\n"
@@ -5693,232 +5479,245 @@ msgstr ""
 "Manglende satellitter:\t %d\n"
 "Nye satellitter:\t\t %d"
 
-#: ../src/tle-update.c:392
+#: src/tle-update.c:390
 #, c-format
 msgid "%s: Added %d new satellites to local database"
 msgstr "%s: Tilføjede %d nye satellitter til den lokale database"
 
-#: ../src/tle-update.c:408
+#: src/tle-update.c:406
 #, c-format
 msgid "%s: TLE elements updated."
 msgstr "%s: TLE-elementer opdateret."
 
-#: ../src/tle-update.c:502
+#: src/tle-update.c:500
 #, c-format
 msgid "%s: TLE update is already running. Aborting."
 msgstr "%s: TLE-opdatering kører allerede. Afbryder."
 
-#: ../src/tle-update.c:526
+#: src/tle-update.c:524
 #, c-format
 msgid "%s: No files to fetch from network."
 msgstr "%s: Ingen filer at hente fra netværket."
 
-#: ../src/tle-update.c:532
+#: src/tle-update.c:530
 msgid "No files to fetch from network"
 msgstr "Ingen filer at hente fra netværket"
 
-#: ../src/tle-update.c:564 ../src/trsp-update.c:597
+#: src/tle-update.c:573 src/trsp-update.c:622
 #, c-format
 msgid "Fetching %s"
 msgstr "Henter %s"
 
-#: ../src/tle-update.c:582 ../src/trsp-update.c:454 ../src/trsp-update.c:623
+#: src/tle-update.c:592 src/trsp-update.c:466 src/trsp-update.c:648
 #, c-format
 msgid "%s: Error fetching %s (%x)"
 msgstr "%s: Fejl ved hentning af %s (%x)"
 
-#: ../src/tle-update.c:588 ../src/tle-update.c:609 ../src/trsp-update.c:459
-#: ../src/trsp-update.c:477 ../src/trsp-update.c:628 ../src/trsp-update.c:646
+#: src/tle-update.c:597 src/tle-update.c:636 src/trsp-update.c:471
+#: src/trsp-update.c:489 src/trsp-update.c:653 src/trsp-update.c:671
 #, c-format
 msgid "%s: Successfully fetched %s"
 msgstr "%s: Hentede %s"
 
-#: ../src/tle-update.c:603 ../src/trsp-update.c:472 ../src/trsp-update.c:641
+#: src/tle-update.c:606
+#, c-format
+msgid "%s: Failed to open '%s' preventing update"
+msgstr "%s: Kunne ikke åbne '%s', hvilket forhindrer opdatering"
+
+#: src/tle-update.c:628
+#, c-format
+msgid "%s: Error saving TLE data to %s: %s"
+msgstr "%s: Fejl under lagring af TLE-data til %s: %s"
+
+#: src/tle-update.c:644 src/trsp-update.c:484 src/trsp-update.c:666
 #, c-format
 msgid "%s: Error fetching %s (%s)"
 msgstr "%s: Fejl ved hentning af %s (%s)"
 
-#: ../src/tle-update.c:619 ../src/trsp-update.c:488 ../src/trsp-update.c:657
-#, c-format
-msgid "%s: Failed to open %s preventing update"
-msgstr "%s: Kunne ikke åbne %s, hvilket forhindrer opdatering"
-
-#: ../src/tle-update.c:651 ../src/trsp-update.c:506 ../src/trsp-update.c:690
+#: src/tle-update.c:680 src/trsp-update.c:519 src/trsp-update.c:716
 #, c-format
 msgid "%s: Fetched %d files from network; updating..."
 msgstr "%s: Hentede %d filer fra netværket; opdaterer..."
 
-#: ../src/tle-update.c:663
+#: src/tle-update.c:692
 #, c-format
 msgid "%s: Could not fetch TLE files from network. Aborting."
 msgstr "%s: Kunne ikke hente TLE-filer fra netværket. Afbryder."
 
-#: ../src/tle-update.c:683
+#: src/tle-update.c:711
 #, c-format
 msgid "%s: Error opening %s (%s)"
 msgstr "%s: Fejl ved åbning af %s (%s)"
 
-#: ../src/tle-update.c:825
+#: src/tle-update.c:860
 #, c-format
 msgid "%s:%s: There is no category in %s"
 msgstr "%s:%s: Der er ingen kategori i %s"
 
-#: ../src/tle-update.c:835
+#: src/tle-update.c:870
 #, c-format
 msgid "%s:%s: There is no category called %s"
 msgstr "%s:%s: Der er ingen kategori ved navn %s"
 
-#: ../src/tle-update.c:852
+#: src/tle-update.c:887
 #, c-format
 msgid "%s:%s: Could not reopen .cat file while reading TLE from %s"
 msgstr "%s:%s: Kunne ikke genåbne .cat-filen under læsning af TLE fra %s"
 
-#: ../src/tle-update.c:910
+#: src/tle-update.c:945
 #, c-format
 msgid "%s:%s: Something wrote linesneeded to an illegal value %d"
 msgstr "%s:%s: Noget skrev en ulovlig værdi %d til linesneeded"
 
-#: ../src/tle-update.c:937
+#: src/tle-update.c:972
 #, c-format
 msgid "%s:%s: Processing a three line TLE"
 msgstr "%s:%s: Behandler en TLE med tre linjer"
 
-#: ../src/tle-update.c:955
+#: src/tle-update.c:990
 #, c-format
 msgid "%s:%s: Processing a bare two line TLE"
 msgstr "%s:%s: Behandler en ren TLE med to linjer"
 
-#: ../src/tle-update.c:1008
+#: src/tle-update.c:1043
 #, c-format
 msgid "%s:%s: Invalid data for %d"
 msgstr "%s:%s: Ugyldige data for %d"
 
-#: ../src/tle-update.c:1059
+#: src/tle-update.c:1094
 #, c-format
 msgid "%s:%s: Two different statuses for %d (%s) at the same time."
 msgstr "%s:%s: To forskellige statusser for %d (%s) på samme tid."
 
-#: ../src/tle-update.c:1113
+#: src/tle-update.c:1148
 #, c-format
 msgid "%s:%s: Failed to open %s"
 msgstr "%s:%s: Kunne ikke åbne %s"
 
-#: ../src/tle-update.c:1180
+#: src/tle-update.c:1215
 #, c-format
 msgid "%s: No new TLE data found for %d. Satellite might be obsolete."
 msgstr "%s: Ingen nye TLE-data fundet for %d. Satellitten kan være forældet."
 
-#: ../src/tle-update.c:1192
+#: src/tle-update.c:1227
 #, c-format
 msgid "%s: Error loading %s (%s)"
 msgstr "%s: Fejl ved indlæsning af %s (%s)"
 
-#: ../src/tle-update.c:1246
+#: src/tle-update.c:1281
 #, c-format
 msgid "%s: Current TLE data for %d appears to be bad"
 msgstr "%s: Aktuelle TLE-data for %d ser ud til at være dårlige"
 
-#: ../src/tle-update.c:1271
+#: src/tle-update.c:1306
 #, c-format
 msgid "%s: Data for  %d updated for name."
 msgstr "%s: Data for  %d opdateret for navn."
 
-#: ../src/tle-update.c:1286
+#: src/tle-update.c:1321
 #, c-format
 msgid "%s: Data for  %d updated for nickname."
 msgstr "%s: Data for  %d opdateret for kaldenavn."
 
-#: ../src/tle-update.c:1303
+#: src/tle-update.c:1338
 #, c-format
 msgid "%s: Data for  %d updated for tle."
 msgstr "%s: Data for  %d opdateret for tle."
 
-#: ../src/tle-update.c:1321
+#: src/tle-update.c:1356
 #, c-format
 msgid "%s: Data for  %d updated for operational status."
 msgstr "%s: Data for  %d opdateret for driftsstatus."
 
-#: ../src/tle-update.c:1357 ../src/trsp-update.c:730
+#: src/tle-update.c:1392 src/trsp-update.c:756
 msgid "Monthly"
 msgstr "Månedligt"
 
-#: ../src/tle-update.c:1358 ../src/trsp-update.c:731
+#: src/tle-update.c:1393 src/trsp-update.c:757
 msgid "Weekly"
 msgstr "Ugentligt"
 
-#: ../src/tle-update.c:1359 ../src/trsp-update.c:732
+#: src/tle-update.c:1394 src/trsp-update.c:758
 msgid "Daily"
 msgstr "Dagligt"
 
-#: ../src/trsp-conf.c:83
+#: src/trsp-conf.c:83
 #, c-format
 msgid "%s: Could not read %s from %s:'%s'. Using default."
 msgstr "%s: Kunne ikke læse %s fra %s:'%s'. Bruger standard."
 
-#: ../src/trsp-conf.c:93
+#: src/trsp-conf.c:93
 #, c-format
 msgid "%s: Error reading %s: %s"
 msgstr "%s: Fejl under læsning af %s: %s"
 
-#: ../src/trsp-conf.c:108
+#: src/trsp-conf.c:108
 #, c-format
 msgid "%s: %s contains 0 transponders"
 msgstr "%s: %s indeholder 0 transpondere"
 
-#: ../src/trsp-conf.c:120
+#: src/trsp-conf.c:120
 #, c-format
 msgid "%s: Failed to allocate memory for trsp data"
 msgstr "%s: Kunne ikke allokere hukommelse til trsp-data"
 
-#: ../src/trsp-conf.c:234
+#: src/trsp-conf.c:234
 #, c-format
 msgid "%s: Skipping transponder at index %d (no name)"
 msgstr "%s: Springer transponder ved indeks %d over (intet navn)"
 
-#: ../src/trsp-conf.c:262
+#: src/trsp-conf.c:262
 #, c-format
 msgid "%s: Error writing transponder data to %s"
 msgstr "%s: Fejl under skrivning af transponderdata til %s"
 
-#: ../src/trsp-conf.c:268
+#: src/trsp-conf.c:268
 #, c-format
 msgid "Wrote %d transmponders to %s"
 msgstr "Skrev %d transpondere til %s"
 
-#: ../src/trsp-update.c:232
+#: src/trsp-update.c:232
 #, c-format
 msgid "MODE %d %s"
 msgstr "MODE %d %s"
 
-#: ../src/trsp-update.c:383
+#: src/trsp-update.c:383
 #, c-format
 msgid "%s: Could not open trsp file for write"
 msgstr "%s: Kunne ikke åbne trsp-filen til skrivning"
 
-#: ../src/trsp-update.c:436
+#: src/trsp-update.c:448
 #, c-format
 msgid "%s: Ready to fetch modes list from %s"
 msgstr "%s: Klar til at hente modeliste fra %s"
 
-#: ../src/trsp-update.c:444 ../src/trsp-update.c:613
+#: src/trsp-update.c:456 src/trsp-update.c:638
 #, c-format
 msgid "%s: File to open %s "
 msgstr "%s: Fil der skal åbnes %s "
 
-#: ../src/trsp-update.c:515 ../src/trsp-update.c:700
+#: src/trsp-update.c:500 src/trsp-update.c:682
+#, c-format
+msgid "%s: Failed to open %s preventing update"
+msgstr "%s: Kunne ikke åbne %s, hvilket forhindrer opdatering"
+
+#: src/trsp-update.c:528 src/trsp-update.c:726
 #, c-format
 msgid "%s: Could not fetch frequency files from network"
 msgstr "%s: Kunne ikke hente frekvensfiler fra netværket"
 
-#: ../src/trsp-update.c:559
+#: src/trsp-update.c:573
 #, c-format
 msgid "%s: A frequency update process is already running"
 msgstr "%s: En frekvensopdatering kører allerede"
 
-#: ../src/trsp-update.c:589
+#: src/trsp-update.c:614
 #, c-format
 msgid "%s: Ready to fetch transponder list from %s"
 msgstr "%s: Klar til at hente transponderliste fra %s"
+
+#~ msgid "Double click on a satellite to move it to the other box."
+#~ msgstr "Dobbeltklik på en satellit for at flytte den til den anden boks."
 
 #~ msgid "Copyright (C) 2001-2019 Alexandru Csete OZ9AEC and contributors"
 #~ msgstr "Copyright (C) 2001-2019 Alexandru Csete OZ9AEC og bidragydere"
