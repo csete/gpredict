@@ -70,9 +70,9 @@ AC_SEARCH_LIBS([htons],[ws2_32])
 
 # Windows builds: link the GUI subsystem (no console window on
 # double-click) and embed the app icon + version info from
-# win32/gpredict.rc, mirroring what win32/Makefile does. Note that
-# autotools running inside MSYS2 reports the host as *-*-msys, so
-# *mingw* alone would miss the native build.
+# packaging/win32/gpredict.rc, mirroring what packaging/win32/Makefile
+# does. Note that autotools running inside MSYS2 reports the host as
+# *-*-msys, so *mingw* alone would miss the native build.
 case "$host" in
     *mingw*|*msys*|*cygwin*)
         gp_cv_windows=yes

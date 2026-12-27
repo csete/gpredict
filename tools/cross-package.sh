@@ -9,7 +9,7 @@
 #             tree lives at /ucrt64)
 #   OUTDIR    staging directory that is created and filled
 #
-# Mirrors the layout that src/compat.c and win32/Makefile expect:
+# Mirrors the layout that src/compat.c and packaging/win32/Makefile expect:
 # exe + DLLs at the root, share/gpredict/{data,pixmaps}, Adwaita icons,
 # gdk-pixbuf loaders.
 

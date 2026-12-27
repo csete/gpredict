@@ -19,7 +19,7 @@
 # deprecated and no longer provide GTK 3.
 #
 # Linux or other hosts require a path that is dependent upon the installation.
-# MINGW_ROOT=../../msys64/ucrt64
+# MINGW_ROOT=../../../msys64/ucrt64
 # The compiler must then target the UCRT as well.
 #
 MINGW_ROOT=/ucrt64
