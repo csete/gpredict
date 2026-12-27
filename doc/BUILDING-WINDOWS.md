@@ -13,11 +13,9 @@ There are two maintained ways to build the Windows 64-bit `gpredict.exe`
    not run it: a Linux runner cross-compiling to Windows removes the
    need for a Windows build server, so there is no Windows CI job.
 
-Both flows are verified with Gpredict 2.7 (`master`): the native build
-with MSYS2 UCRT `mingw-w64-x86_64-gcc` 15.2 / `mingw-w64-x86_64-gtk3`
-3.24.51, and the Linux cross-build on Ubuntu 24.04 with
-`gcc-mingw-w64` 13 — the resulting exe and its standalone tree start
-the GUI and load maps on a stock Windows install.
+Both flows use the MSYS2 **UCRT64** environment. The older MINGW64
+(MSVCRT) environment is
+[deprecated](https://www.msys2.org/news/) and no longer provides GTK 3.
 
 The older recipe in `win32/README` (cross-build against the
 gtk+-bundle 3.10 zip from win32builder.gnome.org) still exists via
@@ -28,8 +26,8 @@ maintained paths.
 ## 1. Prerequisites
 
 1. Install [MSYS2](https://www.msys2.org/) (default location `C:\msys64`).
-2. Open an **MSYS2 MinGW x64** shell (Start menu shortcut, or
-   `C:\msys64\msys2_shell.cmd -mingw64`) and install the toolchain and
+2. Open an **MSYS2 UCRT64** shell (Start menu shortcut, or
+   `C:\msys64\msys2_shell.cmd -ucrt64`) and install the toolchain and
    dependencies:
 
    ```sh
@@ -38,13 +36,13 @@ maintained paths.
      base-devel \
      git \
      gettext-devel \
-     mingw-w64-x86_64-toolchain \
-     mingw-w64-x86_64-pkgconf \
-     mingw-w64-x86_64-glib2 \
-     mingw-w64-x86_64-gtk3 \
-     mingw-w64-x86_64-libcurl \
-     mingw-w64-x86_64-gettext-runtime \
-     mingw-w64-x86_64-gpsd      # optional: GPS support via libgps
+     mingw-w64-ucrt-x86_64-toolchain \
+     mingw-w64-ucrt-x86_64-pkgconf \
+     mingw-w64-ucrt-x86_64-glib2 \
+     mingw-w64-ucrt-x86_64-gtk3 \
+     mingw-w64-ucrt-x86_64-curl \
+     mingw-w64-ucrt-x86_64-gettext-runtime \
+     mingw-w64-ucrt-x86_64-gpsd      # optional: GPS support via libgps
    ```
 
    Notes:
@@ -53,7 +51,7 @@ maintained paths.
      `autopoint`.
    - `zip` (MSYS package) is only needed by `win32/Makefile`'s `dist`
      target; any zip tool works as a stand-in (e.g. `tar -a -cf`).
-   - The MinGW packages (prefixed `mingw-w64-x86_64-`) provide the
+   - The MinGW packages (prefixed `mingw-w64-ucrt-x86_64-`) provide the
      *target* libraries the binary links against. Never link against
      MSYS (`/usr/bin`) DLLs — the resulting exe would require the MSYS
      runtime and would not be portable.
@@ -62,7 +60,7 @@ maintained paths.
 
 ```sh
 cd gpredict
-./autogen.sh --prefix=/mingw64
+./autogen.sh --prefix=/ucrt64
 make -j4
 ```
 
@@ -76,8 +74,8 @@ how the Win32 build locates its data files
 (`g_win32_get_package_installation_directory_of_module`):
 
 ```sh
-make install              # installs under C:\msys64\mingw64
-gpredict.exe              # from an MSYS2 MinGW x64 shell
+make install              # installs under C:\msys64\ucrt64
+gpredict.exe              # from an MSYS2 UCRT64 shell
 ```
 
 The first run creates `satdata/`, `modules/`, `hwconf/`, `trsp/` under
@@ -90,7 +88,7 @@ libtool exec-wrapper stub that may fail silently (exits instantly with
 code 0 and no output) when run outside an environment matching the
 stub's assumptions. If running `src/gpredict.exe` "does nothing", run
 `src/.libs/gpredict.exe` instead — or just `make install` and use
-`/mingw64/bin/gpredict.exe`.
+`/ucrt64/bin/gpredict.exe`.
 
 ## 4. Known Windows quirks handled by the build
 
@@ -115,28 +113,28 @@ lookup in `compat.c` reads `share/gpredict/pixmaps`; see section 7.
 ## 5. Cross-building on Linux (MSYS2 sysroot)
 
 Gpredict can be cross-compiled for Windows from any Linux box using the
-system MinGW-w64 toolchain plus a Windows dependency sysroot assembled
+system MinGW-w64 UCRT toolchain plus a Windows dependency sysroot assembled
 on the fly from MSYS2 repository packages (they are plain `.pkg.tar.zst`
 archives, no MSYS2 runtime involved):
 
 ```sh
-sudo apt-get install mingw-w64 autoconf automake libtool \
+sudo apt-get install gcc-mingw-w64-ucrt64 autoconf automake libtool \
     autopoint gettext pkg-config python3 zstd zip
 
 python3 tools/msys2-sysroot.py ../sysroot     # gtk3 + libcurl + gettext deps
 ./autogen.sh
-./configure --host=x86_64-w64-mingw32 --prefix=/mingw64 \
-    PKG_CONFIG_LIBDIR=../sysroot/mingw64/lib/pkgconfig
+./configure --host=x86_64-w64-mingw32ucrt --prefix=/ucrt64 \
+    PKG_CONFIG_LIBDIR=../sysroot/ucrt64/lib/pkgconfig
 make -j$(nproc)
 
-sh tools/cross-package.sh . ../sysroot stage/gpredict-x86_64-w64-mingw32
-(cd stage && zip -qr ../gpredict-win64.zip gpredict-x86_64-w64-mingw32)
+sh tools/cross-package.sh . ../sysroot stage/gpredict-x86_64-w64-mingw32ucrt
+(cd stage && zip -qr ../gpredict-win64.zip gpredict-x86_64-w64-mingw32ucrt)
 ```
 
 `tools/msys2-sysroot.py` resolves the transitive dependency set from the
-repo's pacman DB and rewrites the `/mingw64` prefixes in the `.pc` files;
+repo's pacman DB and rewrites the `/ucrt64` prefixes in the `.pc` files;
 `tools/cross-package.sh` collects the exe, the DLL closure (via
-`x86_64-w64-mingw32-objdump`, walking from the exe *and* from the
+`x86_64-w64-mingw32ucrt-objdump`, walking from the exe *and* from the
 staged gdk-pixbuf loader DLLs so the SVG/librsvg chain ships),
 pixmaps/data in the `compat.c` layout, gdk-pixbuf loaders *and their
 `loaders.cache`* (the cache is what gdk-pixbuf opens; loaders without
@@ -151,12 +149,13 @@ as script arguments in CI for reproducibility. This is what the
 `windows-cross` job in `.github/workflows/ci.yml` does; the workflow
 uploads the zip as the `gpredict-windows-x86_64-cross` build artifact.
 
-Debian/Ubuntu mingw-w64 builds link the exe against `msvcrt` while the
-sysroot libraries are UCRT-built; this works because UCRT keeps the CRT
-`FILE` ABI, and stdio across that boundary (a handle opened by glib's
-`g_fopen` and closed by application code) was probed. If a real CRT
-clash ever surfaces, swap the distro gcc for a UCRT-native toolchain
-(e.g. llvm-mingw) — the sysroot and packaging flow stay the same.
+The compiler must target the UCRT, like the sysroot libraries do. The
+plain `x86_64-w64-mingw32-gcc` from Debian/Ubuntu targets the older
+`msvcrt.dll`; mixing the two puts two C runtimes in one process, and
+e.g. a `FILE *` opened by GLib's `g_fopen()` must not be passed to the
+other runtime's `fclose()`. `gcc-mingw-w64-ucrt64` is available in
+Debian 13 and Ubuntu 26.10, but not in Ubuntu 24.04 or 26.04; there, use
+a `debian:trixie` container as CI does.
 
 The alternative historical path, `win32/Makefile` pointed at an existing
 MSYS2 (`MINGW_ROOT=/mingw64` or `../../msys64/mingw64`), also works
@@ -184,11 +183,11 @@ layout, icons, locales, and gtk schemas — deliberately *without* a
 location at runtime:
 
 ```sh
-sh tools/cross-package.sh . / stage/gpredict-x86_64-w64-mingw32
+sh tools/cross-package.sh . / stage/gpredict-x86_64-w64-mingw32ucrt
 ```
 
 The second argument is `/`: inside an MSYS2 shell the dependency tree
-already lives at `/mingw64`. (On Linux, pass the sysroot produced by
+already lives at `/ucrt64`. (On Linux, pass the sysroot produced by
 `tools/msys2-sysroot.py` instead — section 5.)
 
 Then zip the stage directory — install `zip` (`pacman -S zip`) or use
@@ -197,7 +196,7 @@ PowerShell:
 ```sh
 PSDIR=$(cygpath -w "$PWD/stage")
 powershell.exe -NoProfile -Command \
-  "Compress-Archive -Path '$PSDIR\\gpredict-x86_64-w64-mingw32' -DestinationPath '$(cygpath -w "$PWD")\\gpredict-x86_64-w64-mingw32.zip'"
+  "Compress-Archive -Path '$PSDIR\\gpredict-x86_64-w64-mingw32ucrt' -DestinationPath '$(cygpath -w "$PWD")\\gpredict-x86_64-w64-mingw32ucrt.zip'"
 ```
 
 The result (~30 MB, GUI-subsystem exe with embedded icon) runs from
@@ -211,11 +210,11 @@ pixmaps tree under `share/gpredict/pixmaps`. When staging from the
 autotools install manually, place it accordingly, e.g.:
 
 ```sh
-cp -rp /mingw64/share/pixmaps/gpredict /mingw64/share/gpredict/pixmaps
+cp -rp /ucrt64/share/pixmaps/gpredict /ucrt64/share/gpredict/pixmaps
 ```
 
 Then ship `bin/gpredict.exe` together with the required MinGW DLLs
-(`ldd /mingw64/bin/gpredict.exe` lists them) plus `share/gpredict`
+(`ldd /ucrt64/bin/gpredict.exe` lists them) plus `share/gpredict`
 (data, pixmaps, TLE templates), `share/icons/Adwaita`, `share/locale`,
 the gdk-pixbuf loaders under `lib/gdk-pixbuf-2.0` (with a regenerated
 `loaders.cache`) and `gspawn-win*-helper.exe` next to the exe for

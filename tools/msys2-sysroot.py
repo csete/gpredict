@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Build a Windows cross-compile sysroot from MSYS2 repo packages.
 
-Downloads the pacman sync DB of the MSYS2 mingw x86_64 repository,
+Downloads the pacman sync DB of the MSYS2 UCRT64 repository,
 resolves the transitive dependencies of the requested packages and
 extracts them into a self-contained tree:
 
-    <dest>/mingw64/{bin,include,lib,share}
+    <dest>/ucrt64/{bin,include,lib,share}
 
-The prefix baked into every .pc file is rewritten from /mingw64 to the
+The prefix baked into every .pc file is rewritten from /ucrt64 to the
 absolute destination path, so a plain pkg-config on any Linux host can
-cross-build against the tree with the system mingw-w64 toolchain:
+cross-build against the tree with a UCRT-targeting mingw-w64 toolchain
+(gcc-mingw-w64-ucrt64 on Debian 13+ / Ubuntu 26.10+):
 
-    ./configure --host=x86_64-w64-mingw32 \
-        PKG_CONFIG_LIBDIR=<dest>/mingw64/lib/pkgconfig
+    ./configure --host=x86_64-w64-mingw32ucrt \
+        PKG_CONFIG_LIBDIR=<dest>/ucrt64/lib/pkgconfig
 
 Usage:
     msys2-sysroot.py DEST [PKG ...]
@@ -29,11 +30,15 @@ import sys
 import tarfile
 import urllib.request
 
-REPO = "https://repo.msys2.org/mingw/x86_64"
+# MSYS2 environment to take packages from. The MSVCRT-based MINGW64
+# environment is deprecated and its packages are being removed (gtk3 is
+# gone as of December 2026), see https://www.msys2.org/news/.
+MSYSTEM = "ucrt64"
+REPO = f"https://repo.msys2.org/mingw/{MSYSTEM}"
 DEFAULT_PKGS = [
-    "mingw-w64-x86_64-gtk3",
-    "mingw-w64-x86_64-curl",
-    "mingw-w64-x86_64-gettext-runtime",
+    "mingw-w64-ucrt-x86_64-gtk3",
+    "mingw-w64-ucrt-x86_64-curl",
+    "mingw-w64-ucrt-x86_64-gettext-runtime",
 ]
 
 
@@ -138,7 +143,7 @@ def main():
     dest = os.path.abspath(sys.argv[1])
     roots = sys.argv[2:] or DEFAULT_PKGS
 
-    entries, index = parse_db(fetch(f"{REPO}/mingw64.db"))
+    entries, index = parse_db(fetch(f"{REPO}/{MSYSTEM}.db"))
     selected = resolve(entries, index, roots)
     print(f"{len(selected)} packages -> {dest}")
 
@@ -149,7 +154,7 @@ def main():
         subprocess.run(["tar", "--zstd", "-xf", "-", "-C", dest],
                        input=data, check=True)
 
-    sysroot = os.path.join(dest, "mingw64")
+    sysroot = os.path.join(dest, MSYSTEM)
     pcdir = os.path.join(sysroot, "lib", "pkgconfig")
     if os.path.isdir(pcdir):
         for pc in sorted(os.listdir(pcdir)):
@@ -158,7 +163,7 @@ def main():
             path = os.path.join(pcdir, pc)
             with open(path) as f:
                 text = f.read()
-            new = re.sub(r"(?<!\w)/mingw64", sysroot, text)
+            new = re.sub(rf"(?<!\w)/{MSYSTEM}\b", sysroot, text)
             if new != text:
                 with open(path, "w") as f:
                     f.write(new)

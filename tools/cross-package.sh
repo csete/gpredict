@@ -4,9 +4,9 @@
 #   cross-package.sh BUILDDIR SYSROOT OUTDIR
 #
 #   BUILDDIR  autotools build tree (top level of gpredict)
-#   SYSROOT   tree produced by tools/msys2-sysroot.py (contains mingw64/);
-#             when running inside MSYS2 itself, pass `/` (there the mingw64
-#             tree lives at /mingw64)
+#   SYSROOT   tree produced by tools/msys2-sysroot.py (contains ucrt64/);
+#             when running inside MSYS2 itself, pass `/` (there the ucrt64
+#             tree lives at /ucrt64)
 #   OUTDIR    staging directory that is created and filled
 #
 # Mirrors the layout that src/compat.c and win32/Makefile expect:
@@ -16,7 +16,7 @@
 set -e
 
 BUILDDIR=$(CDPATH= cd -- "$1" && pwd)
-SYSROOT=$(CDPATH= cd -- "${2%/}/mingw64" && pwd)
+SYSROOT=$(CDPATH= cd -- "${2%/}/ucrt64" && pwd)
 if command -v realpath >/dev/null 2>&1; then
     OUT=$(realpath -m -- "$3")
 else
@@ -25,7 +25,7 @@ else
 fi
 
 if [ -z "${OBJDUMP:-}" ]; then
-    for cand in x86_64-w64-mingw32-objdump objdump; do
+    for cand in x86_64-w64-mingw32ucrt-objdump objdump; do
         if command -v "$cand" >/dev/null 2>&1; then OBJDUMP=$cand; break; fi
     done
 fi
