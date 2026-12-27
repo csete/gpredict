@@ -35,6 +35,7 @@
 #  include <build-config.h>
 #endif
 #include "orbit-tools.h"
+#include "predict-tools.h"
 
 
 
@@ -57,22 +58,42 @@ get_orbit_type (sat_t *sat)
 }
 
 
-/** \brief Determinte whether satellite is in geostationary orbit.
+/** \brief Determine whether satellite is in geosynchronous orbit.
  *  \author John A. Magliacane, KD2BD
  *  \param sat Pointer to satellite data.
- *  \return TRUE if the satellite appears to be in geostationary orbit,
+ *  \return TRUE if the satellite appears to be in geosynchronous orbit,
  *          FALSE otherwise.
  *
- * A satellite is in geostationary orbit if
+ * A satellite is in geosynchronous orbit if
  *
  *     fabs (sat.meanmotion - 1.0027) < 0.0002
  *
  * Note: Apparently, the mean motion can deviate much more from 1.0027 than 0.0002
  */
+static gboolean
+geosynchronous (sat_t *sat)
+{
+     if (fabs (sat->meanmo - 1.0027) < 0.0002)
+          return TRUE;
+     else
+          return FALSE;
+}
+
+
+/** \brief Determine whether satellite is in geostationary orbit.
+ *  \param sat Pointer to satellite data.
+ *  \return TRUE if the satellite appears to be in geostationary orbit,
+ *          FALSE otherwise.
+ *
+ * The inclination of a geostationary satellite that is no longer kept in
+ * place can grow to about 15 degrees. Satellites with more than that, e.g.
+ * BeiDou IGSO and QZSS, are in an inclined geosynchronous orbit.
+ */
 gboolean
 geostationary  (sat_t *sat)
 {
-     if (fabs (sat->meanmo - 1.0027) < 0.0002)
+     /* xincl is already in RAD by select_ephemeris */
+     if (geosynchronous (sat) && (sat->tle.xincl < 25.0 * de2ra))
           return TRUE;
      else
           return FALSE;
@@ -123,6 +144,37 @@ decayed        (sat_t *sat)
 }
 
 
+/** \brief Determine whether a geosynchronous satellite rises and sets.
+ *  \param sat Pointer to satellite data.
+ *  \param qth Pointer to the QTH data.
+ *  \return TRUE if the satellite crosses the horizon, FALSE if it is always
+ *          in range or always out of range.
+ *
+ * A geosynchronous satellite follows almost the same path in the sky every
+ * day, so it is enough to look at one day in steps of 30 minutes. A path that
+ * only touches the horizon does not count, because the search for the next
+ * AOS or LOS could go on forever if the satellite misses it the next day.
+ */
+static gboolean
+crosses_horizon (sat_t *sat, qth_t *qth)
+{
+     sat_t    tmp = *sat;
+     gboolean above = FALSE;
+     gboolean below = FALSE;
+     guint    i;
+
+     for (i = 0; (i < 48) && !(above && below); i++) {
+          predict_calc (&tmp, qth, sat->jul_utc + i / 48.0);
+          if (tmp.el > 0.5)
+               above = TRUE;
+          else if (tmp.el < -0.5)
+               below = TRUE;
+     }
+
+     return (above && below);
+}
+
+
 /** \brief Determine whether satellite ever reaches AOS.
  *  \author John A. Magliacane, KD2BD
  *  \author Alexandru Csete, OZ9AEC
@@ -136,15 +188,10 @@ has_aos        (sat_t *sat, qth_t *qth)
      double lin, sma, apogee;
      gboolean retcode = FALSE;
 
-     /* FIXME */
-     /*the first condition takes care of geostationary satellites and 
-       decayed satellites.  The second deals with LEOS from the original 
-       predict code.  However, nothing correctly handles geos with poor 
-       station keeping that are tracing a figure 8.
-     */
-
-     if ((sat->otype == ORBIT_TYPE_GEO) || (decayed(sat))) {
+     if (decayed(sat)) {
          retcode = FALSE;
+     } else if (geosynchronous(sat)) {
+         retcode = crosses_horizon(sat, qth);
      } else {
 
          if (sat->meanmo == 0.0) {

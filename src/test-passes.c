@@ -165,12 +165,66 @@ static int test_max_elevation(void)
     return ret;
 }
 
+static int test_inclined_geosynchronous(void)
+{
+    /* This satellite rises over Belgrade at 21:12 UTC on 2026-12-28 and sets
+       at 05:38 on the next day. It never sets in Singapore. */
+    char            tle_str[3][80] = {
+        "BEIDOU-3 IGSO-2 (C07)",
+        "1 44337U 19035A   26360.87074808 -.00000100  00000+0  00000+0 0  9998",
+        "2 44337  55.2666 157.1624 0042010 211.1508 157.1250  1.00287649 27607"
+    };
+    const gdouble   start = 2461403.0;  /* 2026-12-28 12:00 UTC */
+    const gdouble   rise = 2461403.3834;
+    const gdouble   set = 2461403.7352;
+    sat_t           sat;
+    qth_t           qth;
+    pass_t         *pass;
+    int             ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 44.80;
+    qth.lon = 20.46;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    if (geostationary(&sat))
+    {
+        printf("Satellite with 55 degrees inclination is geostationary\n");
+        ret = 1;
+    }
+
+    pass = get_pass(&sat, &qth, start, 3.0);
+    if (pass == NULL || fabs(pass->aos - rise) > 0.001 ||
+        fabs(pass->los - set) > 0.001)
+    {
+        printf("Pass from %.4f to %.4f (expected %.4f to %.4f)\n",
+               pass ? pass->aos : 0.0, pass ? pass->los : 0.0, rise, set);
+        ret = 1;
+    }
+    if (pass != NULL)
+        free_pass(pass);
+
+    qth.lat = 1.35;
+    qth.lon = 103.80;
+    predict_calc(&sat, &qth, start);
+    if (has_aos(&sat, &qth))
+    {
+        printf("Satellite that is always in range has AOS\n");
+        ret = 1;
+    }
+
+    return ret;
+}
+
 int main(void)
 {
     int             ret = 0;
 
     ret |= test_near_miss();
     ret |= test_max_elevation();
+    ret |= test_inclined_geosynchronous();
 
     return ret;
 }
