@@ -17,9 +17,9 @@ Both flows use the MSYS2 **UCRT64** environment. The older MINGW64
 (MSVCRT) environment is
 [deprecated](https://www.msys2.org/news/) and no longer provides GTK 3.
 
-The older recipe in `win32/README` (cross-build against the
+The older recipe in `packaging/win32/README` (cross-build against the
 gtk+-bundle 3.10 zip from win32builder.gnome.org) still exists via
-`win32/Makefile`, but it targets 2013-era GTK bundles. The two autotools
+`packaging/win32/Makefile`, but it targets 2013-era GTK bundles. The two autotools
 builds — native (sections 1-3) and Linux cross (section 5) — are the
 maintained paths.
 
@@ -49,7 +49,7 @@ maintained paths.
    - `base-devel` provides the MSYS-side autotools
      (autoconf/automake/libtool/gettext); `gettext-devel` adds
      `autopoint`.
-   - `zip` (MSYS package) is only needed by `win32/Makefile`'s `dist`
+   - `zip` (MSYS package) is only needed by `packaging/win32/Makefile`'s `dist`
      target; any zip tool works as a stand-in (e.g. `tar -a -cf`).
    - The MinGW packages (prefixed `mingw-w64-ucrt-x86_64-`) provide the
      *target* libraries the binary links against. Never link against
@@ -98,11 +98,11 @@ looks the way it does:
 | Issue | Fix |
 |---|---|
 | `#ifdef WIN32` guards never trigger under `-std=c11`: GCC for MinGW only predefines `WIN32` in GNU dialects, never in strict ISO mode | Socket/OS guards changed to `_WIN32` (always predefined by the compiler) in `main.c`, `gtk-rig-ctrl.c`, `gtk-rot-ctrl.c`, `sat-info.c`, `sgpsdp/sgp_time.c` |
-| MinGW's `curl/curl.h` itself defines `WIN32` after inclusion, silently switching later `#ifdef WIN32` blocks to the `win32_fetch` backend even when libcurl is linked | TLE/TRSP download code now selects its backend with the build-system macro `HAVE_WIN32_FETCH` (`tle-update.c`, `trsp-update.c`); `win32/Makefile` passes `-DHAVE_WIN32_FETCH` |
+| MinGW's `curl/curl.h` itself defines `WIN32` after inclusion, silently switching later `#ifdef WIN32` blocks to the `win32_fetch` backend even when libcurl is linked | TLE/TRSP download code now selects its backend with the build-system macro `HAVE_WIN32_FETCH` (`tle-update.c`, `trsp-update.c`); `packaging/win32/Makefile` passes `-DHAVE_WIN32_FETCH` |
 | `strcasestr()` is a glibc extension, absent from the Windows CRT | Call sites in `gtk-rig-ctrl.c`/`gtk-rot-ctrl.c` use the existing portable `gpredict_strcasestr()` helper |
 | `timegm()` is not declared on Windows unless included as `_mkgmtime` | `sat-info.c` `#define timegm _mkgmtime` guard now triggers on `_WIN32` |
 | Winsock2 functions need `ws2_32` on Windows but not on Unix | `configure.ac` uses `AC_SEARCH_LIBS([htons],[ws2_32])` |
-| Double-clicking `gpredict.exe` popped up a console window and showed no file icon | On a MinGW host the autotools build links with `-mwindows` and compiles the pre-existing `win32/gpredict.rc` (icon + version info) with `windres` into the exe (`src/Makefile.am`) |
+| Double-clicking `gpredict.exe` popped up a console window and showed no file icon | On a MinGW host the autotools build links with `-mwindows` and compiles the pre-existing `packaging/win32/gpredict.rc` (icon + version info) with `windres` into the exe (`src/Makefile.am`) |
 
 `gmtime_r()` (`sgpsdp/sgp_time.c`) is shimmed on Windows via the same
 `_WIN32` guard; the UCRT also provides it, so the shim is harmless.
@@ -157,17 +157,17 @@ other runtime's `fclose()`. `gcc-mingw-w64-ucrt64` is available in
 Debian 13 and Ubuntu 26.10, but not in Ubuntu 24.04 or 26.04; there, use
 a `debian:trixie` container as CI does.
 
-The alternative historical path, `win32/Makefile` pointed at an existing
-MSYS2 (`MINGW_ROOT=/ucrt64` or `../../msys64/ucrt64`), also works
+The alternative historical path, `packaging/win32/Makefile` pointed at an existing
+MSYS2 (`MINGW_ROOT=/ucrt64` or `../../../msys64/ucrt64`), also works
 inside an MSYS2 shell and additionally exercises the WinHTTP-based
 `win32_fetch` downloader instead of libcurl.
 
-## 6. Optional: cross-build variant (win32/Makefile, Windows host)
+## 6. Optional: cross-build variant (packaging/win32/Makefile, Windows host)
 
-`win32/Makefile` remains for the historical cross/packaging build
-(`make` / `make dist` from inside `win32/`, pointed at a GTK bundle or
+`packaging/win32/Makefile` remains for the historical cross/packaging build
+(`make` / `make dist` from inside `packaging/win32/`, pointed at a GTK bundle or
 at `MINGW_ROOT=/ucrt64`, the default, in an MSYS2 UCRT64 shell;
-`make dist` yields the standalone `gpredict-<version>.zip`). It compiles the extra `win32/win32-fetch.c`
+`make dist` yields the standalone `gpredict-<version>.zip`). It compiles the extra `packaging/win32/win32-fetch.c`
 (WinHTTP-based downloader) and defines `HAVE_WIN32_FETCH` so the
 TLE/TRSP fetchers use it instead of libcurl.
 
@@ -204,7 +204,7 @@ needed.
 
 Background — what must end up where: the autotools install follows
 the Linux FHS layout (`share/pixmaps/gpredict/maps`), but the Win32
-code in `compat.c` (and the `win32/Makefile` packaging) expects the
+code in `compat.c` (and the `packaging/win32/Makefile` packaging) expects the
 pixmaps tree under `share/gpredict/pixmaps`. When staging from the
 autotools install manually, place it accordingly, e.g.:
 
@@ -217,5 +217,5 @@ Then ship `bin/gpredict.exe` together with the required MinGW DLLs
 (data, pixmaps, TLE templates), `share/icons/Adwaita`, `share/locale`,
 the gdk-pixbuf loaders under `lib/gdk-pixbuf-2.0` (with a regenerated
 `loaders.cache`) and `gspawn-win*-helper.exe` next to the exe for
-hyperlinks. `win32/Makefile`'s `dist` target automates exactly this
+hyperlinks. `packaging/win32/Makefile`'s `dist` target automates exactly this
 collection; mirror it if you script your own packaging.

@@ -9,7 +9,7 @@ VERSION_SHORT = $(GITMAJ).$(GITMIN).$(GITBLD)
 VERSION_LONG = $(GITMAJ).$(GITMIN).0.$(GITBLD)
 
 # directories
-topsrc = ..
+topsrc = ../..
 gpreddir = $(topsrc)/src
 sgpsdpdir = $(gpreddir)/sgpsdp
 nxjsondir = $(gpreddir)/nxjson
@@ -29,7 +29,7 @@ LIBS = -lm
 
 # flags/defines
 GTK_CFLAGS := $(shell pkg-config --define-prefix --cflags gtk+-3.0)
-CFLAGS = -DVERSION_SHORT=$(VERSION_SHORT) -DHAVE_CONFIG_H -DPACKAGE_LOCALE_DIR=\"/\" -I. -I.. -I$(gpreddir)
+CFLAGS = -DVERSION_SHORT=$(VERSION_SHORT) -DHAVE_CONFIG_H -DPACKAGE_LOCALE_DIR=\"/\" -I. -I$(topsrc) -I$(gpreddir)
 
 # source paths
 vpath %.c $(sgpsdpdir)
@@ -38,7 +38,7 @@ vpath %.h $(gpreddir)
 vpath %.h $(sgpsdpdir)
 vpath %.c $(nxjsondir)
 vpath %.h $(nxjsondir)
-vpath %.rc $(topsrc)/win32
+vpath %.rc .
 vpath %.c .
 
 #### End of system configuration section. ####
@@ -162,12 +162,12 @@ dist: gpredict-$(VERSION_SHORT).zip
 
 gpredict-$(VERSION_SHORT).zip: all
 	mkdir -p gpredict/doc
-	cp -p ../AUTHORS ../COPYING ../NEWS ../README gpredict/doc
+	cp -p $(topsrc)/AUTHORS $(topsrc)/COPYING $(topsrc)/NEWS $(topsrc)/README gpredict/doc
 	mkdir -p gpredict/share/gpredict
 	cp -p libsgpsdp.dll gpredict.exe gpredict-con.exe $(BINDEPS) gpredict
-	cp -rp ../data gpredict/share/gpredict
-	cp -rp ../pixmaps gpredict/share/gpredict
-	cp -rp ../po gpredict/share/gpredict
+	cp -rp $(topsrc)/data gpredict/share/gpredict
+	cp -rp $(topsrc)/pixmaps gpredict/share/gpredict
+	cp -rp $(topsrc)/po gpredict/share/gpredict
 	mkdir -p gpredict/$(LOADERS)
 	cp -p loaders.cache gpredict/$(LOADERS)
 	cp -rp $(GTKETC) gpredict
