@@ -13,18 +13,16 @@
 # for 32 and 64 bit cross-compiles.  Note that if you have expicitly changed
 # the PATH environment variable, you may need to make additional changes.
 #
-# Windows hosts will require a configuration like this for 32 bit compiles:
-# MINGW_ROOT=/mingw32
-# or this, for 64 bit compiles:
-# MINGW_ROOT=/mingw64
+# Windows hosts (MSYS2 UCRT64 shell) will require a configuration like this:
+# MINGW_ROOT=/ucrt64
+# The older MSVCRT-based MSYS2 environments (/mingw32 and /mingw64) are
+# deprecated and no longer provide GTK 3.
 #
 # Linux or other hosts require a path that is dependent upon the installation.
-# For 32 bit:
-# MINGW_ROOT=../../msys64/mingw32
-# For 64 bit:
-# MINGW_ROOT=../../msys64/mingw64
+# MINGW_ROOT=../../msys64/ucrt64
+# The compiler must then target the UCRT as well.
 #
-MINGW_ROOT=/mingw64
+MINGW_ROOT=/ucrt64
 
 PKG_CONFIG_PATH = "$(abspath $(MINGW_ROOT)/lib/pkgconfig)"
 

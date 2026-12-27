@@ -179,7 +179,7 @@ gpredict-$(VERSION_SHORT).zip: all
 	cp -rp $(ADWAITA)/icon-theme.cache gpredict/share/icons/Adwaita/
 	
 	# gtk runtime
-	for dll in $(shell ldd ./gpredict.exe | grep /mingw64 | awk '{print $$3}'); do \
+	for dll in $(shell ldd ./gpredict.exe | grep "/$(notdir $(MINGW_ROOT))/" | awk '{print $$3}'); do \
 		cp -p "$$dll" gpredict/; \
 	done
 	

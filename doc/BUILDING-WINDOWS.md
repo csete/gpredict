@@ -158,7 +158,7 @@ Debian 13 and Ubuntu 26.10, but not in Ubuntu 24.04 or 26.04; there, use
 a `debian:trixie` container as CI does.
 
 The alternative historical path, `win32/Makefile` pointed at an existing
-MSYS2 (`MINGW_ROOT=/mingw64` or `../../msys64/mingw64`), also works
+MSYS2 (`MINGW_ROOT=/ucrt64` or `../../msys64/ucrt64`), also works
 inside an MSYS2 shell and additionally exercises the WinHTTP-based
 `win32_fetch` downloader instead of libcurl.
 
@@ -166,9 +166,8 @@ inside an MSYS2 shell and additionally exercises the WinHTTP-based
 
 `win32/Makefile` remains for the historical cross/packaging build
 (`make` / `make dist` from inside `win32/`, pointed at a GTK bundle or
-at `MINGW_ROOT=/mingw64` in an MSYS2 shell — the latter works as-is
-against current MSYS2 packages and `make dist` yields the standalone
-`gpredict-<version>.zip`). It compiles the extra `win32/win32-fetch.c`
+at `MINGW_ROOT=/ucrt64`, the default, in an MSYS2 UCRT64 shell;
+`make dist` yields the standalone `gpredict-<version>.zip`). It compiles the extra `win32/win32-fetch.c`
 (WinHTTP-based downloader) and defines `HAVE_WIN32_FETCH` so the
 TLE/TRSP fetchers use it instead of libcurl.
 
