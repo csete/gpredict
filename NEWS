@@ -19,6 +19,7 @@ Changes in version 2.8 (TBD)
  - Fixed LOS info not visible in polar view
  - Fixed crash in native windows builds (#450)
  - Fixed main window size growing at each start (#459)
+ - Fixed transponders without unique names overwriting each other (#48, #66)
  - Updated all translations
  
  
