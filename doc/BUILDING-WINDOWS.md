@@ -138,7 +138,8 @@ repo's pacman DB and rewrites the `/ucrt64` prefixes in the `.pc` files;
 staged gdk-pixbuf loader DLLs so the SVG/librsvg chain ships),
 pixmaps/data in the `compat.c` layout, gdk-pixbuf loaders *and their
 `loaders.cache`* (the cache is what gdk-pixbuf opens; loaders without
-it leave SVG loading broken), the TLS trust-anchor bundle
+it leave SVG loading broken; the MSYS2 packages do not contain it, so
+the script writes one when the sysroot has none), the TLS trust-anchor bundle
 (`share/gpredict/certs/ca-bundle.crt`) and themes, but not the glib
 `gspawn-win64-helper*.exe` shims (only `g_spawn*()` runs them and
 Gpredict makes no such calls). HTTPS fetches use the Windows system
@@ -178,9 +179,9 @@ The fastest path is `tools/cross-package.sh`; it automates everything
 described below: the exe (taken from `src/.libs/`, avoiding the libtool
 stub), the full DLL closure *including* the dlopen'ed gdk-pixbuf
 loaders and their librsvg/SVG chain, the data in the `compat.c`
-layout, icons, locales, and gtk schemas — deliberately *without* a
-`loaders.cache`, so gdk-pixbuf relocates its loaders from the DLL
-location at runtime:
+layout, icons, locales, gtk schemas, and the `loaders.cache` that
+gdk-pixbuf needs to find its loaders (the paths in it are relative to
+the package root, so the package can be moved freely):
 
 ```sh
 sh tools/cross-package.sh . / stage/gpredict-x86_64-w64-mingw32ucrt
