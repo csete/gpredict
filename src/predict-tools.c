@@ -545,13 +545,23 @@ static pass_t  *get_pass_engine(sat_t * sat_in, qth_t * qth, gdouble start,
      */
     while (!done)
     {
-        /* Find los of next pass or of current pass */
-        los = find_los(sat, qth, t0, maxdt);    // See if a pass is ongoing
-        aos = find_aos(sat, qth, t0, start + maxdt - t0);
+        /* a rejected pass may have ended after the time limit */
+        if ((maxdt > 0.0) && (t0 >= (start + maxdt)))
+            break;
 
-        if (aos > los)
+        /* Find los of next pass or of current pass. The pass only has to
+           start within the time limit, so give the los one more day. */
+        los = find_los(sat, qth, t0,
+                       maxdt > 0.0 ? start + maxdt - t0 + 1.0 : 0.0);
+        predict_calc(sat, qth, t0);
+
+        if (los == 0.0)
+            aos = 0.0;
+        else if (sat->el > 0.0)
             // los is from an currently happening pass, find previous aos
             aos = find_prev_aos(sat, qth, t0);
+        else
+            aos = find_aos(sat, qth, t0, start + maxdt - t0);
 
         /* aos = 0.0 means no aos */
         if (aos == 0.0)
