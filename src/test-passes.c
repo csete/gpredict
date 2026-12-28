@@ -218,6 +218,50 @@ static int test_inclined_geosynchronous(void)
     return ret;
 }
 
+static int test_short_time_window(void)
+{
+    /* Passes of this satellite last 7 hours. Seen from Belgrade, it sets at
+       01:23 UTC on 2026-12-27, rises at 18:04 and sets again at 01:19. */
+    char            tle_str[3][80] = {
+        "GPS BIIR-13 (PRN 02)",
+        "1 28474U 04045A   26345.80132722 -.00000073  00000+0  00000+0 0  9992",
+        "2 28474  55.0216 317.7223 0175705 321.8570  39.7545  2.00563576161995"
+    };
+    const gdouble   start[] = { 2461401.5, 2461402.0 }; /* 00:00, 12:00 UTC */
+    const gdouble   rise[] = { 2461401.255, 2461402.2525 };
+    const gdouble   set[] = { 2461401.5578, 2461402.5550 };
+    sat_t           sat;
+    qth_t           qth;
+    pass_t         *pass;
+    int             i, ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 44.80;
+    qth.lon = 20.46;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    /* The first time window has no other AOS after the current pass, the
+       second one ends before the LOS. */
+    for (i = 0; i < 2; i++)
+    {
+        pass = get_pass(&sat, &qth, start[i], 8.0 / 24.0);
+        if (pass == NULL || fabs(pass->aos - rise[i]) > 0.001 ||
+            fabs(pass->los - set[i]) > 0.001)
+        {
+            printf("Pass from %.4f to %.4f (expected %.4f to %.4f)\n",
+                   pass ? pass->aos : 0.0, pass ? pass->los : 0.0,
+                   rise[i], set[i]);
+            ret = 1;
+        }
+        if (pass != NULL)
+            free_pass(pass);
+    }
+
+    return ret;
+}
+
 int main(void)
 {
     int             ret = 0;
@@ -225,6 +269,7 @@ int main(void)
     ret |= test_near_miss();
     ret |= test_max_elevation();
     ret |= test_inclined_geosynchronous();
+    ret |= test_short_time_window();
 
     return ret;
 }
