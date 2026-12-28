@@ -147,7 +147,8 @@ staged bundle covers curl builds older than that. Pin package
 names/versions
 as script arguments in CI for reproducibility. This is what the
 `windows-cross` job in `.github/workflows/ci.yml` does; the workflow
-uploads the zip as the `gpredict-windows-x86_64-cross` build artifact.
+uploads the zip as the `gpredict-<version>-windows-x86_64-cross` build
+artifact.
 
 The compiler must target the UCRT, like the sysroot libraries do. The
 plain `x86_64-w64-mingw32-gcc` from Debian/Ubuntu targets the older

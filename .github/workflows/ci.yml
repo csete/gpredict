@@ -81,14 +81,22 @@ jobs:
             PKG_CONFIG_LIBDIR="$GITHUB_WORKSPACE/sysroot/ucrt64/lib/pkgconfig"
           make -j2
 
+      # Use the version chosen by configure, so that the file names match
+      # what the program itself reports
       - name: Package standalone zip
+        id: package
         run: |
-          sh tools/cross-package.sh . "$GITHUB_WORKSPACE/sysroot" \
-            stage/gpredict-$TARGET
-          (cd stage && zip -qr "../gpredict-$TARGET.zip" "gpredict-$TARGET")
+          version=$(sed -n 's/^VERSION = //p' Makefile)
+          test -n "$version"
+          pkg="gpredict-$version-$TARGET"
+          sh tools/cross-package.sh . "$GITHUB_WORKSPACE/sysroot" "stage/$pkg"
+          (cd stage && zip -qr "../$pkg.zip" "$pkg")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "zip=$pkg.zip" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: gpredict-windows-x86_64-cross
-          path: gpredict-${{ env.TARGET }}.zip
+          name: gpredict-${{ steps.package.outputs.version }}-windows-x86_64-cross
+          path: ${{ steps.package.outputs.zip }}
+          if-no-files-found: error
