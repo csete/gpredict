@@ -216,7 +216,8 @@ cp -rp /ucrt64/share/pixmaps/gpredict /ucrt64/share/gpredict/pixmaps
 
 Then ship `bin/gpredict.exe` together with the required MinGW DLLs
 (`ldd /ucrt64/bin/gpredict.exe` lists them) plus `share/gpredict`
-(data, pixmaps, TLE templates), `share/icons/Adwaita`, `share/locale`,
+(data, pixmaps, TLE templates), `doc` (AUTHORS, COPYING, NEWS and README,
+shown by the Help menu), `share/icons/Adwaita`, `share/locale`,
 the gdk-pixbuf loaders under `lib/gdk-pixbuf-2.0` (with a regenerated
 `loaders.cache`) and `gspawn-win*-helper.exe` next to the exe for
 hyperlinks. `packaging/win32/Makefile`'s `dist` target automates exactly this

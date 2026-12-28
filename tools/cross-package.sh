@@ -143,6 +143,12 @@ cp -p "$BUILDDIR"/data/satdata/*.cat "$BUILDDIR"/data/satdata/*.dat \
       "$OUT/share/gpredict/data/satdata/" 2>/dev/null || true
 cp -rp "$BUILDDIR/pixmaps" "$OUT/share/gpredict/pixmaps"
 
+# --- text files shown in the Help menu and the about dialog -------------------
+# src/gpredict-help.c looks for these in the doc folder next to the exe
+mkdir -p "$OUT/doc"
+cp -p "$BUILDDIR/AUTHORS" "$BUILDDIR/COPYING" "$BUILDDIR/NEWS" \
+      "$BUILDDIR/README" "$OUT/doc/"
+
 # --- GTK theming / icons / schemas / helpers ----------------------------------
 [ -d "$SYSROOT/etc" ] && cp -rp "$SYSROOT/etc" "$OUT/"
 if [ -d "$SYSROOT/share/icons/Adwaita" ]; then
