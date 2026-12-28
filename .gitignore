@@ -35,6 +35,8 @@ po/en@quot.header
 po/insert-header.sed
 po/quot.sed
 po/remove-potcdate.sed
+po/insert-header.sin
+po/remove-potcdate.sin
 stamp-h.in
 stamp-h
 stamp-h1
