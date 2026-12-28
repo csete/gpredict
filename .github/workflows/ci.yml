@@ -57,7 +57,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y build-essential gcc-mingw-w64-ucrt64 autoconf \
-            automake libtool autopoint gettext pkg-config python3 zstd zip \
+            automake libtool autopoint gettext pkg-config python3 zstd \
             libglib2.0-dev-bin git ca-certificates
 
       - name: Checkout repository
@@ -83,20 +83,20 @@ jobs:
 
       # Use the version chosen by configure, so that the file names match
       # what the program itself reports
-      - name: Package standalone zip
+      - name: Stage standalone package
         id: package
         run: |
           version=$(sed -n 's/^VERSION = //p' Makefile)
           test -n "$version"
-          pkg="gpredict-$version-$TARGET"
-          sh tools/cross-package.sh . "$GITHUB_WORKSPACE/sysroot" "stage/$pkg"
-          (cd stage && zip -qr "../$pkg.zip" "$pkg")
+          sh tools/cross-package.sh . "$GITHUB_WORKSPACE/sysroot" \
+            "stage/gpredict-$version-$TARGET"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "zip=$pkg.zip" >> "$GITHUB_OUTPUT"
 
+      # upload-artifact creates the zip file itself, so give it the staging
+      # directory; uploading a zip would result in a zip inside a zip
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: gpredict-${{ steps.package.outputs.version }}-windows-x86_64-cross
-          path: ${{ steps.package.outputs.zip }}
+          path: stage
           if-no-files-found: error
