@@ -143,6 +143,13 @@ int main(void)
         return 1;
     }
 
+    /* two-digit epoch years 57-99 belong to the 20th century */
+    if (sat.tle.epoch_year != 1980)
+    {
+        printf("Epoch year read as %u (expected 1980)\n", sat.tle.epoch_year);
+        return 1;
+    }
+
     /* a letter in the epoch field must be rejected, even when it
        replaced a 0 and the checksum still holds */
     {
@@ -208,6 +215,12 @@ int main(void)
         {
             printf("Alpha-5 catalog A1286 read as %d (expected 101286)\n",
                    a5_tle.catnr);
+            return 1;
+        }
+        if (a5_tle.epoch_year != 2026)
+        {
+            printf("Epoch year read as %u (expected 2026)\n",
+                   a5_tle.epoch_year);
             return 1;
         }
     }

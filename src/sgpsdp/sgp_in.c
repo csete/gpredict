@@ -219,10 +219,11 @@ void Convert_Satellite_Data(char *tle_set, tle_t * tle)
        YYDDD.FFFFFFFF
      */
 
-    /* Epoch year; we assume > 2000 ... */
+    /* Epoch year; valid 1957 through 2056, see Julian_Date_of_Epoch() */
     strncpy(buff, &tle_set[18], 2);
     buff[2] = '\0';
-    tle->epoch_year = 2000 + atoi(buff);
+    tle->epoch_year = atoi(buff);
+    tle->epoch_year += (tle->epoch_year < 57) ? 2000 : 1900;
 
     /* Epoch day */
     strncpy(buff, &tle_set[20], 3);
