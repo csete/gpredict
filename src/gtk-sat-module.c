@@ -737,6 +737,10 @@ static gboolean gtk_sat_module_timeout_cb(gpointer module)
         break;
     }
 
+    /* radio and rotator control must keep tracking while module is hidden */
+    if (mod->rigctrl || mod->rotctrl)
+        needupdate = TRUE;
+
     if (needupdate)
     {
         if (g_mutex_trylock(&mod->busy) == FALSE)
