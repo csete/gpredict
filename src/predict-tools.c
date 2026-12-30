@@ -751,6 +751,14 @@ GSList         *get_passes(sat_t * sat, qth_t * qth, gdouble start,
     {
         pass = get_pass(sat, qth, t, maxdt);
 
+        /* get_pass() counts maxdt from t, so the pass may start after our
+           time limit */
+        if ((pass != NULL) && (maxdt > 0.0) && (pass->aos > (start + maxdt)))
+        {
+            free_pass(pass);
+            pass = NULL;
+        }
+
         if (pass != NULL)
         {
             passes = g_slist_prepend(passes, pass);

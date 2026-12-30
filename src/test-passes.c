@@ -262,6 +262,58 @@ static int test_short_time_window(void)
     return ret;
 }
 
+static int test_pass_list_time_limit(void)
+{
+    /* Seen from Belgrade, this satellite rises at 18:04 UTC on 2026-12-27
+       and about 4 minutes earlier each day after that. Passes last 7 hours. */
+    char            tle_str[3][80] = {
+        "GPS BIIR-13 (PRN 02)",
+        "1 28474U 04045A   26345.80132722 -.00000073  00000+0  00000+0 0  9992",
+        "2 28474  55.0216 317.7223 0175705 321.8570  39.7545  2.00563576161995"
+    };
+    const gdouble   start = 2461402.0;  /* 2026-12-27 12:00 UTC */
+    /* The second limit is during a pass, which must be in the list. The last
+       one is no limit, where only the number of passes counts. */
+    const gdouble   maxdt[] = { 1.0, 1.5, 0.0 };
+    const guint     expected[] = { 1, 2, 3 };
+    sat_t           sat;
+    qth_t           qth;
+    GSList         *passes, *node;
+    pass_t         *pass;
+    int             i, ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 44.80;
+    qth.lon = 20.46;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    for (i = 0; i < 3; i++)
+    {
+        passes = get_passes(&sat, &qth, start, maxdt[i], 3);
+        if (g_slist_length(passes) != expected[i])
+        {
+            printf("Found %u passes in %.1f days (expected %u)\n",
+                   g_slist_length(passes), maxdt[i], expected[i]);
+            ret = 1;
+        }
+        for (node = passes; node != NULL; node = node->next)
+        {
+            pass = PASS(node->data);
+            if (maxdt[i] > 0.0 && pass->aos > start + maxdt[i])
+            {
+                printf("AOS at %.4f is after the time limit %.4f\n",
+                       pass->aos, start + maxdt[i]);
+                ret = 1;
+            }
+        }
+        free_passes(passes);
+    }
+
+    return ret;
+}
+
 int main(void)
 {
     int             ret = 0;
@@ -270,6 +322,7 @@ int main(void)
     ret |= test_max_elevation();
     ret |= test_inclined_geosynchronous();
     ret |= test_short_time_window();
+    ret |= test_pass_list_time_limit();
 
     return ret;
 }
