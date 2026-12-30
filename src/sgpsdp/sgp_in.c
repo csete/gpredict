@@ -308,6 +308,33 @@ void Convert_Satellite_Data(char *tle_set, tle_t * tle)
 
 }
 
+/* Create a name for a satellite that has none in the TLE file.
+   Uses the international designator in the form yyyy-nnnaaa or, if that is
+   missing, the catalog number. Both forms are recognised as computer generated
+   by the TLE update, i.e. they are replaced when a real name shows up. */
+static void Set_Generated_Name(tle_t * tle)
+{
+    int             i, year;
+
+    for (i = 0; i < 5; i++)
+    {
+        if (!g_ascii_isdigit(tle->idesg[i]))
+        {
+            g_snprintf(tle->sat_name, sizeof(tle->sat_name), "OBJECT %d",
+                       tle->catnr);
+            return;
+        }
+    }
+
+    /* two digit launch year, starting with sputnik */
+    year = 10 * (tle->idesg[0] - '0') + (tle->idesg[1] - '0');
+    year += (year < 57) ? 2000 : 1900;
+
+    g_snprintf(tle->sat_name, sizeof(tle->sat_name), "%d-%s", year,
+               &tle->idesg[2]);
+    g_strchomp(tle->sat_name);
+}
+
 int Get_Next_Tle_Set(char line[3][80], tle_t * tle)
 {
     int             idx,        /* Index for loops and arrays    */
@@ -319,8 +346,8 @@ int Get_Next_Tle_Set(char line[3][80], tle_t * tle)
     /* set status to unknown by sefault */
     tle->status = OP_STAT_UNKNOWN;
 
-    /* Read the satellite's name */
-    for (idx = 0; idx < 25; idx++)
+    /* Read the satellite's name, leaving room for the terminating NUL */
+    for (idx = 0; idx < (int)sizeof(tle->sat_name) - 1; idx++)
     {
         chr = line[0][idx];
         if ((chr != CR) && (chr != LF) && (chr != '\0'))
@@ -372,11 +399,8 @@ int Get_Next_Tle_Set(char line[3][80], tle_t * tle)
                     break;
                 }
 
-                /* terminate sat_name string */
-                tle->sat_name[idx - 1] = '\0';
-
-                /* force loop exit */
-                idx = 25;
+                /* the name ends where the status marker begins */
+                break;
             }
             else
             {
@@ -386,12 +410,16 @@ int Get_Next_Tle_Set(char line[3][80], tle_t * tle)
         }
         else
         {
-            /* strip off trailing spaces */
-            while ((chr = line[0][--idx]) == ' ');
-            tle->sat_name[++idx] = '\0';
+            /* end of line */
             break;
         }
     }
+
+    /* strip off trailing spaces and terminate sat_name string;
+       idx is 0 if there is no name in front of the status marker */
+    while ((idx > 0) && (tle->sat_name[idx - 1] == ' '))
+        idx--;
+    tle->sat_name[idx] = '\0';
 
     /* Read in first line of TLE set */
     strncpy(tle_set, line[1], 70);
@@ -406,6 +434,9 @@ int Get_Next_Tle_Set(char line[3][80], tle_t * tle)
 
     /* Convert the TLE set to orbital elements */
     Convert_Satellite_Data(tle_set, tle);
+
+    if (tle->sat_name[0] == '\0')
+        Set_Generated_Name(tle);
 
     return (1);
 }

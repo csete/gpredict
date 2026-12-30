@@ -223,6 +223,57 @@ int main(void)
                    a5_tle.epoch_year);
             return 1;
         }
+
+        /* Satellite names with and without operational status (issue #480) */
+        {
+            static const struct {
+                const char     *line;
+                const char     *name;
+                op_stat_t       status;
+            } names[] = {
+                {"NOAA 15 [B]", "NOAA 15", OP_STAT_STDBY},
+                {"NOAA 15[B]", "NOAA 15", OP_STAT_STDBY},
+                {"NOAA 15   ", "NOAA 15", OP_STAT_UNKNOWN},
+                {"[+]", "2026-249D", OP_STAT_OPERATIONAL},
+                {"[-] NOAA 15", "2026-249D", OP_STAT_NONOP},
+                {" [+]", "2026-249D", OP_STAT_OPERATIONAL},
+                {"", "2026-249D", OP_STAT_UNKNOWN},
+                {"123456789012345678901 [S]", "123456789012345678901",
+                 OP_STAT_SPARE},
+                {"1234567890123456789012345", "123456789012345678901234",
+                 OP_STAT_UNKNOWN}
+            };
+            unsigned int    n;
+
+            for (n = 0; n < sizeof(names) / sizeof(names[0]); n++)
+            {
+                /* make sure that a missing terminator is noticed */
+                memset(&a5_tle, '#', sizeof(a5_tle));
+                strcpy(a5_str[0], names[n].line);
+                if (Get_Next_Tle_Set(a5_str, &a5_tle) != 1 ||
+                    strncmp(a5_tle.sat_name, names[n].name,
+                            sizeof(a5_tle.sat_name)) != 0 ||
+                    a5_tle.status != names[n].status)
+                {
+                    printf("Satellite name \"%s\" read as \"%.25s\" "
+                           "(status %d)\n", names[n].line, a5_tle.sat_name,
+                           a5_tle.status);
+                    return 1;
+                }
+            }
+
+            /* no name and no international designator */
+            strcpy(a5_str[0], "[+]");
+            strcpy(a5_str[1],
+                   "1 A1286U          26310.97532605  .00001678  00000-0  14252-3 0  9995");
+            if (Get_Next_Tle_Set(a5_str, &a5_tle) != 1 ||
+                strcmp(a5_tle.sat_name, "OBJECT 101286") != 0)
+            {
+                printf("Satellite without name and designator read as "
+                       "\"%.25s\"\n", a5_tle.sat_name);
+                return 1;
+            }
+        }
     }
 
     select_ephemeris(&sat);
