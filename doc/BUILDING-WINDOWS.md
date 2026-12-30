@@ -121,19 +121,19 @@ archives, no MSYS2 runtime involved):
 sudo apt-get install gcc-mingw-w64-ucrt64 autoconf automake libtool \
     autopoint gettext pkg-config python3 zstd zip
 
-python3 tools/msys2-sysroot.py ../sysroot     # gtk3 + libcurl + gettext deps
+python3 packaging/tools/msys2-sysroot.py ../sysroot  # gtk3 + libcurl + gettext deps
 ./autogen.sh
 ./configure --host=x86_64-w64-mingw32ucrt --prefix=/ucrt64 \
     PKG_CONFIG_LIBDIR=../sysroot/ucrt64/lib/pkgconfig
 make -j$(nproc)
 
-sh tools/cross-package.sh . ../sysroot stage/gpredict-x86_64-w64-mingw32ucrt
+sh packaging/tools/cross-package.sh . ../sysroot stage/gpredict-x86_64-w64-mingw32ucrt
 (cd stage && zip -qr ../gpredict-win64.zip gpredict-x86_64-w64-mingw32ucrt)
 ```
 
-`tools/msys2-sysroot.py` resolves the transitive dependency set from the
+`packaging/tools/msys2-sysroot.py` resolves the transitive dependency set from the
 repo's pacman DB and rewrites the `/ucrt64` prefixes in the `.pc` files;
-`tools/cross-package.sh` collects the exe, the DLL closure (via
+`packaging/tools/cross-package.sh` collects the exe, the DLL closure (via
 `x86_64-w64-mingw32ucrt-objdump`, walking from the exe *and* from the
 staged gdk-pixbuf loader DLLs so the SVG/librsvg chain ships),
 pixmaps/data in the `compat.c` layout, gdk-pixbuf loaders *and their
@@ -175,7 +175,7 @@ TLE/TRSP fetchers use it instead of libcurl.
 
 ## 7. Packaging a standalone zip
 
-The fastest path is `tools/cross-package.sh`; it automates everything
+The fastest path is `packaging/tools/cross-package.sh`; it automates everything
 described below: the exe (taken from `src/.libs/`, avoiding the libtool
 stub), the full DLL closure *including* the dlopen'ed gdk-pixbuf
 loaders and their librsvg/SVG chain, the data in the `compat.c`
@@ -184,12 +184,12 @@ gdk-pixbuf needs to find its loaders (the paths in it are relative to
 the package root, so the package can be moved freely):
 
 ```sh
-sh tools/cross-package.sh . / stage/gpredict-x86_64-w64-mingw32ucrt
+sh packaging/tools/cross-package.sh . / stage/gpredict-x86_64-w64-mingw32ucrt
 ```
 
 The second argument is `/`: inside an MSYS2 shell the dependency tree
 already lives at `/ucrt64`. (On Linux, pass the sysroot produced by
-`tools/msys2-sysroot.py` instead — section 5.)
+`packaging/tools/msys2-sysroot.py` instead — section 5.)
 
 Then zip the stage directory — install `zip` (`pacman -S zip`) or use
 PowerShell:

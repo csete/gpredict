@@ -59,7 +59,7 @@ jobs:
       - name: Build package
         id: package
         run: |
-          sh tools/build-deb.sh dist
+          sh packaging/tools/build-deb.sh dist
           echo "name=$(basename dist/*.deb .deb)" >> "$GITHUB_OUTPUT"
 
       - name: Check package

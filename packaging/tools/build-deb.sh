@@ -1,13 +1,13 @@
 #!/bin/sh
 # Build a Debian package of gpredict for the distribution we are running on.
 #
-# Usage: tools/build-deb.sh [output-directory]
+# Usage: packaging/tools/build-deb.sh [output-directory]
 #
 # Creates gpredict-<version>-<distribution>.deb, e.g. gpredict-2.8-debian13.deb
 # See packaging/debian/README.source for details.
 set -eu
 
-srcdir=$(cd "$(dirname "$0")/.." && pwd)
+srcdir=$(cd "$(dirname "$0")/../.." && pwd)
 mkdir -p "${1:-.}"
 outdir=$(cd "${1:-.}" && pwd)
 

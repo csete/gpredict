@@ -89,7 +89,7 @@ Windows
 
 Native MSYS2/MinGW-w64 builds and Linux cross-builds (which the CI uses
 to produce Windows artifacts) are documented in doc/BUILDING-WINDOWS.md;
-the sysroot/packaging helpers live in tools/. The legacy
+the sysroot/packaging helpers live in packaging/tools/. The legacy
 packaging/win32/Makefile flow is described in packaging/win32/README.
 
 

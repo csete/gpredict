@@ -4,11 +4,11 @@ gpredict packages for Debian and Ubuntu
 These files are used by the Gpredict project to create its own .deb packages.
 They are independent of the packages in the Debian and Ubuntu archives.
 
-The packages are built with tools/build-deb.sh, which must be run from a git
-checkout on the distribution that the package is for:
+The packages are built with packaging/tools/build-deb.sh, which must be run
+from a git checkout on the distribution that the package is for:
 
   sudo apt build-dep ./packaging
-  sh tools/build-deb.sh
+  sh packaging/tools/build-deb.sh
 
 The resulting package is called gpredict-<version>-<distribution>.deb, for
 example gpredict-2.8-debian13.deb, and is saved in the current directory

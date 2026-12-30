@@ -2,4 +2,4 @@
 # keep them LF everywhere.
 *.sh text eol=lf
 *.py text eol=lf
-tools/* text eol=lf
+packaging/tools/* text eol=lf
