@@ -1,0 +1,49 @@
+Source: gpredict
+Section: hamradio
+Priority: optional
+Maintainer: Alexandru Csete <oz9aec@gmail.com>
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://oz9aec.dk/gpredict/
+Vcs-Browser: https://github.com/csete/gpredict
+Vcs-Git: https://github.com/csete/gpredict.git
+Build-Depends:
+ debhelper-compat (= 13),
+ autopoint,
+ gettext,
+ libcurl4-gnutls-dev | libcurl-dev,
+ libglib2.0-dev,
+ libgtk-3-dev,
+ pkgconf,
+
+Package: gpredict
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Suggests:
+ libhamlib-utils,
+# The official Debian and Ubuntu packages ship data files, translations and
+# notes in gpredict-doc. Here everything is in one package.
+Conflicts:
+ gpredict-doc,
+Replaces:
+ gpredict-doc,
+Description: real-time satellite tracking and orbit prediction program
+ Gpredict is a real time satellite tracking and orbit prediction program
+ for the Linux desktop. It uses the SGP4/SDP4 propagation algorithms
+ together with NORAD two-line element sets (TLE).
+ .
+ Some core features of Gpredict include:
+ .
+  * Tracking of a large number of satellites only limited by the physical
+    memory and processing power of the computer
+  * Display of the tracking data in lists, maps, polar plots and any
+    combination of these
+  * Many modules can be open at the same time, either in a notebook or in
+    their own windows
+  * Support for multiple ground stations
+  * Prediction of upcoming passes
+  * Real-time, simulated real-time and manual time control
+  * Doppler tuning of radios via Hamlib rigctld
+  * Antenna rotator control via Hamlib rotctld

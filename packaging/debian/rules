@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+# ChangeLog is no longer maintained
+override_dh_installchangelogs:
+	dh_installchangelogs NEWS

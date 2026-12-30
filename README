@@ -78,6 +78,12 @@ autogen.sh script as you would to the configure script.
 If you want to know more about installation options refer to the INSTALL file
 (not for beginners).
 
+Debian and Ubuntu packages
+--------------------------
+
+Packages for Debian 13, Ubuntu 24.04 and Ubuntu 26.04 are created by the CI.
+See packaging/debian/README.source for how to build them yourself.
+
 Windows
 -------
 
