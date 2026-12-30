@@ -13,6 +13,13 @@ pkgdata_DATA = AUTHORS NEWS README COPYING
 EXTRA_DIST = \
 	autogen.sh                       \
 	git-version-gen                  \
+	packaging/debian/control         \
+	packaging/debian/copyright       \
+	packaging/debian/gpredict.docs   \
+	packaging/debian/gpredict.lintian-overrides \
+	packaging/debian/README.source   \
+	packaging/debian/rules           \
+	packaging/debian/source/format   \
 	packaging/snap/snapcraft.yaml    \
 	packaging/win32/build-config.h   \
 	packaging/win32/config.mk        \

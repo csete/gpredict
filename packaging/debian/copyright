@@ -1,0 +1,103 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: gpredict
+Upstream-Contact: https://community.libre.space/c/gpredict
+Source: https://github.com/csete/gpredict
+
+Files: *
+Copyright: 2001-2026 Alexandru Csete, OZ9AEC
+           2001-2026 Gpredict contributors (see the AUTHORS file)
+License: GPL-2+
+
+Files: autogen.sh
+Copyright: 2002 Daniel Elstner
+           2003 Murray Cumming
+License: GPL-2
+
+Files: git-version-gen
+Copyright: 2007-2010 Free Software Foundation, Inc.
+License: GPL-3+
+
+Files: data/metainfo/dk.oz9aec.Gpredict.metainfo.xml
+Copyright: 2001-2026 Alexandru Csete, OZ9AEC
+           2001-2026 Gpredict contributors (see the AUTHORS file)
+License: CC-BY-SA-3.0
+
+Files: src/nxjson/*
+Copyright: 2013 Yaroslav Stavnichiy
+License: LGPL-3+
+
+Files: src/sgpsdp/*
+Copyright: 1990-1999 Dr. T.S. Kelso
+           2001 Neoklis Kyriazis
+           2001-2026 Alexandru Csete, OZ9AEC
+License: GPL-2+
+Comment:
+ The C code was ported from Pascal code by Dr. T.S. Kelso, partly based on
+ NORAD Spacetrack report #3, which is free of copyright. See
+ src/sgpsdp/1_COPYING for the details.
+
+Files: src/strnatcmp.c src/strnatcmp.h
+Copyright: 2000, 2004 Martin Pool
+License: Zlib
+
+License: GPL-2
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 2 as
+ published by the Free Software Foundation.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 2 can be found in the file /usr/share/common-licenses/GPL-2.
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 2 can be found in the file /usr/share/common-licenses/GPL-2.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 3 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in the file /usr/share/common-licenses/GPL-3.
+
+License: LGPL-3+
+ NXJSON is free software: you can redistribute it and/or modify it under
+ the terms of the GNU Lesser General Public License as published by the
+ Free Software Foundation, either version 3 of the License, or (at your
+ option) any later version.
+ .
+ On Debian systems, the full text of the GNU Lesser General Public License
+ version 3 can be found in the file /usr/share/common-licenses/LGPL-3.
+
+License: CC-BY-SA-3.0
+ This work is licensed under the Creative Commons Attribution-ShareAlike
+ 3.0 license. The full text of the license is available at
+ https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+License: Zlib
+ This software is provided 'as-is', without any express or implied
+ warranty.  In no event will the authors be held liable for any damages
+ arising from the use of this software.
+ .
+ Permission is granted to anyone to use this software for any purpose,
+ including commercial applications, and to alter it and redistribute it
+ freely, subject to the following restrictions:
+ .
+ 1. The origin of this software must not be misrepresented; you must not
+    claim that you wrote the original software. If you use this software
+    in a product, an acknowledgment in the product documentation would be
+    appreciated but is not required.
+ 2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+ 3. This notice may not be removed or altered from any source distribution.

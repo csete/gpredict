@@ -1,0 +1,2 @@
+# Installed by upstream next to the other files in /usr/share/gpredict
+extra-license-file [usr/share/gpredict/COPYING]

@@ -89,9 +89,9 @@ then
 	&& echo "$0: WARNING: $tarball_version_file seems to be damaged" 1>&2
 fi
 
-# Second, see if there is a debian/changelog file.
+# Second, if that gave no version, see if there is a debian/changelog file.
 # then use the package version.
-if test -f debian/changelog
+if test -z "$v" && test -f debian/changelog
 then
     v=`dpkg-parsechangelog -ldebian/changelog | sed -rne 's,^Version: (.*),\1,p'` || exit 1
     test -z "$v" \

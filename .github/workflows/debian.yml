@@ -1,0 +1,83 @@
+name: Debian packages
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deb:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - debian:13
+          - ubuntu:24.04
+          - ubuntu:26.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+
+    steps:
+      # git must be present before checkout, otherwise there is no .git
+      - name: Install packaging tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential \
+            ca-certificates git lintian
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # git describe needs the full history and tags for the version
+          fetch-depth: 0
+
+      # The checkout is not owned by the container user; git-version-gen
+      # needs git to accept it anyway
+      - name: Mark checkout as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # When building a tag, checkout can replace the annotated tag with a
+      # lightweight one, which git describe ignores
+      - name: Restore annotated tags
+        run: git fetch --force --tags origin
+
+      - name: Install build dependencies
+        run: apt-get build-dep -y --no-install-recommends ./packaging
+
+      - name: Build package
+        id: package
+        run: |
+          sh tools/build-deb.sh dist
+          echo "name=$(basename dist/*.deb .deb)" >> "$GITHUB_OUTPUT"
+
+      - name: Check package
+        run: lintian --fail-on error --info dist/*.deb
+
+      # Upgrade from the official package to verify that there are no file
+      # conflicts with it
+      - name: Test installation
+        run: |
+          apt-get install -y --no-install-recommends gpredict xauth xvfb
+          apt-get install -y --no-install-recommends ./dist/*.deb
+          test "$(dpkg-query -W -f '${Version}' gpredict)" = \
+            "$(dpkg-deb -f dist/*.deb Version)"
+          xvfb-run -a gpredict --help
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/*.deb
+          if-no-files-found: error

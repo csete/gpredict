@@ -1,0 +1,22 @@
+gpredict packages for Debian and Ubuntu
+=======================================
+
+These files are used by the Gpredict project to create its own .deb packages.
+They are independent of the packages in the Debian and Ubuntu archives.
+
+The packages are built with tools/build-deb.sh, which must be run from a git
+checkout on the distribution that the package is for:
+
+  sudo apt build-dep ./packaging
+  sh tools/build-deb.sh
+
+The resulting package is called gpredict-<version>-<distribution>.deb, for
+example gpredict-2.8-debian13.deb, and is saved in the current directory
+unless another directory is given as argument.
+
+The script copies the source to a temporary directory, installs this directory
+there as debian/ and runs dpkg-buildpackage. There is no debian/changelog in
+git; the script creates it using the version from git-version-gen, so there is
+no version number to update for a release. The package version has the form
+<version>-1~<distribution>, which is lower than the version of the same release
+in the official archives.
