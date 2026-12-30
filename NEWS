@@ -26,7 +26,7 @@ Changes in version 2.8 (TBD)
  - Fixed pass predictions includes passes with AOS that start after the time limit (#475)
  - Fixed crash in polar plot for short passes (#482)
  - Fixed out-of-bounds write when TLE name starts with a status marker at index 0 (#480)
- - Fixed Blank or empty TLE name line reads before line[0] (#481)
+ - Fixed blank or empty TLE name line reads before line[0] (#481)
  - Fixed saving a ground station dropping the last digits of its coordinates (#476)
  - Improved pass predictions of inclined geosynchronous satellites (#469)
  - Improved pass predictions when passes end after the time limit (#474)
@@ -34,7 +34,7 @@ Changes in version 2.8 (TBD)
  - Increased the limits of pass prediction settings (#178)
  - Switched from intltool to plain GNU gettext (#456)
  - Migrated windows build environment from deprecated MINGW64 to UCRT64
- - Added Debian and Ubuntu packages
+ - Added automatic build of Debian and Ubuntu packages
  - Updated all translations
  
  
