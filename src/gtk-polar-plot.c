@@ -42,6 +42,7 @@
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
 #include <math.h>
+#include <string.h>
 
 #include "config-keys.h"
 #include "gpredict-utils.h"
@@ -249,6 +250,20 @@ static void xy_to_azel(GtkPolarPlot *p, gfloat x, gfloat y, gfloat *az,
     }
 }
 
+/**
+ * Get the number of pass details between two time ticks.
+ *
+ * Short passes have fewer details than there are time ticks. The spacing must
+ * still be at least 1, because it is used as a divisor.
+ */
+static guint get_tick_spacing(guint num)
+{
+    if (num < TRACK_TICK_NUM + 1)
+        return 1;
+
+    return (num - 2) / (TRACK_TICK_NUM - 1);
+}
+
 static void create_track(GtkPolarPlot *pv)
 {
     guint i;
@@ -257,6 +272,9 @@ static void create_track(GtkPolarPlot *pv)
     gfloat x, y;
     guint tres, ttidx;
 
+    /* a short pass may not use all time ticks, so clear the old ones */
+    memset(pv->trtick, 0, sizeof(pv->trtick));
+
     /* create points */
     num = g_slist_length(pv->pass->details);
 
@@ -264,8 +282,11 @@ static void create_track(GtkPolarPlot *pv)
     pv->track_points = g_new(gdouble, num * 2);
     pv->track_count = num;
 
+    if (num == 0)
+        return;
+
     /* time resolution for time ticks */
-    tres = (num - 2) / (TRACK_TICK_NUM - 1);
+    tres = get_tick_spacing(num);
 
     /* first point should be (aos_az,0.0) */
     azel_to_xy(pv, pv->pass->aos_az, 0.0, &x, &y);
@@ -399,6 +420,9 @@ static void update_track(GtkPolarPlot *pv)
     pv->track_points = g_new(gdouble, num * 2);
     pv->track_count = num;
 
+    if (num == 0)
+        return;
+
     /* first point should be (aos_az,0.0) */
     azel_to_xy(pv, pv->pass->aos_az, 0.0, &x, &y);
     pv->track_points[0] = (gdouble)x;
@@ -409,7 +433,7 @@ static void update_track(GtkPolarPlot *pv)
     pv->trtick[0].y = y;
 
     /* time resolution for time ticks */
-    tres = (num - 2) / (TRACK_TICK_NUM - 1);
+    tres = get_tick_spacing(num);
     ttidx = 1;
 
     for (i = 1; i < num - 1; i++)
