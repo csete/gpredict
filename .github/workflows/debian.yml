@@ -38,7 +38,7 @@ jobs:
             ca-certificates git lintian
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # git describe needs the full history and tags for the version
           fetch-depth: 0
@@ -76,7 +76,7 @@ jobs:
           xvfb-run -a gpredict --help
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.package.outputs.name }}
           path: dist/*.deb
