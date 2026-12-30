@@ -143,8 +143,8 @@ $(gpredict_res): $(top_srcdir)/packaging/win32/gpredict.rc \
 		--input=$(top_srcdir)/packaging/win32/gpredict.rc --output=$@
 endif
 
-check_PROGRAMS = test-passes test-trsp
-TESTS = test-passes test-trsp
+check_PROGRAMS = test-passes test-qth test-trsp
+TESTS = test-passes test-qth test-trsp
 
 test_passes_SOURCES = \
     sgpsdp/sgp4sdp4.c \
@@ -160,6 +160,20 @@ test_passes_SOURCES = \
     test-passes.c
 
 test_passes_LDADD = @PACKAGE_LIBS@
+
+test_qth_SOURCES = \
+    compat.c compat.h \
+    gpredict-utils.c gpredict-utils.h \
+    locator.c locator.h \
+    qth-data.c qth-data.h \
+    sgpsdp/sgp4sdp4.h \
+    sgpsdp/sgp_math.c \
+    sgpsdp/sgp_time.c \
+    strnatcmp.c strnatcmp.h \
+    time-tools.c time-tools.h \
+    test-qth.c
+
+test_qth_LDADD = @PACKAGE_LIBS@
 
 test_trsp_SOURCES = \
     nxjson/nxjson.c nxjson/nxjson.h \

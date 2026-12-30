@@ -254,7 +254,7 @@ gint qth_data_read(const gchar * filename, qth_t * qth)
  */
 gint qth_data_save(const gchar * filename, qth_t * qth)
 {
-    gchar          *buff;
+    gchar           buff[G_ASCII_DTOSTR_BUF_SIZE];
     gint            ok = 1;
 
     qth->data = g_key_file_new();
@@ -276,19 +276,15 @@ gint qth_data_save(const gchar * filename, qth_t * qth)
 
     /* latitude */
     /*    buff = g_strdup_printf ("%.4f", qth->lat); */
-    buff = g_malloc(10);
-    buff = g_ascii_dtostr(buff, 9, qth->lat);
+    g_ascii_dtostr(buff, sizeof(buff), qth->lat);
     g_key_file_set_string(qth->data, QTH_CFG_MAIN_SECTION, QTH_CFG_LAT_KEY,
                           buff);
-    g_free(buff);
 
     /* longitude */
     /*     buff = g_strdup_printf ("%.4f", qth->lon); */
-    buff = g_malloc(10);
-    buff = g_ascii_dtostr(buff, 9, qth->lon);
+    g_ascii_dtostr(buff, sizeof(buff), qth->lon);
     g_key_file_set_string(qth->data, QTH_CFG_MAIN_SECTION, QTH_CFG_LON_KEY,
                           buff);
-    g_free(buff);
 
     /* altitude */
     g_key_file_set_integer(qth->data, QTH_CFG_MAIN_SECTION, QTH_CFG_ALT_KEY,
