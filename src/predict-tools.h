@@ -90,6 +90,10 @@ gdouble find_aos           (sat_t *sat, qth_t *qth, gdouble start, gdouble maxdt
 gdouble find_los           (sat_t *sat, qth_t *qth, gdouble start, gdouble maxdt);
 gdouble find_prev_aos      (sat_t *sat, qth_t *qth, gdouble start);
 
+/* real time events */
+void     update_events     (sat_t *sat, qth_t *qth, gdouble start, gdouble maxdt);
+gboolean sat_in_pass       (sat_t *sat);
+
 /* next events */
 pass_t *get_next_pass      (sat_t *sat, qth_t *qth, gdouble maxdt);
 GSList *get_next_passes    (sat_t *sat, qth_t *qth, gdouble maxdt, guint num);

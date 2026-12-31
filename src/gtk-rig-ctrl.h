@@ -61,7 +61,8 @@ struct _gtk_rig_ctrl {
     pass_t *pass;  /* Next pass of target satellite */
     qth_t *qth;    /* The QTH for this module */
 
-    double prev_ele; /* Previous elevation (used for AOS/LOS signalling) */
+    gboolean in_pass;      /* Target is in a pass that is not too low */
+    gboolean prev_in_pass; /* Previous in_pass (used for AOS/LOS signalling) */
 
     guint delay;   /* Timeout delay. */
     guint timerid; /* Timer ID */

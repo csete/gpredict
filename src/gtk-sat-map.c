@@ -1923,7 +1923,7 @@ static void update_selected(GtkSatMap * satmap, sat_t * sat)
 
     now = satmap->tstamp;
 
-    if (sat->el > 0.0)
+    if (sat_in_pass(sat))
     {
         if (sat->los > 0.0)
         {
@@ -1950,7 +1950,13 @@ static void update_selected(GtkSatMap * satmap, sat_t * sat)
 
     if (isgeo)
     {
-        if (sat->el > 0.0)
+        if (sat->low)
+        {
+            text = g_markup_printf_escaped(
+                "<span background=\"#%s\"> %s: All passes are too low </span>",
+                satmap->infobgd, sat->nickname);
+        }
+        else if (sat->el > 0.0)
         {
             text = g_markup_printf_escaped(
                 "<span background=\"#%s\"> %s: Always in range </span>",
@@ -2116,8 +2122,11 @@ static gchar   *aoslos_time_to_str(GtkSatMap * satmap, sat_t * sat)
     gdouble         number, now;
     gchar          *text = NULL;
 
+    if (sat->low)
+        return g_strdup(_("All passes are too low"));
+
     now = satmap->tstamp;
-    if (sat->el > 0.0)
+    if (sat_in_pass(sat))
     {
         number = sat->los - now;
     }
@@ -2134,7 +2143,7 @@ static gchar   *aoslos_time_to_str(GtkSatMap * satmap, sat_t * sat)
     m = (guint)floor(s / 60);
     s -= 60 * m;
 
-    if (sat->el > 0.0)
+    if (sat_in_pass(sat))
         text = g_strdup_printf(_("LOS in %d minutes"), m + 60 * h);
     else
         text = g_strdup_printf(_("AOS in %d minutes"), m + 60 * h);

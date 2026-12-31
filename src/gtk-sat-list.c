@@ -38,6 +38,7 @@
 #include "locator.h"
 #include "mod-cfg-get-param.h"
 #include "orbit-tools.h"
+#include "predict-tools.h"
 #include "sat-cfg.h"
 #include "sat-info.h"
 #include "sat-log.h"
@@ -620,8 +621,8 @@ static gboolean sat_list_update_sats(GtkTreeModel * model, GtkTreePath * path,
                            SAT_LIST_COL_ORBIT, sat->orbit,
                            SAT_LIST_COL_DECAY, decayed(sat),
                            SAT_LIST_COL_BOLD,
-                           (sat->el >
-                            0.0) ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL,
+                           sat_in_pass(sat) ?
+                           PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL,
                            -1);
 
         /* doppler shift @ 100 MHz */
@@ -751,7 +752,7 @@ static gboolean sat_list_update_sats(GtkTreeModel * model, GtkTreePath * path,
             gchar          *alstr;
 
 
-            if (sat->aos > sat->los)
+            if (sat_in_pass(sat))
             {
                 /* next event is LOS */
                 number = sat->los;

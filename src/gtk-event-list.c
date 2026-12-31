@@ -36,6 +36,7 @@
 #include "locator.h"
 #include "mod-cfg-get-param.h"
 #include "orbit-tools.h"
+#include "predict-tools.h"
 #include "sat-cfg.h"
 #include "sat-info.h"
 #include "sat-log.h"
@@ -437,7 +438,7 @@ static gboolean event_list_update_sats(GtkTreeModel *model, GtkTreePath *path,
         /* update data */
         now = evlist->tstamp;
 
-        if (sat->el > 0.0)
+        if (sat_in_pass(sat))
         {
             if (sat->los > 0.0)
             {
@@ -464,9 +465,9 @@ static gboolean event_list_update_sats(GtkTreeModel *model, GtkTreePath *path,
         gtk_list_store_set(
             GTK_LIST_STORE(model), iter, EVENT_LIST_COL_AZ, sat->az,
             EVENT_LIST_COL_EL, sat->el, EVENT_LIST_COL_EVT,
-            (sat->el >= 0) ? TRUE : FALSE, EVENT_LIST_COL_TIME, number,
+            sat_in_pass(sat), EVENT_LIST_COL_TIME, number,
             EVENT_LIST_COL_DECAY, !decayed(sat), EVENT_LIST_COL_BOLD,
-            (sat->el > 0.0) ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL, -1);
+            sat_in_pass(sat) ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL, -1);
     }
 
     g_free(catnum);

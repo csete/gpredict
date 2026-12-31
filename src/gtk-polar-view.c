@@ -32,6 +32,7 @@
 #include "gtk-sat-data.h"
 #include "mod-cfg-get-param.h"
 #include "orbit-tools.h"
+#include "predict-tools.h"
 #include "sat-cfg.h"
 #include "sat-info.h"
 #include "sat-log.h"
@@ -1064,8 +1065,8 @@ static void update_sat(gpointer key, gpointer value, gpointer data)
         }
     }
 
-    /* if sat is out of range */
-    if ((sat->el < 0.00) || decayed(sat))
+    /* if sat is out of range or the pass is too low */
+    if (!sat_in_pass(sat) || decayed(sat))
     {
         obj = SAT_OBJ(g_hash_table_lookup(polv->obj, catnum));
 

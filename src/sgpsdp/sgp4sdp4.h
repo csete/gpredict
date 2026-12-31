@@ -172,6 +172,7 @@ typedef struct {
     double          tsince;
     double          aos;        /*!< Next AOS. */
     double          los;        /*!< Next LOS */
+    int             low;        /*!< All upcoming passes are below the minimum elevation */
 
     double          az;         /*!< Azimuth [deg] */
     double          el;         /*!< Elevation [deg] */

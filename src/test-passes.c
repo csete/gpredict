@@ -33,13 +33,16 @@
 #include "sat-log.h"
 #include "sgpsdp/sgp4sdp4.h"
 
+/* minimum elevation used by the predictions */
+static gint     min_el = 5;
+
 /* minimal versions of the functions that need the rest of gpredict */
 gint sat_cfg_get_int(sat_cfg_int_e param)
 {
     switch (param)
     {
     case SAT_CFG_INT_PRED_MIN_EL:
-        return 5;
+        return min_el;
     case SAT_CFG_INT_PRED_NUM_ENTRIES:
         return 20;
     case SAT_CFG_INT_PRED_RESOLUTION:
@@ -314,6 +317,129 @@ static int test_pass_list_time_limit(void)
     return ret;
 }
 
+static int test_min_elevation_events(void)
+{
+    /* During these three days, some passes of the ISS over Belgrade are above
+       the minimum elevation and some are not. None of them reach 90 deg. */
+    char            tle_str[3][80] = {
+        "ISS",
+        "1 25544U 98067A   26346.22693184  .00006988  00000+0  13096-3 0  9998",
+        "2 25544  51.6310 138.9448 0007185 120.7642 239.4055 15.49846382599357"
+    };
+    const gdouble   start = 2461401.5;  /* 2026-12-27 00:00 UTC */
+    const gdouble   maxdt = 3.0;
+    sat_t           sat;
+    qth_t           qth;
+    pass_t         *pass, *current;
+    gdouble         t;
+    gboolean        in_pass;
+    gint            i, high = 0, low = 0, ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 44.80;
+    qth.lon = 20.46;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    min_el = 30;
+    for (i = 0; (i < 3 * 1440) && (ret == 0); i++)
+    {
+        t = start + i / 1440.0;
+        update_events(&sat, &qth, t, maxdt);
+        predict_calc(&sat, &qth, t);
+
+        /* the current pass if it is high enough, otherwise the next one */
+        pass = get_pass(&sat, &qth, t, maxdt);
+        in_pass = (pass != NULL) && (pass->aos <= t);
+        if (sat_in_pass(&sat) != in_pass)
+        {
+            printf("Satellite is %sin a pass at %.4f\n",
+                   in_pass ? "not " : "", t);
+            ret = 1;
+        }
+        if (pass == NULL || fabs(sat.los - pass->los) > 0.0001 ||
+            (!in_pass && fabs(sat.aos - pass->aos) > 0.0001))
+        {
+            printf("Events at %.4f and %.4f (expected %.4f and %.4f)\n",
+                   sat.aos, sat.los, pass ? pass->aos : 0.0,
+                   pass ? pass->los : 0.0);
+            ret = 1;
+        }
+        if (pass != NULL)
+            free_pass(pass);
+
+        if (sat.el > 0.0)
+        {
+            current = get_current_pass(&sat, &qth, t);
+            if (sat_in_pass(&sat) != (current->max_el >= min_el))
+            {
+                printf("Pass with %.1f deg elevation is %s\n",
+                       current->max_el,
+                       sat_in_pass(&sat) ? "used" : "skipped");
+                ret = 1;
+            }
+            free_pass(current);
+            if (sat_in_pass(&sat))
+                high++;
+            else
+                low++;
+        }
+    }
+    if (high == 0 || low == 0)
+    {
+        printf("Expected both high and low passes\n");
+        ret = 1;
+    }
+
+    min_el = 90;
+    update_events(&sat, &qth, start, maxdt);
+    predict_calc(&sat, &qth, start + 0.003);    /* during a pass */
+    if (sat.aos != 0.0 || sat.los != 0.0 || !sat.low || sat.el <= 0.0 ||
+        sat_in_pass(&sat))
+    {
+        printf("Found events although all passes are too low\n");
+        ret = 1;
+    }
+    min_el = 5;
+
+    return ret;
+}
+
+static int test_always_in_range_events(void)
+{
+    /* This satellite never sets in Singapore, so the minimum elevation does
+       not apply. */
+    char            tle_str[3][80] = {
+        "BEIDOU-3 IGSO-2 (C07)",
+        "1 44337U 19035A   26360.87074808 -.00000100  00000+0  00000+0 0  9998",
+        "2 44337  55.2666 157.1624 0042010 211.1508 157.1250  1.00287649 27607"
+    };
+    const gdouble   start = 2461403.0;  /* 2026-12-28 12:00 UTC */
+    sat_t           sat;
+    qth_t           qth;
+    int             ret = 0;
+
+    memset(&qth, 0, sizeof(qth_t));
+    qth.lat = 1.35;
+    qth.lon = 103.80;
+
+    if (init_sat(&sat, tle_str) != 0)
+        return 1;
+
+    min_el = 90;
+    update_events(&sat, &qth, start, 3.0);
+    predict_calc(&sat, &qth, start);
+    if (sat.aos != 0.0 || sat.los != 0.0 || !sat_in_pass(&sat))
+    {
+        printf("Satellite that is always in range is not in range\n");
+        ret = 1;
+    }
+    min_el = 5;
+
+    return ret;
+}
+
 int main(void)
 {
     int             ret = 0;
@@ -323,6 +449,8 @@ int main(void)
     ret |= test_inclined_geosynchronous();
     ret |= test_short_time_window();
     ret |= test_pass_list_time_limit();
+    ret |= test_min_elevation_events();
+    ret |= test_always_in_range_events();
 
     return ret;
 }

@@ -33,7 +33,7 @@ void add_pass_menu_items(GtkWidget * menu, sat_t * sat, qth_t * qth,
     GtkWidget      *menuitem;
 
     /* next pass and predict passes */
-    if (sat->el > 0.0)
+    if (sat_in_pass(sat))
     {
         menuitem = gtk_menu_item_new_with_label(_("Show current pass"));
         g_object_set_data(G_OBJECT(menuitem), "sat", sat);
@@ -75,7 +75,7 @@ void show_current_pass_cb(GtkWidget * menuitem, gpointer data)
     qth = (qth_t *) (g_object_get_data(G_OBJECT(menuitem), "qth"));
     tstamp = (gdouble *) (g_object_get_data(G_OBJECT(menuitem), "tstamp"));
 
-    if (sat->el > 0.0)
+    if (sat_in_pass(sat))
         show_next_pass_dialog(sat, qth, *tstamp, toplevel);
 }
 
@@ -91,10 +91,10 @@ void show_next_pass_cb(GtkWidget * menuitem, gpointer data)
     qth = (qth_t *) (g_object_get_data(G_OBJECT(menuitem), "qth"));
     tstamp = (gdouble *) (g_object_get_data(G_OBJECT(menuitem), "tstamp"));
 
-    if (sat->el < 0)
+    if (!sat_in_pass(sat))
         show_next_pass_dialog(sat, qth, *tstamp, toplevel);
     else
-        /*if the satellite is currently visible
+        /*if the satellite is currently in a pass
            go to end of pass and then add 10 minutes */
         show_next_pass_dialog(sat, qth, sat->los + 0.007, toplevel);
 }

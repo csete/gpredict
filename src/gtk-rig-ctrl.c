@@ -172,7 +172,8 @@ static void gtk_rig_ctrl_init(GtkRigCtrl *ctrl, gpointer g_class)
     ctrl->trsplist = NULL;
     ctrl->trsplock = FALSE;
     ctrl->tracking = FALSE;
-    ctrl->prev_ele = 0.0;
+    ctrl->in_pass = FALSE;
+    ctrl->prev_in_pass = FALSE;
     ctrl->sock = 0;
     ctrl->sock2 = 0;
     g_mutex_init(&(ctrl->busy));
@@ -221,8 +222,8 @@ static void update_count_down(GtkRigCtrl *ctrl, gdouble t)
     guint h, m, s;
     gchar *aoslos;
 
-    /* select AOS or LOS time depending on target elevation */
-    if (ctrl->target->el < 0.0)
+    /* select AOS or LOS time depending on whether target is in a pass */
+    if (!sat_in_pass(ctrl->target))
     {
         targettime = ctrl->target->aos;
         aoslos = g_strdup_printf(_("AOS in"));
@@ -233,7 +234,8 @@ static void update_count_down(GtkRigCtrl *ctrl, gdouble t)
         aoslos = g_strdup_printf(_("LOS in"));
     }
 
-    delta = targettime - t;
+    /* no event if targettime is 0.0 */
+    delta = MAX(targettime - t, 0.0);
 
     /* convert julian date to seconds */
     s = (guint)(delta * 86400);
@@ -283,6 +285,7 @@ void gtk_rig_ctrl_update(GtkRigCtrl *ctrl, gdouble t)
         gtk_label_set_text(GTK_LABEL(ctrl->SatEl), buff);
         g_free(buff);
 
+        ctrl->in_pass = sat_in_pass(ctrl->target);
         update_count_down(ctrl, t);
 
         if (sat_cfg_get_bool(SAT_CFG_BOOL_USE_IMPERIAL))
@@ -684,7 +687,8 @@ static void sat_selected_cb(GtkComboBox *satsel, gpointer data)
                 break;
             }
         }
-        ctrl->prev_ele = ctrl->target->el;
+        ctrl->in_pass = sat_in_pass(ctrl->target);
+        ctrl->prev_in_pass = ctrl->in_pass;
 
         /* update next pass */
         if (ctrl->pass != NULL)
@@ -2555,16 +2559,18 @@ static gboolean set_ptt(GtkRigCtrl *ctrl, gint sock, gboolean ptt)
  *         occurred.
  *
  * This function checks whether AOS or LOS just happened and sends the
- * appropriate signal to the RIG if this signalling is enabled.
+ * appropriate signal to the RIG if this signalling is enabled. Passes that do
+ * not reach the minimum elevation are ignored.
  */
 static gboolean check_aos_los(GtkRigCtrl *ctrl)
 {
     gboolean retcode = TRUE;
+    gboolean in_pass = ctrl->in_pass; /* may be updated by the main thread */
     gchar retbuf[10];
 
     if (ctrl->engaged && ctrl->tracking)
     {
-        if (ctrl->prev_ele < 0.0 && ctrl->target->el >= 0.0)
+        if (!ctrl->prev_in_pass && in_pass)
         {
             /* AOS has occurred */
             if (ctrl->conf->signal_aos)
@@ -2595,7 +2601,7 @@ static gboolean check_aos_los(GtkRigCtrl *ctrl)
                 }
             }
         }
-        else if (ctrl->prev_ele >= 0.0 && ctrl->target->el < 0.0)
+        else if (ctrl->prev_in_pass && !in_pass)
         {
             /* LOS has occurred */
             if (ctrl->conf->signal_los)
@@ -2628,7 +2634,7 @@ static gboolean check_aos_los(GtkRigCtrl *ctrl)
         }
     }
 
-    ctrl->prev_ele = ctrl->target->el;
+    ctrl->prev_in_pass = in_pass;
 
     return retcode;
 }
@@ -3333,6 +3339,9 @@ GtkWidget *gtk_rig_ctrl_new(GtkSatModule *module)
 
     if (rigctrl->target != NULL)
     {
+        rigctrl->in_pass = sat_in_pass(rigctrl->target);
+        rigctrl->prev_in_pass = rigctrl->in_pass;
+
         /* get next pass for target satellite */
         GTK_RIG_CTRL(widget)->pass =
             get_next_pass(rigctrl->target, rigctrl->qth, 3.0);

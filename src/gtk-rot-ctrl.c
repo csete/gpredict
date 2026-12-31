@@ -474,13 +474,14 @@ static void update_count_down(GtkRotCtrl *ctrl, gdouble t)
     gchar *buff;
     guint h, m, s;
 
-    /* select AOS or LOS time depending on target elevation */
-    if (ctrl->target->el < 0.0)
+    /* select AOS or LOS time depending on whether target is in a pass */
+    if (!sat_in_pass(ctrl->target))
         targettime = ctrl->target->aos;
     else
         targettime = ctrl->target->los;
 
-    delta = targettime - t;
+    /* no event if targettime is 0.0 */
+    delta = MAX(targettime - t, 0.0);
 
     /* convert julian date to seconds */
     s = (guint)(delta * 86400);
@@ -550,9 +551,9 @@ void gtk_rot_ctrl_update(GtkRotCtrl *ctrl, gdouble t)
             /* if we are not in the current pass */
             if ((ctrl->pass->aos > t) || (ctrl->pass->los < t))
             {
-                /* the pass may not have met the minimum
-                   elevation, calculate the pass and plot it */
-                if (ctrl->target->el >= 0.0)
+                /* passes that do not reach the minimum elevation are
+                   ignored, the next pass is already the right one */
+                if (sat_in_pass(ctrl->target))
                 {
                     /* inside an unexpected/unpredicted pass */
                     free_pass(ctrl->pass);
@@ -585,7 +586,7 @@ void gtk_rot_ctrl_update(GtkRotCtrl *ctrl, gdouble t)
             {
                 /* inside a pass and target dropped below the
                    horizon so look for a new pass */
-                if (ctrl->target->el < 0.0)
+                if (!sat_in_pass(ctrl->target))
                 {
                     free_pass(ctrl->pass);
                     ctrl->pass = NULL;
@@ -600,7 +601,7 @@ void gtk_rot_ctrl_update(GtkRotCtrl *ctrl, gdouble t)
         else
         {
             /* we don't have any current pass; store the current one */
-            if (ctrl->target->el > 0.0)
+            if (sat_in_pass(ctrl->target))
                 ctrl->pass = get_current_pass(ctrl->target, ctrl->qth, t);
             else
                 ctrl->pass = get_pass(ctrl->target, ctrl->qth, t, 3.0);
@@ -778,6 +779,7 @@ static gboolean rot_ctrl_timeout_cb(gpointer data)
     gdouble setaz = 0.0, setel = 45.0;
     gchar *text;
     gboolean error = FALSE;
+    gboolean hold = FALSE;
     sat_t sat_working, *sat;
 
     /* parameters for path predictions */
@@ -791,24 +793,28 @@ static gboolean rot_ctrl_timeout_cb(gpointer data)
        range, set the rotor position controller knob values to
        the target values. If the target satellite is out of range
        set the rotor controller to 0 deg El and to the Az where the
-       target sat is expected to come up or where it last went down
+       target sat is expected to come up or where it last went down.
+       A target in a pass that does not reach the minimum elevation is
+       treated as being out of range.
      */
     if (ctrl->tracking && ctrl->target)
     {
-        if (ctrl->target->el < 0.0)
+        if (!sat_in_pass(ctrl->target))
         {
             if (ctrl->pass != NULL)
             {
-                if (ctrl->t < ctrl->pass->aos)
-                {
+                if (ctrl->t < ctrl->pass->tca)
                     setaz = SAFE_AZI(ctrl->pass->aos_az);
-                    setel = SAFE_ELE(0.0);
-                }
-                else if (ctrl->t > ctrl->pass->los)
-                {
+                else
                     setaz = SAFE_AZI(ctrl->pass->los_az);
-                    setel = SAFE_ELE(0.0);
-                }
+                setel = SAFE_ELE(0.0);
+            }
+            else
+            {
+                /* there is no pass to wait for, don't move the rotator */
+                setaz = gtk_rot_knob_get_value(GTK_ROT_KNOB(ctrl->AzSet));
+                setel = gtk_rot_knob_get_value(GTK_ROT_KNOB(ctrl->ElSet));
+                hold = TRUE;
             }
         }
         else
@@ -817,7 +823,7 @@ static gboolean rot_ctrl_timeout_cb(gpointer data)
             setel = SAFE_ELE(ctrl->target->el);
         }
         /* if this is a flipped pass and the rotor supports it */
-        if ((ctrl->flipped) && (ctrl->conf->maxel >= 180.0))
+        if (!hold && (ctrl->flipped) && (ctrl->conf->maxel >= 180.0))
         {
             setel = 180 - setel;
             if (setaz > 180)
@@ -895,14 +901,14 @@ static gboolean rot_ctrl_timeout_cb(gpointer data)
         }
 
         /* if tolerance exceeded */
-        if ((fabs(setaz - rotaz) > ctrl->threshold) ||
-            (fabs(setel - rotel) > ctrl->threshold))
+        if (!hold && ((fabs(setaz - rotaz) > ctrl->threshold) ||
+                      (fabs(setel - rotel) > ctrl->threshold)))
         {
             if (ctrl->tracking)
             {
                 /* if we are in a pass try to lead the satellite
                    some so we are not always chasing it */
-                if (ctrl->target && ctrl->target->el > 0.0)
+                if (ctrl->target && sat_in_pass(ctrl->target))
                 {
                     /* starting the rotator moving while we do some computation
                      * can lead to errors later */
@@ -1027,8 +1033,12 @@ static gboolean rot_ctrl_timeout_cb(gpointer data)
     /* update target object on polar plot */
     if (ctrl->target != NULL)
     {
-        gtk_polar_plot_set_target_pos(GTK_POLAR_PLOT(ctrl->plot),
-                                      ctrl->target->az, ctrl->target->el);
+        if (sat_in_pass(ctrl->target))
+            gtk_polar_plot_set_target_pos(GTK_POLAR_PLOT(ctrl->plot),
+                                          ctrl->target->az, ctrl->target->el);
+        else
+            gtk_polar_plot_set_target_pos(GTK_POLAR_PLOT(ctrl->plot), -10.0,
+                                          -10.0);
     }
 
     /* update controller circle on polar plot */
@@ -1276,7 +1286,7 @@ static void sat_selected_cb(GtkComboBox *satsel, gpointer data)
         if (ctrl->pass != NULL)
             free_pass(ctrl->pass);
 
-        if (ctrl->target->el > 0.0)
+        if (sat_in_pass(ctrl->target))
             ctrl->pass = get_current_pass(ctrl->target, ctrl->qth, ctrl->t);
         else
             ctrl->pass = get_pass(ctrl->target, ctrl->qth, ctrl->t, 3.0);
@@ -1699,7 +1709,7 @@ GtkWidget *gtk_rot_ctrl_new(GtkSatModule *module)
     /* get next pass for target satellite */
     if (rot_ctrl->target)
     {
-        if (rot_ctrl->target->el > 0.0)
+        if (sat_in_pass(rot_ctrl->target))
         {
             rot_ctrl->pass =
                 get_current_pass(rot_ctrl->target, rot_ctrl->qth, 0.0);

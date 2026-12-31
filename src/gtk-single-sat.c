@@ -212,7 +212,7 @@ static void update_field(GtkSingleSat * ssat, guint i)
             buff = g_strdup_printf("%.3f km/sec", sat->range_rate);
         break;
     case SINGLE_SAT_FIELD_NEXT_EVENT:
-        if (sat->aos > sat->los)
+        if (sat_in_pass(sat))
         {
             /* next event is LOS */
             number = sat->los;
