@@ -1,4 +1,4 @@
-Changes in version 2.8 (31 Dec 2026)
+Changes in version 2.8 (TBD)
 
  - Added support for Alpha-5 NORAD catalog numbers in TLE data (#444, #446)
  - Apply minimum elevation to real-time views (#6, #75, #385)
