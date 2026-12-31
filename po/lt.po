@@ -1220,6 +1220,10 @@ msgstr "%s: Blogi duomenys matuojant atstumą iki Šiaurės ašigalio %f %f."
 msgid "%s: Bad data measuring distance to South Pole %f %f."
 msgstr "%s: Blogi duomenys matuojant atstumą iki Pietų ašigalio %f %f."
 
+#: src/gtk-sat-map.c:2126
+msgid "All passes are too low"
+msgstr "Visi praskriejimai yra per žemi"
+
 #: src/gtk-sat-map.c:2138
 #, c-format
 msgid "LOS in %d minutes"

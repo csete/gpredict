@@ -1237,6 +1237,10 @@ msgid "%s: Bad data measuring distance to South Pole %f %f."
 msgstr ""
 "%s: Données incorrectes lors de la mesure de la distance au pôle Sud %f %f."
 
+#: src/gtk-sat-map.c:2126
+msgid "All passes are too low"
+msgstr "Tous les passages sont trop bas"
+
 #: src/gtk-sat-map.c:2138
 #, c-format
 msgid "LOS in %d minutes"

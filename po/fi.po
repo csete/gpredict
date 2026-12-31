@@ -1225,6 +1225,10 @@ msgstr "%s: Virheelliset tiedot mitattaessa etäisyyttä pohjoisnavalle %f %f."
 msgid "%s: Bad data measuring distance to South Pole %f %f."
 msgstr "%s: Virheelliset tiedot mitattaessa etäisyyttä etelänavalle %f %f."
 
+#: src/gtk-sat-map.c:2126
+msgid "All passes are too low"
+msgstr "Kaikki ylilennot ovat liian matalia"
+
 #: src/gtk-sat-map.c:2138
 #, c-format
 msgid "LOS in %d minutes"
